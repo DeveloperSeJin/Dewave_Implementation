@@ -12,12 +12,13 @@ from glob import glob
 import time
 import copy
 from tqdm import tqdm
-from transformers import BertLMHeadModel, BartTokenizer, BartForConditionalGeneration, BartConfig, BartForSequenceClassification, BertTokenizer, BertConfig, BertForSequenceClassification, RobertaTokenizer, RobertaForSequenceClassification, PegasusForConditionalGeneration, PegasusTokenizer, T5Tokenizer, T5ForConditionalGeneration, BertGenerationEncoder, BertGenerationDecoder, EncoderDecoderConfig, EncoderDecoderModel
+from transformers import BartTokenizer, BartForConditionalGeneration, BartConfig
 from data import ZuCo_dataset
-from model_decoding import BrainTranslator, BrainTranslatorNaive, T5Translator
+from model_decoding import Dewave
 from config import get_config
 
-def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num_epochs=25, checkpoint_path_best = './checkpoints/decoding/best/temp_decoding.pt', checkpoint_path_last = './checkpoints/decoding/last/temp_decoding.pt'):
+
+def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num_epochs=25, checkpoint_path_best = './checkpoints/decoding/best/temp_decoding.pt', checkpoint_path_last = './checkpoints/decoding/last/temp_decoding.pt', stage = 'first'):
     # modified from: https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
     since = time.time()
       
@@ -45,6 +46,7 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
                 input_masks_batch = input_masks.to(device)
                 input_mask_invert_batch = input_mask_invert.to(device)
                 target_ids_batch = target_ids.to(device)
+                context = target_ids_batch.clone()
                 """replace padding ids in target_ids with -100"""
                 target_ids_batch[target_ids_batch == tokenizer.pad_token_id] = -100
 
@@ -54,7 +56,8 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
                 # forward
     	        # track history if only in train
                 with torch.set_grad_enabled(phase == 'train'):
-                    seq2seqLMoutput = model(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, target_ids_batch)
+                    out, loss = model(input_embeddings_batch, context,input_masks_batch,target_ids_batch, stage=stage)
+                    
 
                     """calculate loss"""
                     # logits = seq2seqLMoutput.logits # 8*48*50265
@@ -62,7 +65,6 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
 
                     # loss = criterion(logits, target_ids_batch_label) # calculate cross entropy loss only on encoded target parts
                     # NOTE: my criterion not used
-                    loss = seq2seqLMoutput.loss # use the BART language modeling loss
 
                     # """check prediction, instance 0 of each batch"""
                     # print('target size:', target_ids_batch.size(), ',original logits size:', logits.size(), ',target_mask size', target_mask_batch.size())
@@ -223,21 +225,22 @@ if __name__ == '__main__':
     ''' set up dataloader '''
     whole_dataset_dicts = []
     if 'task1' in task_name:
-        dataset_path_task1 = '/home/saul_park/workspace/data/dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
+        dataset_path_task1 = '/home/saul_park/workspace/data/dataset/ZuCo/task1- SR/pickle/task1- SR-dataset.pickle'
         with open(dataset_path_task1, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task2' in task_name:
-        dataset_path_task2 = '../dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
+        dataset_path_task2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2 - NR/pickle/task2 - NR-dataset.pickle'
         with open(dataset_path_task2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task3' in task_name:
-        dataset_path_task3 = '../dataset/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
+        dataset_path_task3 = '/home/saul_park/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
         with open(dataset_path_task3, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = '../dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+        dataset_path_taskNRv2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
         with open(dataset_path_taskNRv2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
+
 
     """save config"""
     cfg_dir = './config/decoding/'
@@ -250,13 +253,6 @@ if __name__ == '__main__':
 
     if model_name in ['BrainTranslator','BrainTranslatorNaive']:
         tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
-
-    elif model_name == 'PegasusTranslator':
-        tokenizer = PegasusTokenizer.from_pretrained('google/pegasus-xsum')
-    
-    elif model_name == 'T5Translator':
-        tokenizer = T5Tokenizer.from_pretrained("t5-large")
-        #tokenizer.set_prefix_tokens(language='english')
 
     # train dataset
     train_set = ZuCo_dataset(whole_dataset_dicts, 'train', tokenizer, subject = subject_choice, eeg_type = eeg_type_choice, bands = bands_choice, setting = dataset_setting, test_input=train_input)
@@ -285,27 +281,8 @@ if __name__ == '__main__':
             pretrained = BartForConditionalGeneration(config)
         else:
             pretrained = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
-    
-        if train_input == 'rawEEG':
-            in_feature = 105*len(bands_choice) + 100
-            additional_encoder_nhead=10
-        else:
-            in_feature = 105*len(bands_choice)
-            additional_encoder_nhead=8
-        model = BrainTranslator(pretrained, in_feature = in_feature, decoder_embedding_size = 1024, additional_encoder_nhead=additional_encoder_nhead, additional_encoder_dim_feedforward = 2048)
-    
-    elif model_name == 'BrainTranslatorNaive':
-        pretrained = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
-        model = BrainTranslatorNaive(pretrained, in_feature = 105*len(bands_choice), decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048)
 
-    elif model_name == 'PegasusTranslator':
-        pretrained = PegasusForConditionalGeneration.from_pretrained('google/pegasus-xsum')
-        model = BrainTranslator(pretrained, in_feature = 105*len(bands_choice), decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048)
-    
-    elif model_name == 'T5Translator':
-        pretrained = T5ForConditionalGeneration.from_pretrained("t5-large")
-        model = T5Translator(pretrained, in_feature = 105*len(bands_choice), decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048)
-    
+        model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 1024, num_embeddings = 512)
     model.to(device)
     model = torch.nn.DataParallel(model, device_ids=device_ids)
     
@@ -331,8 +308,13 @@ if __name__ == '__main__':
                     continue
                 else:
                     param.requires_grad = False
- 
+        ''' set up loss function '''
+    criterion = nn.CrossEntropyLoss()
+    optimizer_step_pretrian = optim.SGD(model.parameters(), lr=0.0005, momentum=0.9)
 
+    exp_lr_scheduler_pretrian = lr_scheduler.StepLR(optimizer_step_pretrian, step_size=30, gamma=0.1)
+
+    model = train_model(dataloaders, device, model, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, num_epochs=30, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'pretrained')
     if skip_step_one:
         if load_step1_checkpoint:
             stepone_checkpoint = 'path_to_step_1_checkpoint.pt'
@@ -347,14 +329,13 @@ if __name__ == '__main__':
 
         exp_lr_scheduler_step1 = lr_scheduler.StepLR(optimizer_step1, step_size=20, gamma=0.1)
 
-        ''' set up loss function '''
-        criterion = nn.CrossEntropyLoss()
+
 
         print('=== start Step1 training ... ===')
         # print training layers
         show_require_grad_layers(model)
         # return best loss model from step1 training
-        model = train_model(dataloaders, device, model, criterion, optimizer_step1, exp_lr_scheduler_step1, num_epochs=num_epochs_step1, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last)
+        model = train_model(dataloaders, device, model, criterion, optimizer_step1, exp_lr_scheduler_step1, num_epochs=num_epochs_step1, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'first')
 
     ######################################################
     '''step two trainig: update whole model for a few iterations'''
@@ -367,16 +348,13 @@ if __name__ == '__main__':
 
     exp_lr_scheduler_step2 = lr_scheduler.StepLR(optimizer_step2, step_size=30, gamma=0.1)
 
-    ''' set up loss function '''
-    criterion = nn.CrossEntropyLoss()
-    
     print()
     print('=== start Step2 training ... ===')
     # print training layers
     show_require_grad_layers(model)
     
     '''main loop'''
-    trained_model = train_model(dataloaders, device, model, criterion, optimizer_step2, exp_lr_scheduler_step2, num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last)
+    trained_model = train_model(dataloaders, device, model, criterion, optimizer_step2, exp_lr_scheduler_step2, num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
 
     # '''save checkpoint'''
     # torch.save(trained_model.state_dict(), os.path.join(save_path,output_checkpoint_name))

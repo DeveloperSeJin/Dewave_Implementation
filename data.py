@@ -89,10 +89,10 @@ def get_input_sample(sent_obj, tokenizer, eeg_type = 'GD', bands = ['_t1','_t2',
 
     # segments 리스트에 [C, window] 짜리 조각들이 56개 쌓임
     # 이를 한 번에 합치면 [num_segments, C, window] => [56, 105, 100] (예시)
-    x = np.stack(segments, axis=0)
-    x = np.mean(x, axis = 1)
+    # x = np.stack(segments, axis=0)
+    # x = np.mean(x, axis = 1)
 
-    input_sample['rawEEG'] = x
+    input_sample['rawEEG'] = np.transpose(np.array(segments), (1, 0, 2))
     #input_sample['sent_level_EEG'] = torch.randn(sent_level_eeg_tensor.size()) # random input code
     #print("NOISE:", input_sample['sent_level_EEG'])
 
@@ -250,10 +250,11 @@ def get_raw_sample(sent_obj, tokenizer, eeg_type = 'GD', bands = ['_t1','_t2','_
 
     # segments 리스트에 [C, window] 짜리 조각들이 56개 쌓임
     # 이를 한 번에 합치면 [num_segments, C, window] => [56, 105, 100] (예시)
-    x = np.stack(segments, axis=0)
-    x = np.mean(x, axis = 1)
+    # x = np.stack(segments, axis=0)
+    # x = np.mean(x, axis = 1)
 
-    input_sample['rawEEG'] = x
+    # input_sample['rawEEG'] = x
+    input_sample['rawEEG'] = np.transpose(np.array(segments), (1, 0, 2))
 
     # get sentiment label
     # handle some wierd case

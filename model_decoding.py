@@ -4,23 +4,121 @@ import torch.utils.data
 from transformers import BartTokenizer, BartForConditionalGeneration, BartConfig
 import math
 import numpy as np
+from types_ import *
+from VQVAE import VectorQuantizer
+from conformer import ConformerBlock
 
-""" main architecture for open vocabulary EEG-To-Text decoding"""
-class BrainTranslator(nn.Module):
-    def __init__(self, pretrained_layers, in_feature = 840, decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048):
-        super(BrainTranslator, self).__init__()
+class ContrastiveLatentLoss(nn.Module):
+    def __init__(self, gamma=0.07, seq_len =56, batch_size = 32):
+        """
+        Contrastive loss for aligning EEG Condition with Text Latent in Latent Diffusion Model (LDM).
+        """
+        super(ContrastiveLatentLoss, self).__init__()
+        self.gamma = gamma
+        # self.seq_len = seq_len
+        # self.batch_size = batch_size
+
+    def forward(self, text_latent, eeg_condition):
+        """
+        Args:
+            text_latent (torch.Tensor): Latent representation of text (batch_size, latent_dim)
+            eeg_condition (torch.Tensor): EEG-based Condition Vector (batch_size, latent_dim)
         
-        self.pretrained = pretrained_layers
-        # additional transformer encoder, following BART paper about 
+        Returns:
+            torch.Tensor: Contrastive loss value
+        """
+        batch_size, seq_len, _ = text_latent.shape
+
+        E = F.normalize(eeg_condition, dim=2)
+        T = F.normalize(text_latent, dim=2)
+
+        # (2) 각 문장 내 단어 간 similarity 계산
+        # similarity: [batch_size, seq_len, seq_len]
+        similarity = torch.matmul(E, T.transpose(1,2)) / self.gamma
+
+        # (3) 정답 labels 생성 (각 단어가 동일 위치 단어와 매칭되도록)
+        labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size,1).to(eeg_condition.device)
+        # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
+
+        # (4) loss 계산을 위해 shape 변환
+        similarity_flat = similarity.reshape(batch_size * seq_len, seq_len)
+        labels_flat = labels.reshape(batch_size * seq_len)
+
+        # (5) Contrastive loss 계산 (단어 수준 Contrastive loss)
+        loss = F.cross_entropy(similarity_flat, labels_flat)
+        
+        return loss
+    
+
+    
+class rawEEGEmbedder(nn.Module):
+    def __init__(self, seq_len = 56, channel=105, dim_feedforward=512, d_model=512, num_heads=4, num_layers=3):
+        super(rawEEGEmbedder, self).__init__()
+        convs = []
+        in_channels = channel   # 단일 채널 음성
+        layer_defs = [
+            # (out_ch, kernel_size, stride, padding)
+            (64, 10, 5, 1),
+            (64, 3, 2, 1),
+            (128, 3, 2, 1),
+            (128, 3, 2, 1),
+            (512, 3, 2, 1),
+            (512, 2, 2, 0),
+        ]
+        for (oc, k, s, p) in layer_defs:
+            convs.append(nn.Conv1d(
+                in_channels, oc, kernel_size=k, stride=s,
+                padding=p, bias=True
+            ))
+            convs.append(nn.GELU())
+            convs.append(nn.Dropout(p=0.1))
+            in_channels = oc
+        self.conv_layers = nn.Sequential(*convs)
+
+        #  Transformer Encoder
+        encoder_layer = nn.TransformerEncoderLayer(
+            d_model=d_model,
+            nhead=num_heads,
+            dim_feedforward=dim_feedforward,  # 임의
+            batch_first=True  # [B, S, C] 모드
+        )
+        self.transformer = nn.TransformerEncoder(
+            encoder_layer, 
+            num_layers=num_layers
+        )
+        self.conv1x1 = nn.Conv1d(
+            in_channels=seq_len,   # 입력 채널
+            out_channels=seq_len, # 출력 채널
+            kernel_size=1,            # 1x1 커널
+            stride=1,
+            padding=0,
+            bias=True
+        )
+
+    def forward(self, x):
+        B, C, S, T = x.shape
+        x = x.reshape(B * S, C, T)
+
+        conv_out = self.conv_layers(x)
+
+        conv_out = conv_out.reshape(B, S, -1)
+
+        transformer_out = self.transformer(conv_out)
+        out = self.conv1x1(transformer_out)
+        return out
+
+class EEGEmbedder(nn.Module):
+    def __init__(self, in_feature = 840, decoder_embedding_size = 512, additional_encoder_nhead=4, additional_encoder_dim_feedforward = 512):
+        super(EEGEmbedder, self).__init__()
         self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=in_feature, nhead=additional_encoder_nhead,  dim_feedforward = additional_encoder_dim_feedforward, batch_first=True)
-        self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=6)
+        self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=3)
         
         # print('[INFO]adding positional embedding')
         # self.positional_embedding = PositionalEncoding(in_feature)
 
         self.fc1 = nn.Linear(in_feature, decoder_embedding_size)
 
-    def addin_forward(self,input_embeddings_batch,  input_masks_invert):
+    def forward(self,input_embeddings_batch,  input_masks_invert):
         """input_embeddings_batch: batch_size*Seq_len*840"""
         """input_mask: 1 is not masked, 0 is masked"""
         """input_masks_invert: 1 is masked, 0 is not masked"""
@@ -32,260 +130,157 @@ class BrainTranslator(nn.Module):
         # encoded_embedding = self.additional_encoder(input_embeddings_batch)
         encoded_embedding = F.relu(self.fc1(encoded_embedding))
         return encoded_embedding
+    
+class Encoder(nn.Module):
+    def __init__(self):
+        super(Encoder, self).__init__()
+        layer_defs = [
+            # (out_ch, kernel_size, stride, padding)
+            (10, 3),
+            (3, 2),
+            (3, 2),
+            (3, 2),
+            (2, 2),
+        ]
+        layers = []
+        for (k, s) in layer_defs:
+            layers.append(ConformerBlock(
+                encoder_dim=512,
+                num_attention_heads=4,
+                feed_forward_expansion_factor=512,
+                conv_kernel_size = k,
+                stride_size = s
+                )
+            )
 
-    @torch.no_grad()
-    def generate(
-            self,
-            input_embeddings_batch, input_masks_batch, input_masks_invert, target_ids_batch_converted,
-            generation_config = None,
-            logits_processor = None,
-            stopping_criteria = None,
-            prefix_allowed_tokens_fn= None,
-            synced_gpus= None,
-            assistant_model = None,
-            streamer= None,
-            negative_prompt_ids= None,
-            negative_prompt_attention_mask = None,
-            **kwargs,
-    ):
-        encoded_embedding=self.addin_forward(input_embeddings_batch, input_masks_invert)
-        output=self.pretrained.generate(
-            inputs_embeds = encoded_embedding,
-            attention_mask = input_masks_batch[:,:encoded_embedding.shape[1]],
-            labels = target_ids_batch_converted,
-            return_dict = True,
-            generation_config=generation_config,
-            logits_processor=logits_processor,
-            stopping_criteria=stopping_criteria,
-            prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
-            synced_gpus=synced_gpus,
-            assistant_model=assistant_model,
-            streamer=streamer,
-            negative_prompt_ids=negative_prompt_ids,
-            negative_prompt_attention_mask=negative_prompt_attention_mask,
-            **kwargs,)
-
-        return output
-
-    def forward(self, input_embeddings_batch, input_masks_batch, input_masks_invert, target_ids_batch_converted):
-        encoded_embedding=self.addin_forward(input_embeddings_batch, input_masks_invert)
-        # print(f'forward:{input_embeddings_batch.shape,input_masks_batch.shape,input_masks_invert.shape,target_ids_batch_converted.shape,encoded_embedding.shape}')
-        out = self.pretrained(inputs_embeds = encoded_embedding, attention_mask = input_masks_batch,
-                              return_dict = True, labels = target_ids_batch_converted)
-        
+        self.conformer = nn.Sequential(*layers)
+        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=4,  dim_feedforward = 512, batch_first=True)
+        self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=3)
+    def forward(self, x):
+        conv_out = self.conformer(x)
+        out = self.additional_encoder(conv_out)
         return out
+    
+class Decoder(nn.Module):
+    def __init__(self):
+        super(Decoder, self).__init__()
+        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=4,  dim_feedforward = 512, batch_first=True)
+        self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=3)
+        layers = []
+        # filters = 8
+        prev_filters = 512
+        # Build a sequence of 6 convolution layers
+        layer_defs = [
+            # (out_ch, kernel_size, stride, padding)
+            (256, 3, 2, 2),
+            (128, 3, 2, 2),
+            (64, 3, 3, 2),
+        ]
+        for (oc, k, s, p) in layer_defs:
+            layers.append(
+                nn.Conv1d(
+                    in_channels=prev_filters,
+                    out_channels=oc,
+                    kernel_size=k,
+                    padding=p,
+                    stride=s
+                ), 
+            )
+            layers.append(nn.GELU())
+            layers.append(nn.Dropout(p=0.1))
+            prev_filters = oc
+            # filters = filters // 2
+            # Depending on your design choice, you could double filters or keep it constant:
+            # filters *= 2  # Optionally increase filter size each layer
 
+        self.conv_stack = nn.Sequential(*layers)
 
-from transformers import T5Tokenizer
-""" main architecture for open vocabulary EEG-To-Text decoding"""
-class T5Translator(nn.Module):
-    def __init__(self, pretrained_layers, in_feature = 840, decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048):
-        super(T5Translator, self).__init__()
-        
-        self.pretrained = pretrained_layers
-
-        self.tokenizer = T5Tokenizer.from_pretrained("t5-large")
-        
-        # additional transformer encoder, following BART paper about 
-        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=in_feature, nhead=additional_encoder_nhead,  dim_feedforward = additional_encoder_dim_feedforward, batch_first=True)
-        self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=6)
-        
-        # print('[INFO]adding positional embedding')
-        # self.positional_embedding = PositionalEncoding(in_feature)
-
-        self.fc1 = nn.Linear(in_feature, decoder_embedding_size)
-
-    def addin_forward(self,input_embeddings_batch,  input_masks_invert):
-        """input_embeddings_batch: batch_size*Seq_len*840"""
-        """input_mask: 1 is not masked, 0 is masked"""
-        """input_masks_invert: 1 is masked, 0 is not masked"""
-
-        # input_embeddings_batch = self.positional_embedding(input_embeddings_batch)
-        # use src_key_padding_masks
-        encoded_embedding = self.additional_encoder(input_embeddings_batch, src_key_padding_mask=input_masks_invert)
-
-        # encoded_embedding = self.additional_encoder(input_embeddings_batch)
-        encoded_embedding = F.relu(self.fc1(encoded_embedding))
-        return encoded_embedding
-
-    @torch.no_grad()
-    def generate(
-            self,
-            input_embeddings_batch, input_masks_batch, input_masks_invert, target_ids_batch_converted,
-            generation_config = None,
-            logits_processor = None,
-            stopping_criteria = None,
-            prefix_allowed_tokens_fn= None,
-            synced_gpus= None,
-            assistant_model = None,
-            streamer= None,
-            negative_prompt_ids= None,
-            negative_prompt_attention_mask = None,
-            **kwargs,
-    ):
-        encoded_embedding=self.addin_forward(input_embeddings_batch, input_masks_invert)
-
-
-        input_ids = self.tokenizer("transcribe in English: ", return_tensors="pt").input_ids.to(encoded_embedding.device)
-        self.task_embedding = self.pretrained.shared(input_ids).to(encoded_embedding.device)
-        task_embedding = self.task_embedding.repeat(encoded_embedding.size(0), 1, 1).to(encoded_embedding.device)
-        encoded_embedding = torch.cat((task_embedding, encoded_embedding), dim=1)
-        input_masks_batch = torch.cat((torch.ones(encoded_embedding.size(0), task_embedding.size(1)).to(encoded_embedding.device), input_masks_batch), dim=1)
-
-
-        output=self.pretrained.generate(
-            inputs_embeds = encoded_embedding,
-            attention_mask = input_masks_batch[:,:encoded_embedding.shape[1]],
-            labels = target_ids_batch_converted,
-            return_dict = True,
-            generation_config=generation_config,
-            logits_processor=logits_processor,
-            stopping_criteria=stopping_criteria,
-            prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
-            synced_gpus=synced_gpus,
-            assistant_model=assistant_model,
-            streamer=streamer,
-            negative_prompt_ids=negative_prompt_ids,
-            negative_prompt_attention_mask=negative_prompt_attention_mask,
-            **kwargs,)
-
-        return output
-
-    def forward(self, input_embeddings_batch, input_masks_batch, input_masks_invert, target_ids_batch_converted):
-        encoded_embedding=self.addin_forward(input_embeddings_batch, input_masks_invert)
-        
-        # task definition
-        input_ids = self.tokenizer("transcribe in English: ", return_tensors="pt").input_ids.to(encoded_embedding.device)
-        self.task_embedding = self.pretrained.shared(input_ids).to(encoded_embedding.device)
-        task_embedding = self.task_embedding.repeat(encoded_embedding.size(0), 1, 1).to(encoded_embedding.device)
-        encoded_embedding = torch.cat((task_embedding, encoded_embedding), dim=1)
-        input_masks_batch = torch.cat((torch.ones(encoded_embedding.size(0), task_embedding.size(1)).to(encoded_embedding.device), input_masks_batch), dim=1)
-
-        out = self.pretrained(inputs_embeds = encoded_embedding, attention_mask = input_masks_batch,
-                              return_dict = True, labels = target_ids_batch_converted)
-        return out
-
-
-""" crippled open vocabulary EEG-To-Text decoding model w/o additional MTE encoder"""
-class BrainTranslatorNaive(nn.Module):
-    def __init__(self, pretrained_layers, in_feature = 840, decoder_embedding_size = 1024, additional_encoder_nhead=8, additional_encoder_dim_feedforward = 2048):
-        super(BrainTranslatorNaive, self).__init__()
-        '''no additional transformer encoder version'''
-        self.pretrained = pretrained_layers
-        self.fc1 = nn.Linear(in_feature, decoder_embedding_size)
-
-    def forward(self, input_embeddings_batch, input_masks_batch, input_masks_invert, target_ids_batch_converted):
-        """input_embeddings_batch: batch_size*Seq_len*840"""
-        """input_mask: 1 is not masked, 0 is masked"""
-        """input_masks_invert: 1 is masked, 0 is not masked"""
-        encoded_embedding = F.relu(self.fc1(input_embeddings_batch))
-        out = self.pretrained(inputs_embeds = encoded_embedding, attention_mask = input_masks_batch, return_dict = True, labels = target_ids_batch_converted)                    
-        return out
-
-
-""" helper modules """
-# modified from BertPooler
-class Pooler(nn.Module):
-    def __init__(self, hidden_size):
-        super().__init__()
-        self.dense = nn.Linear(hidden_size, hidden_size)
-        self.activation = nn.Tanh()
-
-    def forward(self, hidden_states):
-        # We "pool" the model by simply taking the hidden state corresponding
-        # to the first token.
-        first_token_tensor = hidden_states[:, 0]
-        pooled_output = self.dense(first_token_tensor)
-        pooled_output = self.activation(pooled_output)
-        return pooled_output
-
-# from https://pytorch.org/tutorials/beginner/transformer_tutorial.html
-class PositionalEncoding(nn.Module):
-
-    def __init__(self, d_model, dropout=0.1, max_len=5000):
-        super(PositionalEncoding, self).__init__()
-        self.dropout = nn.Dropout(p=dropout)
-
-        pe = torch.zeros(max_len, d_model)
-        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)
-        div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))
-        pe[:, 0::2] = torch.sin(position * div_term)
-        pe[:, 1::2] = torch.cos(position * div_term)
-        pe = pe.unsqueeze(0).transpose(0, 1)
-        self.register_buffer('pe', pe)
+        self.up = nn.ConvTranspose1d(64, 512, kernel_size=3,stride=2)
+        self.projector = nn.Linear(13, 56)
 
     def forward(self, x):
-        # print('[DEBUG] input size:', x.size())
-        # print('[DEBUG] positional embedding size:', self.pe.size())
-        x = x + self.pe[:x.size(0), :]
-        # print('[DEBUG] output x with pe size:', x.size())
-        return self.dropout(x)
-
-
-""" Miscellaneous (not working well) """
-class BrainTranslatorBert(nn.Module):
-    def __init__(self, pretrained_layers, in_feature = 840, hidden_size = 768):
-        super(BrainTranslatorBert, self).__init__()
-
-        self.pretrained_Bert = pretrained_layers
-        self.fc1 = nn.Linear(in_feature, hidden_size)
-
-    def forward(self, input_embeddings_batch, input_masks_batch, target_ids_batch):
-        embedding = F.relu(self.fc1(input_embeddings_batch))
-        out = self.pretrained_Bert(inputs_embeds = embedding, attention_mask = input_masks_batch, labels = target_ids_batch, return_dict = True)
+        transformer_out = self.additional_encoder(x)
+        transformer_out = transformer_out.permute(0,2,1).contiguous()
+        conv_out = self.conv_stack(transformer_out)
+        out = self.up(conv_out)
+        out = self.projector(out)
+        out = out.permute(0,2,1).contiguous()
         return out
 
-class EEG2BertMapping(nn.Module):
-    def __init__(self, in_feature = 840, hidden_size = 512, out_feature = 768):
-        super(EEG2BertMapping, self).__init__()
-        self.fc1 = nn.Linear(in_feature, hidden_size)
-        self.fc2 = nn.Linear(hidden_size, out_feature)
+class Dewave(nn.Module):
+    def __init__(self,
+                 pretrained_layer,
+                 input_type: str,
+                #  in_channels: int,
+                 embedding_dim: int,
+                 num_embeddings: int,
+                 hidden_dims: List = None,
+                 beta: float = 0.25,
+                 in_feature: int = 840, 
+                 decoder_embedding_size: int = 512, 
+                 additional_encoder_nhead: int=8, 
+                 additional_encoder_dim_feedforward: int = 2048,
+                 **kwargs) -> None:
+        super(Dewave, self).__init__()
 
-    def forward(self, x):
-        out = F.relu(self.fc1(x))
-        out = self.fc2(out)
+        self.embedding_dim = embedding_dim
+        self.num_embeddings = num_embeddings
+        self.beta = beta
+
+        self.projector = nn.Linear(pretrained_layer.config.d_model, 512)
+
+        if input_type == 'rawEEG':
+            self.embedder = rawEEGEmbedder()
+        else:
+            self.embedder = EEGEmbedder()
+
+        self.encoder = Encoder()
+        self.decoder = Decoder()
+        self.language_model = pretrained_layer
+        self.vq_layer = VectorQuantizer(num_embeddings,
+                                        embedding_dim,
+                                        self.beta)
+        
+        self.contrastive_learning = ContrastiveLatentLoss()
+
+    def encode(self, x):
+        out = self.encoder(x)
         return out
 
-class ContrastiveBrainTextEncoder(nn.Module):
-    def __init__(self, pretrained_text_encoder, in_feature = 840, eeg_encoder_nhead=8, eeg_encoder_dim_feedforward = 2048, embed_dim = 768):
-        super(ContrastiveBrainTextEncoder, self).__init__()
-        # EEG Encoder
-        self.positional_embedding = PositionalEncoding(in_feature)
-        self.encoder_layer = nn.TransformerEncoderLayer(d_model=in_feature, nhead=eeg_encoder_nhead,  dim_feedforward = eeg_encoder_dim_feedforward, batch_first=True)
-        self.EEG_Encoder = nn.TransformerEncoder(self.encoder_layer, num_layers=6)
-        self.EEG_pooler = Pooler(in_feature)
-        self.ln_final = nn.LayerNorm(in_feature) # to be considered
+    def decode(self, z_q):
+        out = self.decoder(z_q)
+
+        return out
+
+    def forward(self, x, text,input_masks_batch,target_ids_batch, stage):
+        x = self.embedder(x)
+
+        z_c = self.encode(x)
+
+        z_q, vq_loss = self.vq_layer(z_c)
         
-        # project to text embedding
-        self.EEG_projection = nn.Parameter(torch.empty(in_feature, embed_dim))
-        
-        # Text Encoder
-        self.TextEncoder = pretrained_text_encoder
-        
-        # learned temperature parameter
-        self.logit_scale = nn.Parameter(torch.ones([]) * np.log(1 / 0.07))
+        text_emb = self.language_model.model.encoder.embed_tokens(text)
+        text_emb = self.projector(text_emb)
 
-    def forward(self, input_EEG_features, input_EEG_attn_mask, input_ids, input_text_attention_masks):
-        # add positional embedding
-        input_EEG_features = self.positional_embedding(input_EEG_features)
-        # get EEG feature embedding
-        EEG_hiddenstates = self.EEG_Encoder(input_EEG_features,  src_key_padding_mask = input_EEG_attn_mask)
-        EEG_hiddenstates = self.ln_final(EEG_hiddenstates)
-        EEG_features = self.EEG_pooler(EEG_hiddenstates) # [N, 840]
+        if stage == 'pretrained':
+            out = self.decode(z_q)
+            # print(out.shape)
+            recon_loss = F.mse_loss(out, x)
+            loss = self.loss_function(text_embedding = text_emb,eeg_embedding = z_q, recon_loss = recon_loss, vq_loss=vq_loss)
+        else:
+            out = self.language_model(z_q)
+            dec = self.language_model(inputs_embeds = z_q, attention_mask = input_masks_batch,
+                                            return_dict = True, labels = target_ids_batch)
+            loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
 
-        # project to text embed size
-        EEG_features = EEG_features @ self.EEG_projection # [N, 768]
+        return out, loss
+        # return out
+    
+    def loss_function(self, recon_loss, text_embedding = None, eeg_embedding = None, vq_loss=None, alpha = 0.1):
 
-        # get text feature embedding
-        Text_features = self.TextEncoder(input_ids = input_ids, attention_mask = input_text_attention_masks, return_dict = True).pooler_output # [N, 768]
-        
-        # normalized features
-        EEG_features = EEG_features / EEG_features.norm(dim=-1, keepdim=True) # [N, 768]
-        Text_features = Text_features / Text_features.norm(dim=-1, keepdim=True) # [N, 768]
+        if text_embedding != None or eeg_embedding != None:
+            loss = recon_loss + alpha * self.contrastive_learning(text_embedding, eeg_embedding)
+        else:
+            loss = recon_loss + vq_loss
 
-        # cosine similarity as logits
-        logit_scale = self.logit_scale.exp() 
-        logits_per_EEG = logit_scale * EEG_features @ Text_features.t() # [N, N]
-        logits_per_text = logit_scale * Text_features @ EEG_features.t() # [N, N]
-
-        return logits_per_EEG, logits_per_text
+        return loss
