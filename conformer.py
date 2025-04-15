@@ -3,8 +3,10 @@ import torch.nn as nn
 import torch.nn.init as init
 from torch import Tensor
 import math
-from typing import Optional, Tuple
+from types_ import *
 import torch.nn.functional as F
+from util import checkpoint
+
 '''
     """
     Adapted from conformer: https://github.com/sooftware/conformer/
@@ -43,52 +45,73 @@ class ConformerBlock(nn.Module):
             feed_forward_dropout_p: float = 0.1,
             attention_dropout_p: float = 0.1,
             conv_dropout_p: float = 0.1,
-            conv_kernel_size: int = 31,
+            conv_kernel_size: list = [31],
             half_step_residual: bool = True,
-            stride_size: int = 1
+            stride_size: list = [1],
     ):
+        assert len(stride_size) == len(conv_kernel_size), 'You must adjust same length between stride size and kernel size'
         super(ConformerBlock, self).__init__()
         if half_step_residual:
             self.feed_forward_residual_factor = 0.5
         else:
             self.feed_forward_residual_factor = 1
 
-        self.sequential = nn.Sequential(
-            ResidualConnectionModule(
-                module=FeedForwardModule(
-                    encoder_dim=encoder_dim,
-                    expansion_factor=feed_forward_expansion_factor,
-                    dropout_p=feed_forward_dropout_p,
-                ),
-                module_factor=self.feed_forward_residual_factor,
+        ff_module_1 = ResidualConnectionModule(
+            module=FeedForwardModule(
+                encoder_dim=encoder_dim,
+                expansion_factor=feed_forward_expansion_factor,
+                dropout_p=feed_forward_dropout_p,
             ),
-            ResidualConnectionModule(
-                module=MultiHeadedSelfAttentionModule(
-                    d_model=encoder_dim,
-                    num_heads=num_attention_heads,
-                    dropout_p=attention_dropout_p,
-                ),
-            ),
-            ResidualConnectionModule(
-                module=ConformerConvModule(
-                    in_channels=encoder_dim,
-                    kernel_size=conv_kernel_size,
-                    expansion_factor=conv_expansion_factor,
-                    dropout_p=conv_dropout_p,
-                    stride_size = stride_size
-                ),
-            ),
-            ResidualConnectionModule(
-                module=FeedForwardModule(
-                    encoder_dim=encoder_dim,
-                    expansion_factor=feed_forward_expansion_factor,
-                    dropout_p=feed_forward_dropout_p,
-                ),
-                module_factor=self.feed_forward_residual_factor,
-            ),
-            nn.LayerNorm(encoder_dim),
+            module_factor=self.feed_forward_residual_factor,
         )
 
+        # (2) Multi-Headed Self Attention 모듈
+        mhsa_module = ResidualConnectionModule(
+            module=MultiHeadedSelfAttentionModule(
+                d_model=encoder_dim,
+                num_heads=num_attention_heads,
+                dropout_p=attention_dropout_p,
+            )
+        )
+        
+        # Different from before
+        # (3) ConformerConvModule 여러 개를 쌓기 위한 리스트
+        conv_stack = []
+        for k, s in zip(conv_kernel_size, stride_size):
+            conv_stack.append(
+                ResidualConnectionModule(
+                    module=ConformerConvModule(
+                        in_channels=encoder_dim,
+                        kernel_size=k,
+                        expansion_factor=conv_expansion_factor,
+                        dropout_p=conv_dropout_p,
+                        stride_size=s,
+                    ),
+                )
+            )
+        # 리스트를 unpack(*)하여 nn.Sequential 내부에 삽입
+        
+        # (4) 두 번째 FeedForward 모듈
+        ff_module_2 = ResidualConnectionModule(
+            module=FeedForwardModule(
+                encoder_dim=encoder_dim,
+                expansion_factor=feed_forward_expansion_factor,
+                dropout_p=feed_forward_dropout_p,
+            ),
+            module_factor=self.feed_forward_residual_factor,
+        )
+
+        # (5) 최종 LayerNorm
+        layer_norm = nn.LayerNorm(encoder_dim)
+
+        # (6) 최종 순차적 구조
+        self.sequential = nn.Sequential(
+            ff_module_1,
+            mhsa_module,
+            *conv_stack,  # 단일 ConformerConvModule 대신 여러 개의 모듈
+            ff_module_2,
+            layer_norm
+        )
     def forward(self, inputs: Tensor) -> Tensor:
         return self.sequential(inputs)
     
@@ -125,7 +148,12 @@ class FeedForwardModule(nn.Module):
             nn.Dropout(p=dropout_p),
         )
 
-    def forward(self, inputs: Tensor) -> Tensor:
+    def forward(self, inputs: Tensor):
+        return checkpoint(
+            self._forward, (inputs, ), self.parameters(), True
+        )
+
+    def _forward(self, inputs: Tensor) -> Tensor:
         return self.sequential(inputs)
     
 class ResidualConnectionModule(nn.Module):
@@ -138,7 +166,12 @@ class ResidualConnectionModule(nn.Module):
         self.module = module
         self.module_factor = module_factor
         self.input_factor = input_factor
-        
+
+    # def forward(self, inputs: Tensor):
+    #     return checkpoint(
+    #         self._forward, (inputs, ), self.parameters(), True
+    #     )
+    
     def forward(self, inputs: Tensor) -> Tensor:
         module_out = (self.module(inputs) * self.module_factor)
         inputs_out = (inputs * self.input_factor)
@@ -219,6 +252,7 @@ class RelPositionalEncoding(nn.Module):
         pe = torch.cat([pe_positive, pe_negative], dim=1)
         self.pe = pe.to(device=x.device, dtype=x.dtype)
 
+
     def forward(self, x: Tensor) -> Tensor:
         """
         Args:
@@ -287,13 +321,18 @@ class ConformerConvModule(nn.Module):
         #     nn.Dropout(p=dropout_p),
         # )
 
+    # def forward(self, inputs: Tensor):
+    #     return checkpoint(
+    #         self._forward, (inputs,), self.parameters(), True
+    #     )
+    
     def forward(self, inputs: Tensor) -> Tensor:
         original_length = inputs.size(1) 
         x = inputs
         for layer in self.sequential:
             x = layer(x)
         # 스트라이드 다운샘플링된 경우 업샘플링으로 길이 복원
-
+        # You must modify the length of x to original_length not uses interpolate
         if self.stride_size > 1:
             x = F.interpolate(x, size=original_length, mode='linear', align_corners=False)
             # out: (batch, dim, original_length)로 시간축 길이 복구
@@ -359,8 +398,12 @@ class PointwiseConv1d(nn.Module):
             padding=padding,
             bias=bias,
         )
-
-    def forward(self, inputs: Tensor) -> Tensor:
+    
+    def forward(self, inputs: Tensor):
+        return checkpoint(
+            self._forward, (inputs,), self.parameters(), True
+        )
+    def _forward(self, inputs: Tensor) -> Tensor:
         return self.conv(inputs)
     
 class Transpose(nn.Module):
@@ -411,9 +454,12 @@ class DepthwiseConv1d(nn.Module):
             padding=padding,
             bias=bias,
         )
+    def forward(self, inputs: Tensor):
+        return checkpoint(
+            self._forward, (inputs,), self.parameters(), True
+        )
 
-
-    def forward(self, inputs: Tensor) -> Tensor:
+    def _forward(self, inputs: Tensor) -> Tensor:
         return self.conv(inputs)
     
 class RelativeMultiHeadAttention(nn.Module):
@@ -462,6 +508,7 @@ class RelativeMultiHeadAttention(nn.Module):
 
         self.out_proj = Linear(d_model, d_model)
 
+
     def forward(
             self,
             query: Tensor,
@@ -470,6 +517,7 @@ class RelativeMultiHeadAttention(nn.Module):
             pos_embedding: Tensor,
             mask: Optional[Tensor] = None,
     ) -> Tensor:
+
         batch_size = value.size(0)
 
         query = self.query_proj(query).view(batch_size, -1, self.num_heads, self.d_head)
@@ -516,6 +564,7 @@ class Linear(nn.Module):
         init.xavier_uniform_(self.linear.weight)
         if bias:
             init.zeros_(self.linear.bias)
+
 
     def forward(self, x: Tensor) -> Tensor:
         return self.linear(x)

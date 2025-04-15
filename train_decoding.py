@@ -1,14 +1,17 @@
+"""
+Training script for the Dewave EEG-to-Text decoding model.
+Implements a two-step training process with customizable configurations.
+"""
+
 import os
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.optim import lr_scheduler
-from torch.utils.data import Dataset, DataLoader, RandomSampler, SequentialSampler
+from torch.utils.data import DataLoader
 import pickle
 import json
-import matplotlib.pyplot as plt
-from glob import glob
 import time
 import copy
 from tqdm import tqdm
@@ -16,9 +19,39 @@ from transformers import BartTokenizer, BartForConditionalGeneration, BartConfig
 from data import ZuCo_dataset
 from model_decoding import Dewave
 from config import get_config
+from types_ import *
 
 
-def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num_epochs=25, checkpoint_path_best = './checkpoints/decoding/best/temp_decoding.pt', checkpoint_path_last = './checkpoints/decoding/last/temp_decoding.pt', stage = 'first'):
+def train_model(
+    dataloaders: Dict[str, DataLoader],
+    device: torch.device,
+    model: nn.Module,
+    criterion: nn.Module,
+    optimizer: optim.Optimizer,
+    scheduler: lr_scheduler._LRScheduler,
+    num_epochs: int = 25,
+    checkpoint_path_best: str = './checkpoints/decoding/best/temp_decoding.pt',
+    checkpoint_path_last: str = './checkpoints/decoding/last/temp_decoding.pt',
+    stage: str = 'first'
+) -> nn.Module:
+    """
+    Train the Dewave model with validation.
+
+    Args:
+        dataloaders: Dictionary containing train and dev dataloaders
+        device: Device to run the training on
+        model: Model to train
+        criterion: Loss criterion
+        optimizer: Optimizer for training
+        scheduler: Learning rate scheduler
+        num_epochs: Number of epochs to train
+        checkpoint_path_best: Path to save best model checkpoint
+        checkpoint_path_last: Path to save last model checkpoint
+        stage: Training stage identifier
+
+    Returns:
+        nn.Module: Trained model with best weights
+    """
     # modified from: https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
     since = time.time()
       
@@ -39,12 +72,13 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
             running_loss = 0.0
 
             # Iterate over data.
-            for input_embeddings, seq_len, input_masks, input_mask_invert, target_ids, target_mask, sentiment_labels in tqdm(dataloaders[phase]):
-                
+            for input_embeddings, seq_len, input_masks, input_mask_invert, target_ids, target_mask, rawEEG in tqdm(dataloaders[phase]):
+
                 # load in batch
-                input_embeddings_batch = input_embeddings.to(device).float()
-                input_masks_batch = input_masks.to(device)
-                input_mask_invert_batch = input_mask_invert.to(device)
+                input_embeddings_batch = rawEEG.to(device).float()
+                # input_masks_batch = input_masks.to(device)
+                # input_mask_invert_batch = input_mask_invert.to(device)
+                input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
                 target_ids_batch = target_ids.to(device)
                 context = target_ids_batch.clone()
                 """replace padding ids in target_ids with -100"""
@@ -56,42 +90,15 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
                 # forward
     	        # track history if only in train
                 with torch.set_grad_enabled(phase == 'train'):
-                    out, loss = model(input_embeddings_batch, context,input_masks_batch,target_ids_batch, stage=stage)
-                    
-
-                    """calculate loss"""
-                    # logits = seq2seqLMoutput.logits # 8*48*50265
-                    # logits = logits.permute(0,2,1) # 8*50265*48
-
-                    # loss = criterion(logits, target_ids_batch_label) # calculate cross entropy loss only on encoded target parts
-                    # NOTE: my criterion not used
-
-                    # """check prediction, instance 0 of each batch"""
-                    # print('target size:', target_ids_batch.size(), ',original logits size:', logits.size(), ',target_mask size', target_mask_batch.size())
-                    # logits = logits.permute(0,2,1)
-                    # for idx in [0]:
-                    #     print(f'-- instance {idx} --')
-                    #     # print('permuted logits size:', logits.size())
-                    #     probs = logits[idx].softmax(dim = 1)
-                    #     # print('probs size:', probs.size())
-                    #     values, predictions = probs.topk(1)
-                    #     # print('predictions before squeeze:',predictions.size())
-                    #     predictions = torch.squeeze(predictions)
-                    #     # print('predictions:',predictions)
-                    #     # print('target mask:', target_mask_batch[idx])
-                    #     # print('[DEBUG]target tokens:',tokenizer.decode(target_ids_batch_copy[idx]))
-                    #     print('[DEBUG]predicted tokens:',tokenizer.decode(predictions))
-                
+                    out, loss = model(input_embeddings_batch, context, input_masks_batch, target_ids_batch, stage=stage)# out.logits shape 8*48*50265
+                                 
                     # backward + optimize only if in training phase
                     if phase == 'train':
-                        # with torch.autograd.detect_anomaly():
                         loss.sum().backward()
                         optimizer.step()
 
                 # statistics
                 running_loss += loss.sum().item() * input_embeddings_batch.size()[0] # batch loss
-                # print('[DEBUG]loss:',loss.item())
-                # print('#################################')
                 
 
             if phase == 'train':
@@ -108,11 +115,6 @@ def train_model(dataloaders, device, model, criterion, optimizer, scheduler, num
                 '''save checkpoint'''
                 torch.save(model.state_dict(), checkpoint_path_best)
                 print(f'update best on dev checkpoint: {checkpoint_path_best}')
-                # with torch.set_grad_enabled(False):
-                #     traced_model_1 = torch.jit.trace(model, (torch.rand(1, 56, 840).to(device), torch.randint(1, 56).to(device), torch.rand(1, 56).to(device), torch.rand(1, 56).to(device)))
-                #     traced_model_32 = torch.jit.trace(model, (torch.rand(32, 56, 840).to(device), torch.randint(32, 56).to(device), torch.rand(32, 56).to(device), torch.rand(32, 56).to(device)))
-                # torch.jit.save(traced_model_1, checkpoint_path_best[:-3]+'_1_jit.pt')
-                # torch.jit.save(traced_model_32, checkpoint_path_best[:-3]+'_32_jit.pt')
         print()
 
     time_elapsed = time.time() - since
@@ -147,9 +149,7 @@ if __name__ == '__main__':
     batch_size = args['batch_size']
     
     model_name = args['model_name']
-    # model_name = 'BrainTranslatorNaive' # with no additional transformers
-    # model_name = 'BrainTranslator' 
-    
+
     # task_name = 'task1'
     # task_name = 'task1_task2'
     # task_name = 'task1_task2_task3'
@@ -164,7 +164,7 @@ if __name__ == '__main__':
     skip_step_one = args['skip_step_one']
     load_step1_checkpoint = args['load_step1_checkpoint']
     use_random_init = args['use_random_init']
-    device_ids = [0] # device setting
+    device_ids = [0,1] # device setting
 
     if use_random_init and skip_step_one:
         step2_lr = 5*1e-4
@@ -197,7 +197,6 @@ if __name__ == '__main__':
     # eeg_type_choice = 'GD
     eeg_type_choice = args['eeg_type']
     print(f'[INFO]eeg type {eeg_type_choice}')
-    # bands_choice = ['_t1'] 
     # bands_choice = ['_t1','_t2','_a1','_a2','_b1','_b2','_g1','_g2'] 
     bands_choice = args['eeg_bands']
     print(f'[INFO]using bands {bands_choice}')
@@ -225,19 +224,19 @@ if __name__ == '__main__':
     ''' set up dataloader '''
     whole_dataset_dicts = []
     if 'task1' in task_name:
-        dataset_path_task1 = '/home/saul_park/workspace/data/dataset/ZuCo/task1- SR/pickle/task1- SR-dataset.pickle'
+        dataset_path_task1 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
         with open(dataset_path_task1, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task2' in task_name:
-        dataset_path_task2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2 - NR/pickle/task2 - NR-dataset.pickle'
+        dataset_path_task2 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
         with open(dataset_path_task2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task3' in task_name:
-        dataset_path_task3 = '/home/saul_park/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
+        dataset_path_task3 = '/home/saul_park/workspace/data/dataset/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
         with open(dataset_path_task3, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+        dataset_path_taskNRv2 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
         with open(dataset_path_taskNRv2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
 
@@ -251,8 +250,8 @@ if __name__ == '__main__':
     with open(os.path.join(cfg_dir,f'{save_name}.json'), 'w') as out_config:
         json.dump(args, out_config, indent = 4)
 
-    if model_name in ['BrainTranslator','BrainTranslatorNaive']:
-        tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
+
+    tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
 
     # train dataset
     train_set = ZuCo_dataset(whole_dataset_dicts, 'train', tokenizer, subject = subject_choice, eeg_type = eeg_type_choice, bands = bands_choice, setting = dataset_setting, test_input=train_input)
@@ -282,9 +281,9 @@ if __name__ == '__main__':
         else:
             pretrained = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
 
-        model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 1024, num_embeddings = 512)
+        model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
     model.to(device)
-    model = torch.nn.DataParallel(model, device_ids=device_ids)
+    # model = torch.nn.DataParallel(model, device_ids=device_ids)
     
     ''' training loop '''
 
@@ -293,27 +292,21 @@ if __name__ == '__main__':
     ######################################################
 
     # closely follow BART paper
-    if model_name in ['BrainTranslator','BrainTranslatorNaive', 'PegasusTranslator', 'T5Translator']:
-        for name, param in model.named_parameters():
-            if param.requires_grad and 'pretrained' in name:
-                if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                    continue
-                else:
-                    param.requires_grad = False
 
-    elif model_name == 'BertGeneration':
-        for name, param in model.named_parameters():
-            if param.requires_grad and 'pretrained' in name:
-                if ('embeddings' in name) or ('encoder.layer.0' in name):
-                    continue
-                else:
-                    param.requires_grad = False
+    for name, param in model.named_parameters():
+        if param.requires_grad and 'pretrained' in name:
+            if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+                continue
+            else:
+                param.requires_grad = False
+
         ''' set up loss function '''
     criterion = nn.CrossEntropyLoss()
     optimizer_step_pretrian = optim.SGD(model.parameters(), lr=0.0005, momentum=0.9)
 
     exp_lr_scheduler_pretrian = lr_scheduler.StepLR(optimizer_step_pretrian, step_size=30, gamma=0.1)
 
+    # SGD algorithm with a learning rate of 0.0005 for 30 epochs with 0.1 times the learning rate decrease at epoch 20
     model = train_model(dataloaders, device, model, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, num_epochs=30, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'pretrained')
     if skip_step_one:
         if load_step1_checkpoint:
@@ -329,17 +322,18 @@ if __name__ == '__main__':
 
         exp_lr_scheduler_step1 = lr_scheduler.StepLR(optimizer_step1, step_size=20, gamma=0.1)
 
-
-
         print('=== start Step1 training ... ===')
         # print training layers
         show_require_grad_layers(model)
         # return best loss model from step1 training
+        # optimized by the SGD optimizer with a learning rate of 0.0005 for 35 epochs
         model = train_model(dataloaders, device, model, criterion, optimizer_step1, exp_lr_scheduler_step1, num_epochs=num_epochs_step1, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'first')
 
     ######################################################
     '''step two trainig: update whole model for a few iterations'''
     ######################################################
+
+    # language model θBART is opened to fine-tune the whole system.
     for name, param in model.named_parameters():
         param.requires_grad = True
 
@@ -350,11 +344,10 @@ if __name__ == '__main__':
 
     print()
     print('=== start Step2 training ... ===')
+
     # print training layers
     show_require_grad_layers(model)
     
-    '''main loop'''
+    '''second stage'''
+    # the second stage is optimized by the SGD optimizer with a learning rate of 1e − 6 for 35 epochs.
     trained_model = train_model(dataloaders, device, model, criterion, optimizer_step2, exp_lr_scheduler_step2, num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
-
-    # '''save checkpoint'''
-    # torch.save(trained_model.state_dict(), os.path.join(save_path,output_checkpoint_name))
