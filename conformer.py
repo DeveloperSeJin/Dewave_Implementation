@@ -45,12 +45,22 @@ class ConformerBlock(nn.Module):
             feed_forward_dropout_p: float = 0.1,
             attention_dropout_p: float = 0.1,
             conv_dropout_p: float = 0.1,
-            conv_kernel_size: list = [31],
+            conv_kernel_size: Union[int, List[int]] = [31],
             half_step_residual: bool = True,
-            stride_size: list = [1],
+            stride_size: Union[int, List[int]] = [1],
     ):
-        assert len(stride_size) == len(conv_kernel_size), 'You must adjust same length between stride size and kernel size'
+        
+        
         super(ConformerBlock, self).__init__()
+        
+
+        if isinstance(conv_kernel_size, list):
+            assert len(conv_kernel_size) == 1
+            conv_kernel_size = conv_kernel_size[0]
+        if isinstance(stride_size, list):
+            assert len(stride_size) == 1
+            stride_size = stride_size[0]
+        
         if half_step_residual:
             self.feed_forward_residual_factor = 0.5
         else:
@@ -76,19 +86,26 @@ class ConformerBlock(nn.Module):
         
         # Different from before
         # (3) ConformerConvModule 여러 개를 쌓기 위한 리스트
-        conv_stack = []
-        for k, s in zip(conv_kernel_size, stride_size):
-            conv_stack.append(
-                ResidualConnectionModule(
-                    module=ConformerConvModule(
-                        in_channels=encoder_dim,
-                        kernel_size=k,
-                        expansion_factor=conv_expansion_factor,
-                        dropout_p=conv_dropout_p,
-                        stride_size=s,
-                    ),
-                )
+        if isinstance(conv_kernel_size, list):
+            assert len(conv_kernel_size) == 1, "只允许单值 conv_kernel_size"
+            conv_kernel = conv_kernel_size[0]
+        else:
+            conv_kernel = conv_kernel_size
+        if isinstance(stride_size, list):
+            assert len(stride_size) == 1, "只允许单值 stride_size"
+            conv_stride = stride_size[0]
+        else:
+            conv_stride = stride_size
+
+        self.conv_module = ResidualConnectionModule(
+            module=ConformerConvModule(
+                in_channels=encoder_dim,
+                kernel_size=conv_kernel,
+                expansion_factor=conv_expansion_factor,
+                dropout_p=conv_dropout_p,
+                stride_size=conv_stride,
             )
+        )
         # 리스트를 unpack(*)하여 nn.Sequential 내부에 삽입
         
         # (4) 두 번째 FeedForward 모듈
@@ -108,7 +125,7 @@ class ConformerBlock(nn.Module):
         self.sequential = nn.Sequential(
             ff_module_1,
             mhsa_module,
-            *conv_stack,  # 단일 ConformerConvModule 대신 여러 개의 모듈
+            self.conv_module,  
             ff_module_2,
             layer_norm
         )

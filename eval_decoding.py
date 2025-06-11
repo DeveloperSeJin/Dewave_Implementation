@@ -122,7 +122,8 @@ def eval_model(
             
 
             # Generate predictions
-            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, target_ids_batch,
+            dummy_decoder_inputs_ids = torch.tensor([[tokenizer.pad_token_id]]).to(device)
+            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, target_ids_batch,dummy_decoder_inputs_ids, 
                                        max_length=56,
                                        num_beams=5,
                                        do_sample=True,
@@ -296,19 +297,19 @@ if __name__ == '__main__':
     ''' set up dataloader '''
     whole_dataset_dicts = []
     if 'task1' in task_name:
-        dataset_path_task1 = '/home/saul_park/workspace/data/dataset/ZuCo/task1- SR/pickle/task1- SR-dataset.pickle'
+        dataset_path_task1 = './dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
         with open(dataset_path_task1, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task2' in task_name:
-        dataset_path_task2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2 - NR/pickle/task2 - NR-dataset.pickle'
+        dataset_path_task2 = './dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
         with open(dataset_path_task2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task3' in task_name:
-        dataset_path_task3 = '/home/saul_park/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
+        dataset_path_task3 = '/home/zaynhua/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
         with open(dataset_path_task3, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = '/home/saul_park/workspace/data/dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+        dataset_path_taskNRv2 = './dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
         with open(dataset_path_taskNRv2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
 
@@ -339,7 +340,7 @@ if __name__ == '__main__':
     else:
         in_feature = 105 * len(bands_choice)
         additional_encoder_nhead = 8
-    model = Dewave(pretrained_bart, input_type='rawEEG', embedding_dim = 1024, num_embeddings = 512)
+    model = Dewave(pretrained_bart, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
 
     state_dict = torch.load(checkpoint_path)
     # new_state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}

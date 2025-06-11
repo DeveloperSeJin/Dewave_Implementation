@@ -17,43 +17,82 @@ from util import checkpoint
 
 
 # L_{\text{contrast}} = -\frac{1}{n} \sum \log [\frac{\exp(s_{ii} / \tau)}{\sum_{k=1}^{N} \exp(s_{ik} / \tau)} ], \quad s_{ij} = \mathbf{z}_q(\mathbf{x}^i)^T \mathbf{z}_t(j)
+def cos_sim(A, B, dim: int = -1, eps: float = 1e-4):
+    # ℓ2‑norm
+    norm_A = F.normalize(A, p=2, dim=dim, eps=eps)
+    norm_B = F.normalize(B, p=2, dim=dim, eps=eps)
+    # No longer clamp(min=0) - negative similarities are preserved
+    return torch.matmul(norm_A, norm_B.transpose(-1, -2))
+
+
 class ContrastiveLatentLoss(nn.Module):
-    def __init__(self, gamma: float = 0.07, seq_len: int = 56, batch_size: int = 32) -> None:
-        
+    def __init__(self, gamma: float = 0.07):
         """
         Contrastive loss for aligning EEG Condition with Text Latent in Latent Diffusion Model (LDM).
         """
         super(ContrastiveLatentLoss, self).__init__()
         self.gamma = gamma
+        # 额外内部常量：安全剪裁阈值，不改变外部接口
+        self._clip_val = 50.0
 
-    def forward(self, text_latent: torch.Tensor, eeg_condition: torch.Tensor) -> torch.Tensor:
+    def forward(self, text_latent: torch.Tensor,
+                eeg_condition: torch.Tensor) -> torch.Tensor:
         """
         Args:
-            text_latent (torch.Tensor): Latent representation of text (batch_size, latent_dim)
-            eeg_condition (torch.Tensor): EEG-based Condition Vector (batch_size, latent_dim)
-        
-        Returns:
-            torch.Tensor: Contrastive loss value
+            text_latent (torch.Tensor): (batch_size, seq_len, hidden_dim)
+            eeg_condition (torch.Tensor): (batch_size, seq_len, hidden_dim)
         """
-        batch_size, seq_len, _ = text_latent.shape
+        batch_size, seq_len, hidden_dim = text_latent.shape
 
-        E = F.normalize(eeg_condition, dim=2)
-        T = F.normalize(text_latent, dim=2)
+        # Normalization (keep the original variable name)
+        E = F.normalize(eeg_condition, dim=-1)
+        T = F.normalize(text_latent, dim=-1)
 
-        # Calculate similarity matrix
-        similarity = torch.matmul(E, T.transpose(1,2)) / self.gamma # [batch_size, seq_len, seq_len]
+        # Calculate similarity and temperature scaling
+        similarity = torch.matmul(E, T.transpose(1, 2)) / self.gamma   # (B,S,S)
 
-        # Create ground truth labels
-        labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size,1).to(eeg_condition.device) # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
+        # Re: clip to [-_clip_val, +_clip_val] to prevent exp overflow
+        similarity = similarity.clamp(min=-self._clip_val,
+                                      max=+self._clip_val)
 
-        # Reshape for loss calculation
+        # Generate diagonal labels
+        labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size, 1) \
+                 .to(eeg_condition.device)          # shape (B,S)
+
+        # Change to 2-D cross entropy calculation
         similarity_flat = similarity.reshape(batch_size * seq_len, seq_len)
         labels_flat = labels.reshape(batch_size * seq_len)
 
-        # Calculate word-level contrastive loss
         loss = F.cross_entropy(similarity_flat, labels_flat)
-        
         return loss
+        # 归一化
+        # E = F.normalize(eeg_condition, dim=-1)
+        # T = F.normalize(text_latent, dim=-1)
+
+        # # 1) Text→EEG similarity, shape [B, S, S]
+        # sim_te = torch.matmul(T, E.transpose(1,2)) / self.gamma
+        # # 2) EEG→Text similarity (transpose the inputs)
+        # sim_et = torch.matmul(E, T.transpose(1,2)) / self.gamma
+
+        # # 裁剪，防止 exp 溢出
+        # sim_te = sim_te.clamp(-self._clip_val, self._clip_val)
+        # sim_et = sim_et.clamp(-self._clip_val, self._clip_val)
+
+        # # 构造对角标签：每个句子里第 i 个 token 应与第 i 个对齐
+        # batch_size, seq_len, _ = text_latent.shape
+        # labels = torch.arange(seq_len, device=sim_te.device).unsqueeze(0).repeat(batch_size,1)
+
+        # # 展平
+        # sim_te_flat = sim_te.reshape(batch_size*seq_len, seq_len)
+        # sim_et_flat = sim_et.reshape(batch_size*seq_len, seq_len)
+        # labels_flat = labels.reshape(batch_size*seq_len)
+
+        # # 计算两个方向的交叉熵
+        # loss_te = F.cross_entropy(sim_te_flat, labels_flat)
+        # loss_et = F.cross_entropy(sim_et_flat, labels_flat)
+
+        # # 返回对称 InfoNCE loss
+        # return 0.5 * (loss_te + loss_et)       
     
 
     
@@ -215,16 +254,33 @@ class Encoder(nn.Module):
         Encoder module using Conformer blocks and additional transformer encoder.
         """
         super(Encoder, self).__init__()
-        kernel_size = [10, 3, 3, 3, 2]
-        stride_size = [3,2,2,2,2]
+        kernel_sizes = [10, 3, 3, 3, 2]
+        stride_sizes = [3,2,2,2,2]
 
-        self.conformer = ConformerBlock(
-            encoder_dim=512,
-            num_attention_heads=4,
-            feed_forward_expansion_factor=512,
-            conv_kernel_size = kernel_size,
-            stride_size = stride_size
-        )
+        # self.conformer = ConformerBlock(
+        #     encoder_dim=512,
+        #     num_attention_heads=4,
+        #     feed_forward_expansion_factor=4, # error :feed_forward_expansion_factor=512,
+        #     conv_kernel_size = kernel_size,
+        #     stride_size = stride_size
+        # )
+        # Multi-layer Conformer
+        num_conformer_layers = len(kernel_sizes)  # 5 blocks
+        self.conformers = nn.Sequential(*[
+            ConformerBlock(
+                encoder_dim=512,
+                num_attention_heads=4,
+                feed_forward_expansion_factor=4,
+                conv_expansion_factor=2,
+                feed_forward_dropout_p=0.1,
+                attention_dropout_p=0.1,
+                conv_dropout_p=0.1,
+                conv_kernel_size=kernel_sizes[i],  # 单值
+                stride_size=stride_sizes[i],       # 单值
+                half_step_residual=True
+            )
+            for i in range(num_conformer_layers)
+        ])
 
         self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=8,  dim_feedforward = 512, batch_first=True)
         self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=6)
@@ -244,7 +300,7 @@ class Encoder(nn.Module):
         )
 
     def _forward(self, x):
-        conv_out = self.conformer(x)
+        conv_out = self.conformers(x)
         out = self.additional_encoder(conv_out)
         return out
     
@@ -367,6 +423,11 @@ class Dewave(nn.Module):
         self.encoder = Encoder()
         self.decoder = Decoder()
         self.language_model = pretrained_layer
+        
+        # ———————————— frozen BART Encoder（Only fine-tune Decoder） ————————————
+        for name, param in self.language_model.named_parameters():
+            if "decoder" not in name:
+                param.requires_grad = False
 
         # DeWave uses a codex with size 2048
         # codex latent is an embedding with size 512.
@@ -443,7 +504,8 @@ class Dewave(nn.Module):
             out = self.language_model(inputs_embeds = out, attention_mask = input_masks_batch,
                                             return_dict = True, labels = target_ids_batch)
             loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
-
+            # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss, text_embedding= text_emb, eeg_embedding = z_q)
+  
         return out, loss
         # return out
     
@@ -454,6 +516,7 @@ class Dewave(nn.Module):
         input_masks_batch: torch.Tensor,
         input_masks_invert: torch.Tensor,
         target_ids_batch_converted: torch.Tensor,
+        dummy_decoder_inputs_ids: torch.Tensor,
         generation_config: Optional[Any] = None,
         logits_processor: Optional[Any] = None,
         stopping_criteria: Optional[Any] = None,
@@ -487,7 +550,7 @@ class Dewave(nn.Module):
             **kwargs: Additional arguments for generation
 
         Returns:
-            torch.Tensor: Generated token IDs
+            torch.Tensor: Generated token I Ds
         """
 
         # Process through embedder
@@ -499,20 +562,21 @@ class Dewave(nn.Module):
         # Apply vector quantization
         z_q, vq_loss = self.vq_layer(z_c)
         out = self.fc(z_q)
-
+        
         output=self.language_model.generate(
             inputs_embeds = out,
-            attention_mask = input_masks_batch,
-            labels = target_ids_batch_converted,
-            generation_config=generation_config,
-            logits_processor=logits_processor,
-            stopping_criteria=stopping_criteria,
-            prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
-            synced_gpus=synced_gpus,
-            assistant_model=assistant_model,
-            streamer=streamer,
-            negative_prompt_ids=negative_prompt_ids,
-            negative_prompt_attention_mask=negative_prompt_attention_mask,
+            attention_mask = input_masks_batch[:,:out.shape[1]],
+            decoder_input_ids = dummy_decoder_inputs_ids,
+            # labels = target_ids_batch_converted,
+            # generation_config=generation_config,
+            # logits_processor=logits_processor,
+            # stopping_criteria=stopping_criteria,
+            # prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
+            # synced_gpus=synced_gpus,
+            # assistant_model=assistant_model,
+            # streamer=streamer,
+            # negative_prompt_ids=negative_prompt_ids,
+            # negative_prompt_attention_mask=negative_prompt_attention_mask,
             **kwargs,)
         return output
 

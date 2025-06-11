@@ -95,6 +95,7 @@ def train_model(
                     # backward + optimize only if in training phase
                     if phase == 'train':
                         loss.sum().backward()
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
                         optimizer.step()
 
                 # statistics
@@ -138,6 +139,8 @@ def show_require_grad_layers(model):
 if __name__ == '__main__':
     args = get_config('train_decoding')
 
+    input_mode = args['train_input']
+    
     ''' config param'''
     dataset_setting = 'unique_sent'
     
@@ -224,19 +227,19 @@ if __name__ == '__main__':
     ''' set up dataloader '''
     whole_dataset_dicts = []
     if 'task1' in task_name:
-        dataset_path_task1 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
+        dataset_path_task1 = './dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
         with open(dataset_path_task1, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task2' in task_name:
-        dataset_path_task2 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
+        dataset_path_task2 = './dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
         with open(dataset_path_task2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task3' in task_name:
-        dataset_path_task3 = '/home/saul_park/workspace/data/dataset/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
+        dataset_path_task3 = '/home/zaynhua/workspace/data/dataset/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
         with open(dataset_path_task3, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = '/home/saul_park/workspace/code/EEG-To-Text/dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+        dataset_path_taskNRv2 = './dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
         with open(dataset_path_taskNRv2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
 
@@ -300,7 +303,7 @@ if __name__ == '__main__':
             else:
                 param.requires_grad = False
 
-        ''' set up loss function '''
+    ''' set up loss function '''
     criterion = nn.CrossEntropyLoss()
     optimizer_step_pretrian = optim.SGD(model.parameters(), lr=0.0005, momentum=0.9)
 
@@ -316,7 +319,6 @@ if __name__ == '__main__':
         else:
             print('skip step one, start from scratch at step two')
     else:
-
         ''' set up optimizer and scheduler'''
         optimizer_step1 = optim.SGD(filter(lambda p: p.requires_grad, model.parameters()), lr=step1_lr, momentum=0.9)
 
