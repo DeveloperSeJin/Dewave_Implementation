@@ -99,7 +99,7 @@ class ContrastiveLatentLoss(nn.Module):
 class rawEEGEmbedder(nn.Module):
     def __init__(self, seq_len: int = 56, channel: int = 105, 
                  dim_feedforward: int = 512, d_model: int = 512, 
-                 num_heads: int = 8, num_layers: int = 1) -> None:
+                 num_heads: int = 8, num_layers: int = 6) -> None:
         """
         Raw EEG signal embedder using CNN and Transformer.
 
@@ -452,9 +452,9 @@ class Dewave(nn.Module):
         # DeWave uses a codex with size 2048
         # codex latent is an embedding with size 512.
         self.vq_layer = VectorQuantizer(
-            embedding_dim,
-            num_embeddings,
-            self.beta)
+            num_embeddings=2048,
+            embedding_dim=512,
+            beta =self.beta)
         
         self.contrastive_learning = ContrastiveLatentLoss()
 
@@ -520,13 +520,24 @@ class Dewave(nn.Module):
         text_emb = self.projector(text_emb)
 
         if stage == 'pretrained':
-            out = self.decode(z_q)
-            recon_loss = F.mse_loss(out, x)
-            # loss = self.loss_function(text_embedding = text_emb,eeg_embedding = z_q, recon_loss = recon_loss, vq_loss=vq_loss)
+            # out = self.decode(z_q)
+            # recon_loss = F.mse_loss(out, x)
+            # # loss = self.loss_function(text_embedding = text_emb,eeg_embedding = z_q, recon_loss = recon_loss, vq_loss=vq_loss)
+            # if self.input_type=='rawEEG':
+            #     loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
+            # else:
+            #     loss = self.loss_function(recon_loss=recon_loss, vq_loss=vq_loss)
             if self.input_type=='rawEEG':
+                out = self.decode(z_q)
+                recon_loss = F.mse_loss(out, x)
                 loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
             else:
-                loss = self.loss_function(recon_loss=recon_loss, vq_loss=vq_loss)
+                inputs_embeds = self.fc(z_q)  # 512→1024
+                lm_out = self.language_model(inputs_embeds=inputs_embeds, attention_mask=input_masks_batch, labels=target_ids_batch)
+                ce_loss = lm_out.loss
+                loss = ce_loss + vq_loss
+            return None, loss
+        
         else:
             out = self.fc(z_q)
             out = self.language_model(inputs_embeds = out, attention_mask = input_masks_batch,
