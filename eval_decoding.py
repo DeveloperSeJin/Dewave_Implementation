@@ -79,11 +79,21 @@ def eval_model(
         # Process each batch from test dataloader
         for input_embeddings, seq_len, input_masks, input_mask_invert, target_ids, target_mask, rawEEG in tqdm(dataloaders['test']):
             # load in batch
-            input_embeddings_batch = rawEEG.to(device).float() # B, 56, 840
-            # input_masks_batch = input_masks.to(device) # B, 56
-            input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
+            # input_embeddings_batch = rawEEG.to(device).float() # B, 56, 840
+            # # input_masks_batch = input_masks.to(device) # B, 56
+            # input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
+            
+            if model.input_type == 'rawEEG':
+                input_embeddings_batch = rawEEG.to(device).float()
+                input_masks_batch = torch.ones([rawEEG.shape[0], rawEEG.shape[2]]).to(device)
+                input_mask_invert_batch = torch.zeros_like(input_masks_batch)
+            else:
+                input_embeddings_batch = input_embeddings.to(device).float()
+                input_masks_batch = input_masks.to(device)
+                input_mask_invert_batch = input_mask_invert.to(device)
+            
+            
             target_ids_batch = target_ids.to(device) # B, 56
-            input_mask_invert_batch = input_mask_invert.to(device) # B, 56
             context = target_ids_batch.clone()
 
             # Convert target IDs to tokens and strings
@@ -100,7 +110,7 @@ def eval_model(
             target_ids_batch[target_ids_batch == tokenizer.pad_token_id] = -100 
 
             # Teacher forcing evaluation
-            out, loss = model(input_embeddings_batch, context, input_masks_batch, target_ids_batch, stage='eval')
+            out, loss = model(input_embeddings_batch, context, input_masks_batch, input_mask_invert_batch, target_ids_batch, stage='eval')
             logits_previous = out.logits
             probs_previous = logits_previous[0].softmax(dim = 1)
             values_previous, predictions_previous = probs_previous.topk(1)
@@ -123,7 +133,7 @@ def eval_model(
 
             # Generate predictions
             dummy_decoder_inputs_ids = torch.tensor([[tokenizer.pad_token_id]]).to(device)
-            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, target_ids_batch,dummy_decoder_inputs_ids, 
+            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, dummy_decoder_inputs_ids, 
                                        max_length=56,
                                        num_beams=5,
                                        do_sample=True,
@@ -236,17 +246,22 @@ def eval_model(
             else:
                 file_results.write(str(line) + "\n")
 
-
+args = get_config('eval_decoding')
+test_input = args['test_input']
+print(f"[INFO] test_input = {test_input}")
+train_input = args['train_input']
+print(f"[INFO] train_input = {train_input}")
 
 if __name__ == '__main__': 
     batch_size = 1
     ''' get args'''
-    args = get_config('eval_decoding')
-    test_input = args['test_input']
-    print("test_input is:", test_input)
-    train_input = args['train_input']
-    print("train_input is:", train_input)
-    ''' load training config'''
+    # args = get_config('eval_decoding')
+    # test_input = args['test_input']
+    # print("test_input is:", test_input)
+    # train_input = args['train_input']
+    # print("train_input is:", train_input)
+    # ''' load training config'''
+    
     training_config = json.load(open(args['config_path']))
 
 
@@ -340,7 +355,13 @@ if __name__ == '__main__':
     else:
         in_feature = 105 * len(bands_choice)
         additional_encoder_nhead = 8
-    model = Dewave(pretrained_bart, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
+    # model = Dewave(pretrained_bart, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
+    input_type = 'rawEEG' if train_input.lower().startswith('raw') else 'features'
+    print(f"[INFO] eval using mode input_type = {input_type}")
+    model = Dewave(pretrained_bart,
+                   input_type=input_type,
+                   embedding_dim=2048,
+                   num_embeddings=512)
 
     state_dict = torch.load(checkpoint_path)
     # new_state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}
