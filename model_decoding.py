@@ -99,7 +99,7 @@ class ContrastiveLatentLoss(nn.Module):
 class rawEEGEmbedder(nn.Module):
     def __init__(self, seq_len: int = 56, channel: int = 105, 
                  dim_feedforward: int = 512, d_model: int = 512, 
-                 num_heads: int = 4, num_layers: int = 3) -> None:
+                 num_heads: int = 8, num_layers: int = 1) -> None:
         """
         Raw EEG signal embedder using CNN and Transformer.
 
@@ -203,7 +203,7 @@ class EEGEmbedder(nn.Module):
                  in_feature: int = 840,
                  decoder_embedding_size: int = 512,
                  additional_encoder_nhead: int = 8,
-                 additional_encoder_dim_feedforward: int = 512) -> None:
+                 additional_encoder_dim_feedforward: int = 2048) -> None:
         """
         EEG feature embedder using Transformer.
 
@@ -288,7 +288,7 @@ class Encoder(nn.Module):
         self.conformers = nn.Sequential(*[
             ConformerBlock(
                 encoder_dim=512,
-                num_attention_heads=4,
+                num_attention_heads=8,
                 feed_forward_expansion_factor=4,
                 conv_expansion_factor=2,
                 feed_forward_dropout_p=0.1,
@@ -301,7 +301,7 @@ class Encoder(nn.Module):
             for i in range(num_conformer_layers)
         ])
 
-        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=8,  dim_feedforward = 512, batch_first=True)
+        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=8,  dim_feedforward = 2048, batch_first=True)
         self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=6)
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -445,9 +445,9 @@ class Dewave(nn.Module):
         self.language_model = pretrained_layer
         
         # ———————————— frozen BART Encoder（Only fine-tune Decoder） ————————————
-        for name, param in self.language_model.named_parameters():
-            if "decoder" not in name:
-                param.requires_grad = False
+        # for name, param in self.language_model.named_parameters():
+        #     if "decoder" not in name:
+        #         param.requires_grad = False
 
         # DeWave uses a codex with size 2048
         # codex latent is an embedding with size 512.
