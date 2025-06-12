@@ -360,8 +360,8 @@ if __name__ == '__main__':
     print(f"[INFO] eval using mode input_type = {input_type}")
     model = Dewave(pretrained_bart,
                    input_type=input_type,
-                   embedding_dim=2048,
-                   num_embeddings=512)
+                   embedding_dim=512,
+                   num_embeddings=2048)
 
     state_dict = torch.load(checkpoint_path)
     # new_state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}

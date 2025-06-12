@@ -452,8 +452,8 @@ class Dewave(nn.Module):
         # DeWave uses a codex with size 2048
         # codex latent is an embedding with size 512.
         self.vq_layer = VectorQuantizer(
-            num_embeddings,
             embedding_dim,
+            num_embeddings,
             self.beta)
         
         self.contrastive_learning = ContrastiveLatentLoss()
