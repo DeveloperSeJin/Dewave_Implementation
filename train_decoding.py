@@ -295,10 +295,10 @@ if __name__ == '__main__':
         else:
             pretrained = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
 
-        # model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
+        # X model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
         input_type = 'rawEEG' if train_input.lower().startswith('raw') else 'features'
         print(f"[INFO] using mode input_type = {input_type}")
-        model = Dewave(pretrained, input_type=input_type, embedding_dim=2048, num_embeddings=512)
+        model = Dewave(pretrained, input_type=input_type, embedding_dim=512, num_embeddings=2048)
     model.to(device)
     # model = torch.nn.DataParallel(model, device_ids=device_ids)
     
@@ -310,12 +310,8 @@ if __name__ == '__main__':
 
     # closely follow BART paper
 
-    for name, param in model.named_parameters():
-        if param.requires_grad and 'pretrained' in name:
-            if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                continue
-            else:
-                param.requires_grad = False
+    for name, param in model.language_model.named_parameters():
+        param.requires_grad = False
 
     ''' set up loss function '''
     criterion = nn.CrossEntropyLoss()
@@ -350,7 +346,7 @@ if __name__ == '__main__':
     ######################################################
 
     # language model θBART is opened to fine-tune the whole system.
-    for name, param in model.named_parameters():
+    for name, param in model.language_model.named_parameters():
         param.requires_grad = True
 
     ''' set up optimizer and scheduler'''
