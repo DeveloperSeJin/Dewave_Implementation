@@ -513,9 +513,9 @@ class Dewave(nn.Module):
             x = self.embedder(x, input_mask_invert_batch)
 
         z_c = self.encode(x)
-
         z_q, vq_loss = self.vq_layer(z_c)
-        
+        if z_q.shape[1] == 512:
+            z_q = z_q.permute(0, 2, 1).contiguous()  
         text_emb = self.language_model.model.encoder.embed_tokens(text)
         text_emb = self.projector(text_emb)
 
@@ -528,10 +528,14 @@ class Dewave(nn.Module):
             # else:
             #     loss = self.loss_function(recon_loss=recon_loss, vq_loss=vq_loss)
             if self.input_type=='rawEEG':
+                if z_q.shape[1] == 512:
+                    z_q = z_q.permute(0, 2, 1).contiguous()                 
                 out = self.decode(z_q)
                 recon_loss = F.mse_loss(out, x)
                 loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
             else:
+                if z_q.shape[1] == 512:
+                    z_q = z_q.permute(0, 2, 1).contiguous()
                 inputs_embeds = self.fc(z_q)  # 512→1024
                 lm_out = self.language_model(inputs_embeds=inputs_embeds, attention_mask=input_masks_batch, labels=target_ids_batch)
                 ce_loss = lm_out.loss
@@ -539,15 +543,18 @@ class Dewave(nn.Module):
             return None, loss
         
         else:
+            if z_q.shape[1] == 512:
+                z_q = z_q.permute(0, 2, 1).contiguous()            
             out = self.fc(z_q)
-            out = self.language_model(inputs_embeds = out, attention_mask = input_masks_batch,
-                                            return_dict = True, labels = target_ids_batch)
+            out = self.language_model(inputs_embeds=out, attention_mask=input_masks_batch,
+                                            return_dict=True, labels=target_ids_batch)
             # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
             # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss, text_embedding= text_emb, eeg_embedding = z_q)
-            if self.input_type=='rawEEG':
-                loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss, text_embedding=text_emb, eeg_embedding=z_q)
-            else:
-                loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss)
+            # if self.input_type=='rawEEG':
+            #     loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss, text_embedding=text_emb, eeg_embedding=z_q)
+            # else:
+            #     loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss)
+            loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss)
                 
         return out, loss
         # return out
@@ -606,6 +613,8 @@ class Dewave(nn.Module):
 
         # Apply vector quantization
         z_q, vq_loss = self.vq_layer(z_c)
+        if z_q.shape[1] == 512:
+            z_q = z_q.permute(0, 2, 1).contiguous()  
         out = self.fc(z_q)
         
         output=self.language_model.generate(
@@ -632,7 +641,7 @@ class Dewave(nn.Module):
         text_embedding: Optional[torch.Tensor] = None,
         eeg_embedding: Optional[torch.Tensor] = None,
         vq_loss: Optional[torch.Tensor] = None,
-        alpha: float = 0.1
+        alpha: float = 1
     ) -> torch.Tensor:
         """
         Calculate the total loss combining reconstruction, VQ, and contrastive losses.
@@ -650,9 +659,8 @@ class Dewave(nn.Module):
         
         
         # L_{\text{wave}} = \frac{1}{n} \sum  (\phi(\mathbf{z}_q(\mathcal{X}) - \mathcal{X})^2_n + \| \text{sg}[\mathbf{z}_c(\mathbf{x})] - \mathbf{z}_q(\mathbf{x}) \|_2^2 + \beta \| \mathbf{z}_c(\mathbf{x}) - \text{sg}[\mathbf{z}_q(\mathbf{x})] \|_2^2 
-        if text_embedding != None or eeg_embedding != None:
+        if (text_embedding is not None) and (eeg_embedding is not None):
             loss = recon_loss + vq_loss + alpha * self.contrastive_learning(text_embedding, eeg_embedding)
-        # Use only reconstruction and VQ losses
         else:
             loss = recon_loss + vq_loss
 

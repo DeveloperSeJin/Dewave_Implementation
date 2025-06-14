@@ -320,8 +320,9 @@ if __name__ == '__main__':
     exp_lr_scheduler_pretrian = lr_scheduler.StepLR(optimizer_step_pretrian, step_size=30, gamma=0.1)
 
     # SGD algorithm with a learning rate of 0.0005 for 30 epochs with 0.1 times the learning rate decrease at epoch 20
-    
-    model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, num_epochs=30, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'pretrained')
+
+    model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, 
+                        num_epochs=30, checkpoint_path_best=output_checkpoint_name_best, checkpoint_path_last=output_checkpoint_name_last, stage='pretrained')
     if skip_step_one:
         if load_step1_checkpoint:
             stepone_checkpoint = 'path_to_step_1_checkpoint.pt'
@@ -363,4 +364,5 @@ if __name__ == '__main__':
     
     '''second stage'''
     # the second stage is optimized by the SGD optimizer with a learning rate of 1e − 6 for 35 epochs.
-    trained_model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step2, exp_lr_scheduler_step2, num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
+    trained_model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step2, exp_lr_scheduler_step2, 
+                                num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
