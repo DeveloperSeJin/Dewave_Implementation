@@ -26,7 +26,6 @@ def train_model(
     dataloaders: Dict[str, DataLoader],
     device: torch.device,
     model: nn.Module,
-    tokenizer: BartTokenizer,
     criterion: nn.Module,
     optimizer: optim.Optimizer,
     scheduler: lr_scheduler._LRScheduler,
@@ -76,17 +75,10 @@ def train_model(
             for input_embeddings, seq_len, input_masks, input_mask_invert, target_ids, target_mask, rawEEG in tqdm(dataloaders[phase]):
 
                 # load in batch
-                # input_embeddings_batch = rawEEG.to(device).float()
-                # input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
-                if model.input_type == 'rawEEG':
-                    input_embeddings_batch = rawEEG.to(device).float()
-                    input_masks_batch = torch.ones([rawEEG.shape[0], rawEEG.shape[2]]).to(device)
-                    input_mask_invert_batch = torch.zeros_like(input_masks_batch)
-                else:
-                    input_embeddings_batch = input_embeddings.to(device).float()
-                    input_masks_batch = input_masks.to(device)
-                    input_mask_invert_batch = input_mask_invert.to(device)
-                    
+                input_embeddings_batch = rawEEG.to(device).float()
+                # input_masks_batch = input_masks.to(device)
+                # input_mask_invert_batch = input_mask_invert.to(device)
+                input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
                 target_ids_batch = target_ids.to(device)
                 context = target_ids_batch.clone()
                 """replace padding ids in target_ids with -100"""
@@ -98,7 +90,7 @@ def train_model(
                 # forward
     	        # track history if only in train
                 with torch.set_grad_enabled(phase == 'train'):
-                    out, loss = model(input_embeddings_batch, context, input_masks_batch, input_mask_invert_batch, target_ids_batch, stage=stage)# out.logits shape 8*48*50265
+                    out, loss = model(input_embeddings_batch, context, input_masks_batch, target_ids_batch, stage=stage)# out.logits shape 8*48*50265
                                  
                     # backward + optimize only if in training phase
                     if phase == 'train':
@@ -144,13 +136,10 @@ def show_require_grad_layers(model):
         if param.requires_grad:
             print(' ', name)
 
-args = get_config('train_decoding')
-train_input = args['train_input']
-print(f"[INFO] train_input = {train_input}")
-
-
 if __name__ == '__main__':
-    # args = get_config('train_decoding')
+    args = get_config('train_decoding')
+
+    input_mode = args['train_input']
     
     ''' config param'''
     dataset_setting = 'unique_sent'
@@ -295,10 +284,7 @@ if __name__ == '__main__':
         else:
             pretrained = BartForConditionalGeneration.from_pretrained('facebook/bart-large')
 
-        # X model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
-        input_type = 'rawEEG' if train_input.lower().startswith('raw') else 'features'
-        print(f"[INFO] using mode input_type = {input_type}")
-        model = Dewave(pretrained, input_type=input_type, embedding_dim=512, num_embeddings=2048)
+        model = Dewave(pretrained, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
     model.to(device)
     # model = torch.nn.DataParallel(model, device_ids=device_ids)
     
@@ -310,8 +296,12 @@ if __name__ == '__main__':
 
     # closely follow BART paper
 
-    for name, param in model.language_model.named_parameters():
-        param.requires_grad = False
+    for name, param in model.named_parameters():
+        if param.requires_grad and 'pretrained' in name:
+            if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+                continue
+            else:
+                param.requires_grad = False
 
     ''' set up loss function '''
     criterion = nn.CrossEntropyLoss()
@@ -320,9 +310,7 @@ if __name__ == '__main__':
     exp_lr_scheduler_pretrian = lr_scheduler.StepLR(optimizer_step_pretrian, step_size=30, gamma=0.1)
 
     # SGD algorithm with a learning rate of 0.0005 for 30 epochs with 0.1 times the learning rate decrease at epoch 20
-
-    model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, 
-                        num_epochs=30, checkpoint_path_best=output_checkpoint_name_best, checkpoint_path_last=output_checkpoint_name_last, stage='pretrained')
+    model = train_model(dataloaders, device, model, criterion, optimizer_step_pretrian, exp_lr_scheduler_pretrian, num_epochs=30, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'pretrained')
     if skip_step_one:
         if load_step1_checkpoint:
             stepone_checkpoint = 'path_to_step_1_checkpoint.pt'
@@ -341,14 +329,14 @@ if __name__ == '__main__':
         show_require_grad_layers(model)
         # return best loss model from step1 training
         # optimized by the SGD optimizer with a learning rate of 0.0005 for 35 epochs
-        model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step1, exp_lr_scheduler_step1, num_epochs=num_epochs_step1, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'first')
+        model = train_model(dataloaders, device, model, criterion, optimizer_step1, exp_lr_scheduler_step1, num_epochs=num_epochs_step1, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'first')
 
     ######################################################
     '''step two trainig: update whole model for a few iterations'''
     ######################################################
 
     # language model θBART is opened to fine-tune the whole system.
-    for name, param in model.language_model.named_parameters():
+    for name, param in model.named_parameters():
         param.requires_grad = True
 
     ''' set up optimizer and scheduler'''
@@ -364,5 +352,4 @@ if __name__ == '__main__':
     
     '''second stage'''
     # the second stage is optimized by the SGD optimizer with a learning rate of 1e − 6 for 35 epochs.
-    trained_model = train_model(dataloaders, device, model, tokenizer, criterion, optimizer_step2, exp_lr_scheduler_step2, 
-                                num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
+    trained_model = train_model(dataloaders, device, model, criterion, optimizer_step2, exp_lr_scheduler_step2, num_epochs=num_epochs_step2, checkpoint_path_best = output_checkpoint_name_best, checkpoint_path_last = output_checkpoint_name_last, stage = 'second')
