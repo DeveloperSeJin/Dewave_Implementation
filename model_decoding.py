@@ -21,7 +21,7 @@ def cos_sim(A, B, dim: int = -1, eps: float = 1e-4):
     # ℓ2‑norm
     norm_A = F.normalize(A, p=2, dim=dim, eps=eps)
     norm_B = F.normalize(B, p=2, dim=dim, eps=eps)
-    # 不再 clamp(min=0) —— 负相似度保留下来
+    # No longer clamp(min=0) - negative similarities are preserved
     return torch.matmul(norm_A, norm_B.transpose(-1, -2))
 
 
@@ -44,22 +44,22 @@ class ContrastiveLatentLoss(nn.Module):
         """
         batch_size, seq_len, hidden_dim = text_latent.shape
 
-        # 归一化（保持原变量名）
+        # Normalization (keep the original variable name)
         E = F.normalize(eeg_condition, dim=-1)
         T = F.normalize(text_latent, dim=-1)
 
-        # 计算相似度并温度缩放
+        # Calculate similarity and temperature scaling
         similarity = torch.matmul(E, T.transpose(1, 2)) / self.gamma   # (B,S,S)
 
-        # 再保险：裁剪到 [-_clip_val, +_clip_val] 防止 exp 溢出
+        # Re: clip to [-_clip_val, +_clip_val] to prevent exp overflow
         similarity = similarity.clamp(min=-self._clip_val,
                                       max=+self._clip_val)
 
-        # 生成对角标签
+        # Generate diagonal labels
         labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size, 1) \
                  .to(eeg_condition.device)          # shape (B,S)
 
-        # 改成 2‑D 计算交叉熵
+        # Change to 2-D cross entropy calculation
         similarity_flat = similarity.reshape(batch_size * seq_len, seq_len)
         labels_flat = labels.reshape(batch_size * seq_len)
 
@@ -99,7 +99,7 @@ class ContrastiveLatentLoss(nn.Module):
 class rawEEGEmbedder(nn.Module):
     def __init__(self, seq_len: int = 56, channel: int = 105, 
                  dim_feedforward: int = 512, d_model: int = 512, 
-                 num_heads: int = 4, num_layers: int = 3) -> None:
+                 num_heads: int = 8, num_layers: int = 6) -> None:
         """
         Raw EEG signal embedder using CNN and Transformer.
 
@@ -195,9 +195,15 @@ transformer layer with head number 8 and a 1 × 1 convolutional layer are combin
 
 """
 class EEGEmbedder(nn.Module):
-    def __init__(self, in_feature: int = 840, decoder_embedding_size: int = 512, 
-                 additional_encoder_nhead: int = 4, 
-                 additional_encoder_dim_feedforward: int = 512) -> None:
+    # def __init__(self, in_feature: int = 840, decoder_embedding_size: int = 512, 
+    #              additional_encoder_nhead: int = 4, 
+    #              additional_encoder_dim_feedforward: int = 512) -> None:
+    
+    def __init__(self,
+                 in_feature: int = 840,
+                 decoder_embedding_size: int = 512,
+                 additional_encoder_nhead: int = 8,
+                 additional_encoder_dim_feedforward: int = 2048) -> None:
         """
         EEG feature embedder using Transformer.
 
@@ -208,36 +214,49 @@ class EEGEmbedder(nn.Module):
             additional_encoder_dim_feedforward: Feedforward dimension in additional encoder
         """
         super(EEGEmbedder, self).__init__()
-        self.additional_encoder_layer = nn.TransformerEncoderLayer(
-            d_model=in_feature, 
-            nhead=additional_encoder_nhead,  
-            dim_feedforward = additional_encoder_dim_feedforward, 
-            batch_first=True)
+        # self.additional_encoder_layer = nn.TransformerEncoderLayer(
+        #     d_model=in_feature, 
+        #     nhead=additional_encoder_nhead,  
+        #     dim_feedforward = additional_encoder_dim_feedforward, 
+        #     batch_first=True)
         
-        self.additional_encoder = nn.TransformerEncoder(
-            self.additional_encoder_layer, 
-            num_layers=6)
+        # self.additional_encoder = nn.TransformerEncoder(
+        #     self.additional_encoder_layer, 
+        #     num_layers=6)
 
-        self.fc1 = nn.Linear(in_feature, 1024)
+        # self.fc1 = nn.Linear(in_feature, 1024)
+        self.fc_proj = nn.Linear(in_feature, decoder_embedding_size)
+        layer = nn.TransformerEncoderLayer(
+            d_model=decoder_embedding_size,
+            nhead=additional_encoder_nhead,
+            dim_feedforward=additional_encoder_dim_feedforward,
+            batch_first=True)
+        self.transformer = nn.TransformerEncoder(layer, num_layers=6)
+ 
 
-    def forward(self, input_embeddings_batch: torch.Tensor, 
+    # def forward(self, input_embeddings_batch: torch.Tensor, 
+    #             input_masks_invert: torch.Tensor) -> torch.Tensor:
+    #     return checkpoint(
+    #         self._forward, (input_embeddings_batch,  input_masks_invert), self.parameters(), True
+    #     )
+    # def forward(self, input_embeddings_batch: torch.Tensor, 
+    #             input_masks_invert: torch.Tensor) -> torch.Tensor:
+    def forward(self, input_embeddings_batch: torch.Tensor,
                 input_masks_invert: torch.Tensor) -> torch.Tensor:
-        return checkpoint(
-            self._forward, (input_embeddings_batch,  input_masks_invert), self.parameters(), True
-        )
-    def forward(self, input_embeddings_batch: torch.Tensor, 
-                input_masks_invert: torch.Tensor) -> torch.Tensor:
+    
         """input_embeddings_batch: batch_size*Seq_len*840"""
         """input_mask: 1 is not masked, 0 is masked"""
         """input_masks_invert: 1 is masked, 0 is not masked"""
 
         # input_embeddings_batch = self.positional_embedding(input_embeddings_batch)
         # use src_key_padding_masks
-        encoded_embedding = self.additional_encoder(input_embeddings_batch, src_key_padding_mask=input_masks_invert)
+        # encoded_embedding = self.additional_encoder(input_embeddings_batch, src_key_padding_mask=input_masks_invert)
 
-        # encoded_embedding = self.additional_encoder(input_embeddings_batch)
-        encoded_embedding = F.relu(self.fc1(encoded_embedding))
-        return encoded_embedding
+        # # encoded_embedding = self.additional_encoder(input_embeddings_batch)
+        # encoded_embedding = F.relu(self.fc1(encoded_embedding))
+        # return encoded_embedding
+        x = self.fc_proj(input_embeddings_batch)  # → [B,Seq,512]
+        return self.transformer(x, src_key_padding_mask=input_masks_invert.bool())
 
 
 """
@@ -254,8 +273,8 @@ class Encoder(nn.Module):
         Encoder module using Conformer blocks and additional transformer encoder.
         """
         super(Encoder, self).__init__()
-        kernel_size = [10, 3, 3, 3, 2]
-        stride_size = [3,2,2,2,2]
+        kernel_sizes = [10, 3, 3, 3, 2]
+        stride_sizes = [3,2,2,2,2]
 
         # self.conformer = ConformerBlock(
         #     encoder_dim=512,
@@ -265,21 +284,24 @@ class Encoder(nn.Module):
         #     stride_size = stride_size
         # )
         # Multi-layer Conformer
-        num_conformer_layers = 4
+        num_conformer_layers = len(kernel_sizes)  # 5 blocks
         self.conformers = nn.Sequential(*[
             ConformerBlock(
                 encoder_dim=512,
-                num_attention_heads=4,
+                num_attention_heads=8,
                 feed_forward_expansion_factor=4,
                 conv_expansion_factor=2,
-                conv_kernel_size=kernel_size,
-                stride_size=stride_size,
+                feed_forward_dropout_p=0.1,
+                attention_dropout_p=0.1,
+                conv_dropout_p=0.1,
+                conv_kernel_size=kernel_sizes[i],  # 单值
+                stride_size=stride_sizes[i],       # 单值
                 half_step_residual=True
             )
-            for _ in range(num_conformer_layers)
+            for i in range(num_conformer_layers)
         ])
 
-        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=8,  dim_feedforward = 512, batch_first=True)
+        self.additional_encoder_layer = nn.TransformerEncoderLayer(d_model=512, nhead=8,  dim_feedforward = 2048, batch_first=True)
         self.additional_encoder = nn.TransformerEncoder(self.additional_encoder_layer, num_layers=6)
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -406,6 +428,7 @@ class Dewave(nn.Module):
         self.embedding_dim = embedding_dim
         self.num_embeddings = num_embeddings
         self.beta = beta
+        self.input_type = input_type
 
         
         self.projector = nn.Linear(pretrained_layer.config.d_model, 512)
@@ -422,16 +445,16 @@ class Dewave(nn.Module):
         self.language_model = pretrained_layer
         
         # ———————————— frozen BART Encoder（Only fine-tune Decoder） ————————————
-        for name, param in self.language_model.named_parameters():
-            if "decoder" not in name:
-                param.requires_grad = False
+        # for name, param in self.language_model.named_parameters():
+        #     if "decoder" not in name:
+        #         param.requires_grad = False
 
         # DeWave uses a codex with size 2048
         # codex latent is an embedding with size 512.
         self.vq_layer = VectorQuantizer(
-            num_embeddings,
-            embedding_dim,
-            self.beta)
+            num_embeddings=2048,
+            embedding_dim=512,
+            beta =self.beta)
         
         self.contrastive_learning = ContrastiveLatentLoss()
 
@@ -468,6 +491,7 @@ class Dewave(nn.Module):
 
     def forward(self, x: torch.Tensor, text: torch.Tensor, 
                 input_masks_batch: torch.Tensor, 
+                input_mask_invert_batch: torch.Tensor,
                 target_ids_batch: torch.Tensor, 
                 stage: str) -> Tuple[torch.Tensor, torch.Tensor]:
         """
@@ -483,26 +507,59 @@ class Dewave(nn.Module):
         Returns:
             Tuple[torch.Tensor, torch.Tensor]: Model outputs and loss
         """
-        x = self.embedder(x)
+        # if self.input_type == 'rawEEG':
+        #     x = self.embedder(x)
+        # else:
+        #     x = self.embedder(x, input_mask_invert_batch)
 
-        z_c = self.encode(x)
-
-        z_q, vq_loss = self.vq_layer(z_c)
+        # z_c = self.encode(x)
         
+        x_emb = self.embedder(x)      # Word-Level: Linear 投影；Raw-EEG: CNN+Conv1x1
+        z_c   = self.encode(x_emb)    # 共享 Conformer+TransformerEncoder
+        
+        z_q, vq_loss = self.vq_layer(z_c)
+        if z_q.shape[1] == 512:
+            z_q = z_q.permute(0, 2, 1).contiguous()  
         text_emb = self.language_model.model.encoder.embed_tokens(text)
         text_emb = self.projector(text_emb)
 
         if stage == 'pretrained':
-            out = self.decode(z_q)
-            recon_loss = F.mse_loss(out, x)
-            loss = self.loss_function(text_embedding = text_emb,eeg_embedding = z_q, recon_loss = recon_loss, vq_loss=vq_loss)
+            # out = self.decode(z_q)
+            # recon_loss = F.mse_loss(out, x)
+            # # loss = self.loss_function(text_embedding = text_emb,eeg_embedding = z_q, recon_loss = recon_loss, vq_loss=vq_loss)
+            # if self.input_type=='rawEEG':
+            #     loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
+            # else:
+            #     loss = self.loss_function(recon_loss=recon_loss, vq_loss=vq_loss)
+            if self.input_type=='rawEEG':
+                if z_q.shape[1] == 512:
+                    z_q = z_q.permute(0, 2, 1).contiguous()                 
+                out = self.decode(z_q)
+                recon_loss = F.mse_loss(out, x)
+                loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
+            else:
+                if z_q.shape[1] == 512:
+                    z_q = z_q.permute(0, 2, 1).contiguous()
+                inputs_embeds = self.fc(z_q)  # 512→1024
+                lm_out = self.language_model(inputs_embeds=inputs_embeds, attention_mask=input_masks_batch, labels=target_ids_batch)
+                ce_loss = lm_out.loss
+                loss = ce_loss + vq_loss
+            return None, loss
+        
         else:
+            if z_q.shape[1] == 512:
+                z_q = z_q.permute(0, 2, 1).contiguous()            
             out = self.fc(z_q)
-            out = self.language_model(inputs_embeds = out, attention_mask = input_masks_batch,
-                                            return_dict = True, labels = target_ids_batch)
-            loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
+            out = self.language_model(inputs_embeds=out, attention_mask=input_masks_batch,
+                                            return_dict=True, labels=target_ids_batch)
+            # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
             # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss, text_embedding= text_emb, eeg_embedding = z_q)
-  
+            # if self.input_type=='rawEEG':
+            #     loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss, text_embedding=text_emb, eeg_embedding=z_q)
+            # else:
+            #     loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss)
+            loss = self.loss_function(recon_loss=out.loss, vq_loss=vq_loss)
+                
         return out, loss
         # return out
     
@@ -511,8 +568,8 @@ class Dewave(nn.Module):
         self,
         input_embeddings_batch: torch.Tensor,
         input_masks_batch: torch.Tensor,
-        input_masks_invert: torch.Tensor,
-        target_ids_batch_converted: torch.Tensor,
+        input_mask_invert_batch: torch.Tensor,
+        dummy_decoder_inputs_ids: torch.Tensor,
         generation_config: Optional[Any] = None,
         logits_processor: Optional[Any] = None,
         stopping_criteria: Optional[Any] = None,
@@ -546,32 +603,38 @@ class Dewave(nn.Module):
             **kwargs: Additional arguments for generation
 
         Returns:
-            torch.Tensor: Generated token IDs
+            torch.Tensor: Generated token I Ds
         """
 
         # Process through embedder
-        x = self.embedder(input_embeddings_batch)
+        if self.input_type=='rawEEG':
+            x = self.embedder(input_embeddings_batch)
+        else:
+            x = self.embedder(input_embeddings_batch, input_mask_invert_batch)
 
         # Encode the embeddings
         z_c = self.encode(x)
 
         # Apply vector quantization
         z_q, vq_loss = self.vq_layer(z_c)
+        if z_q.shape[1] == 512:
+            z_q = z_q.permute(0, 2, 1).contiguous()  
         out = self.fc(z_q)
-
+        
         output=self.language_model.generate(
             inputs_embeds = out,
-            attention_mask = input_masks_batch,
-            labels = target_ids_batch_converted,
-            generation_config=generation_config,
-            logits_processor=logits_processor,
-            stopping_criteria=stopping_criteria,
-            prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
-            synced_gpus=synced_gpus,
-            assistant_model=assistant_model,
-            streamer=streamer,
-            negative_prompt_ids=negative_prompt_ids,
-            negative_prompt_attention_mask=negative_prompt_attention_mask,
+            attention_mask = input_masks_batch[:,:out.shape[1]],
+            decoder_input_ids = dummy_decoder_inputs_ids,
+            # labels = target_ids_batch_converted,
+            # generation_config=generation_config,
+            # logits_processor=logits_processor,
+            # stopping_criteria=stopping_criteria,
+            # prefix_allowed_tokens_fn=prefix_allowed_tokens_fn,
+            # synced_gpus=synced_gpus,
+            # assistant_model=assistant_model,
+            # streamer=streamer,
+            # negative_prompt_ids=negative_prompt_ids,
+            # negative_prompt_attention_mask=negative_prompt_attention_mask,
             **kwargs,)
         return output
 
@@ -582,7 +645,7 @@ class Dewave(nn.Module):
         text_embedding: Optional[torch.Tensor] = None,
         eeg_embedding: Optional[torch.Tensor] = None,
         vq_loss: Optional[torch.Tensor] = None,
-        alpha: float = 0.1
+        alpha: float = 1
     ) -> torch.Tensor:
         """
         Calculate the total loss combining reconstruction, VQ, and contrastive losses.
@@ -600,9 +663,8 @@ class Dewave(nn.Module):
         
         
         # L_{\text{wave}} = \frac{1}{n} \sum  (\phi(\mathbf{z}_q(\mathcal{X}) - \mathcal{X})^2_n + \| \text{sg}[\mathbf{z}_c(\mathbf{x})] - \mathbf{z}_q(\mathbf{x}) \|_2^2 + \beta \| \mathbf{z}_c(\mathbf{x}) - \text{sg}[\mathbf{z}_q(\mathbf{x})] \|_2^2 
-        if text_embedding != None or eeg_embedding != None:
+        if (text_embedding is not None) and (eeg_embedding is not None):
             loss = recon_loss + vq_loss + alpha * self.contrastive_learning(text_embedding, eeg_embedding)
-        # Use only reconstruction and VQ losses
         else:
             loss = recon_loss + vq_loss
 
