@@ -14,18 +14,19 @@ import time
 from tqdm import tqdm
 import time
 from transformers import BartTokenizer, BartForConditionalGeneration
-from data import ZuCo_dataset
+from original_data import ZuCo_dataset
+# from new_data import ZuCo_dataset
 from model_decoding import Dewave
 from nltk.translate.bleu_score import corpus_bleu
 from rouge import Rouge
 from config import get_config
-import evaluate
-from evaluate import load
+# import evaluate
+# from evaluate import load
 from types_ import *
 
-metric = evaluate.load("sacrebleu")
-cer_metric = load("cer")
-wer_metric = load("wer")
+# metric = evaluate.load("sacrebleu")
+# cer_metric = load("cer")
+# wer_metric = load("wer")
 
 def remove_text_after_token(text: str, token: str = '</s>') -> str:
     """
@@ -77,11 +78,12 @@ def eval_model(
 
     with open(output_all_results_path,'w') as f:
         # Process each batch from test dataloader
-        for input_embeddings, seq_len, input_masks, input_mask_invert, target_ids, target_mask, rawEEG in tqdm(dataloaders['test']):
+        for sent_level_EEG, rawEEG, input_masks, input_mask_invert, target_ids, target_mask, real_length in tqdm(dataloaders['test']):
             # load in batch
             input_embeddings_batch = rawEEG.to(device).float() # B, 56, 840
-            # input_masks_batch = input_masks.to(device) # B, 56
-            input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
+            # input_embeddings_batch = input_embeddings.to(device).float()
+            input_masks_batch = input_masks.to(device) # B, 56
+            # input_masks_batch = torch.ones([rawEEG.shape[0],rawEEG.shape[2]]).to(device)
             target_ids_batch = target_ids.to(device) # B, 56
             input_mask_invert_batch = input_mask_invert.to(device) # B, 56
             context = target_ids_batch.clone()
@@ -100,7 +102,7 @@ def eval_model(
             target_ids_batch[target_ids_batch == tokenizer.pad_token_id] = -100 
 
             # Teacher forcing evaluation
-            out, loss = model(input_embeddings_batch, context, input_masks_batch, target_ids_batch, stage='eval')
+            out, loss = model(input_embeddings_batch, context, input_masks_batch, input_mask_invert_batch, target_ids_batch, stage='eval')
             logits_previous = out.logits
             probs_previous = logits_previous[0].softmax(dim = 1)
             values_previous, predictions_previous = probs_previous.topk(1)
@@ -122,7 +124,8 @@ def eval_model(
             
 
             # Generate predictions
-            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, target_ids_batch,
+            dummy_decoder_input_ids = torch.tensor([[tokenizer.pad_token_id]]).to(device) # B, 1
+            predictions=model.generate(input_embeddings_batch, input_masks_batch, input_mask_invert_batch, dummy_decoder_input_ids,
                                        max_length=56,
                                        num_beams=5,
                                        do_sample=True,
@@ -166,43 +169,40 @@ def eval_model(
         print(f'corpus BLEU-{len(list(weight))} score with tf:', corpus_bleu_score_previous)
 
 
-    """ calculate sacre bleu score """
-    reference_list = [[item] for item in target_string_list]
-
-    sacre_blue = metric.compute(predictions=pred_string_list, references=reference_list)
-    sacre_blue_previous = metric.compute(predictions=pred_string_list_previous, references=reference_list)
-    print("sacreblue score: ", sacre_blue, '\n')
-    print("sacreblue score with tf: ", sacre_blue_previous)
-
-
-    print()
     """ calculate rouge score """
+    def preprocess(text: str) -> str:
+        tokens = tokenizer.tokenize(text)
+        return " ".join(tokens)          # 공백 단위 토큰열
+    
+    pred_proc   = [preprocess(t) for t in pred_string_list]
+    pred_previous_proc   = [preprocess(t) for t in pred_string_list_previous]
+    target_proc = [preprocess(t) for t in target_string_list]
     rouge = Rouge()
+
     try:
-        rouge_scores = rouge.get_scores(pred_string_list, target_string_list, avg = True, ignore_empty=True)
+        rouge_scores = rouge.get_scores(pred_proc, target_proc, avg = True, ignore_empty=True)
     except ValueError as e:
         rouge_scores = 'Hypothesis is empty'
 
     try:
-        rouge_scores_previous = rouge.get_scores(pred_string_list_previous, target_string_list, avg = True, ignore_empty=True)
+        rouge_scores_previous = rouge.get_scores(pred_previous_proc, target_proc, avg = True, ignore_empty=True)
     except ValueError as e:
         rouge_scores_previous = 'Hypothesis is empty'
-    print()
 
 
     print()
     """ calculate WER score """
-    wer_scores = wer_metric.compute(predictions=pred_string_list, references=target_string_list)
-    wer_scores_previous = wer_metric.compute(predictions=pred_string_list_previous, references=target_string_list)
-    print("WER score:", wer_scores)
-    print("WER score with tf:", wer_scores_previous)
+    # wer_scores = wer_metric.compute(predictions=pred_string_list, references=target_string_list)
+    # wer_scores_previous = wer_metric.compute(predictions=pred_string_list_previous, references=target_string_list)
+    # print("WER score:", wer_scores)
+    # print("WER score with tf:", wer_scores_previous)
     
 
-    """ calculate CER score """
-    cer_scores = cer_metric.compute(predictions=pred_string_list, references=target_string_list)
-    cer_scores_previous = cer_metric.compute(predictions=pred_string_list_previous, references=target_string_list)
-    print("CER score:", cer_scores)
-    print("CER score with tf:", cer_scores_previous)
+    # """ calculate CER score """
+    # cer_scores = cer_metric.compute(predictions=pred_string_list, references=target_string_list)
+    # cer_scores_previous = cer_metric.compute(predictions=pred_string_list_previous, references=target_string_list)
+    # print("CER score:", cer_scores)
+    # print("CER score with tf:", cer_scores_previous)
 
 
     end_time = time.time()
@@ -211,15 +211,15 @@ def eval_model(
      # score_results (only fix teacher-forcing)
     file_content = [
     f'corpus_bleu_score = {corpus_bleu_scores}',
-    f'sacre_blue_score = {sacre_blue}',
+    # f'sacre_blue_score = {sacre_blue}',
     f'rouge_scores = {rouge_scores}',
-    f'wer_scores = {wer_scores}',
-    f'cer_scores = {cer_scores}',
+    # f'wer_scores = {wer_scores}',
+    # f'cer_scores = {cer_scores}',
     f'corpus_bleu_score_with_tf = {corpus_bleu_scores_previous}',
-    f'sacre_blue_score_with_tf = {sacre_blue_previous}',
+    # f'sacre_blue_score_with_tf = {sacre_blue_previous}',
     f'rouge_scores_with_tf = {rouge_scores_previous}',
-    f'wer_scores_with_tf = {wer_scores_previous}',
-    f'cer_scores_with_tf = {cer_scores_previous}',
+    # f'wer_scores_with_tf = {wer_scores_previous}',
+    # f'cer_scores_with_tf = {cer_scores_previous}',
     ]
     
 
@@ -276,15 +276,25 @@ if __name__ == '__main__':
         os.makedirs('./score_results')
 
     ''' set random seeds '''
-    seed_val = 20 #500
+    # seed_val = 20 #500
+    # np.random.seed(seed_val)
+    # torch.manual_seed(seed_val)
+    # torch.cuda.manual_seed_all(seed_val)
+
+
+    seed_val = 312
+
+    # random.seed(seed_val)
+    os.environ['PYTHONHASHSEED'] = str(seed_val)
     np.random.seed(seed_val)
     torch.manual_seed(seed_val)
     torch.cuda.manual_seed_all(seed_val)
-
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     ''' set up device '''
     # use cuda
     if torch.cuda.is_available():  
-        dev = 0
+        dev = args['cuda'] 
     else:  
         dev = "cpu"
     # CUDA_VISIBLE_DEVICES=0,1,2,3  
@@ -294,21 +304,38 @@ if __name__ == '__main__':
     # task_name = 'task1_task2_task3'
 
     ''' set up dataloader '''
+    # whole_dataset_dicts = []
+    # if 'task1' in task_name:
+    #     dataset_path_task1 = './dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
+    #     with open(dataset_path_task1, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'task2' in task_name:
+    #     dataset_path_task2 = './dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
+    #     with open(dataset_path_task2, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'task3' in task_name:
+    #     dataset_path_task3 = '/home/zaynhua/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
+    #     with open(dataset_path_task3, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'taskNRv2' in task_name:
+    #     dataset_path_taskNRv2 = './dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+    #     with open(dataset_path_taskNRv2, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
     whole_dataset_dicts = []
     if 'task1' in task_name:
-        dataset_path_task1 = './dataset/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
+        dataset_path_task1 = './datasets/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
         with open(dataset_path_task1, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task2' in task_name:
-        dataset_path_task2 = './dataset/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
+        dataset_path_task2 = './datasets/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
         with open(dataset_path_task2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'task3' in task_name:
-        dataset_path_task3 = '/home/zaynhua/workspace/data/dataset/ZuCo/task3 - TSR/pickle/task3 - TSR-dataset.pickle'
+        dataset_path_task3 = './datasets/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
         with open(dataset_path_task3, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = './dataset/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+        dataset_path_taskNRv2 = './datasets/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
         with open(dataset_path_taskNRv2, 'rb') as handle:
             whole_dataset_dicts.append(pickle.load(handle))
 
@@ -317,9 +344,10 @@ if __name__ == '__main__':
 
     tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
 
+    # subject ['ZAB', 'ZDM', 'ZGW', 'ZJM', 'ZJN', 'ZJS', 'ZKB', 'ZKH', 'ZKW', 'ZMG', 'ZPH']
+    # dataset_setting = 'ZAB'
     # test dataset
-    test_set = ZuCo_dataset(whole_dataset_dicts, 'test', tokenizer, subject = subject_choice, eeg_type = eeg_type_choice, bands = bands_choice, setting = dataset_setting, test_input=test_input)
-
+    test_set = ZuCo_dataset(whole_dataset_dicts, 'test', tokenizer, eeg_type = eeg_type_choice, bands = bands_choice, setting = dataset_setting)
     dataset_sizes = {"test_set":len(test_set)}
     print('[INFO]test_set size: ', len(test_set))
     
@@ -339,7 +367,7 @@ if __name__ == '__main__':
     else:
         in_feature = 105 * len(bands_choice)
         additional_encoder_nhead = 8
-    model = Dewave(pretrained_bart, input_type='rawEEG', embedding_dim = 2048, num_embeddings = 512)
+    model = Dewave(pretrained_bart, input_type='EEG', embedding_dim = 2048, num_embeddings = 512)
 
     state_dict = torch.load(checkpoint_path)
     # new_state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}

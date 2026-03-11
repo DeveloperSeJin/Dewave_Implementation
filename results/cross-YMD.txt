@@ -1,0 +1,1944 @@
+target string: Henry Ford, with his son Edsel, founded the Ford Foundation in 1936 as a local philanthropic organization with a broad charter to promote human welfare.
+predicted string with tf:  Ford was Jr his wife Henrysel, was Ford Ford Motor in 18. a philanthrop philanthropic organization. a goal- to support the welfare.
+predicted string: He was born in New York City, and grew up in Brooklyn.
+################################################
+
+
+target string: After this initial success, Ford left Edison Illuminating and, with other investors, formed the Detroit Automobile Company.
+predicted string with tf:  the, success, he became the andinating and became in the companies, formed the Edison Edisonobile Company.
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: With his interest in race cars, he formed a second company, the Henry Ford Company.
+predicted string with tf:  his father in politics and, he became the company company, the American Ford Company,
+predicted string: She was married to actor John Travolta until his death in 1953.
+################################################
+
+
+target string: During this period, he personally drove his Quadricycle to victory in a race against Alexander Winton, a well-known driver and the heavy favorite on October 10, 1901.
+predicted string with tf:  the time, he was wrote a fatherricycle to the in the race against the the., Jr fellow-known American and actor winner favorite of the 4, 18.
+predicted string: He was born in New Orleans, Louisiana and raised there by his maternal grandparents.
+################################################
+
+
+target string: Ford was forced out of the company by the investors, including Henry M. Leland in 1902, and the company was reorganized as Cadillac.
+predicted string with tf:  was the to of the White in the company in who his Ford. Fordeland, 18. who his company was soldorganized in Ford.
+predicted string: He is the great-great-grandfather of actor Tom Selleck.
+################################################
+
+
+target string: In 1891, Ford became an engineer with the Edison Illuminating Company, and after his promotion to Chief Engineer in 1893, he had enough time and money to devote attention to his personal experiments on internal combustion engines.
+predicted string with tf:  the85, he was the actor for the Ford Electricinating Company. and in a death to Chief Engineer, 18, he became a money to energy to write himself to his personal interests. the combustion engines.
+predicted string: He was the first president of the Democratic Party to be elected without a popular vote.
+################################################
+
+
+target string: These experiments culminated in 1896 with the completion of his own self-propelled vehicle named the Quadricycle, which he test-drove on June 4 of that year.
+predicted string with tf:  days led in the, the invention of the first novel-tpelled steam, the "ricycle. which was drove drovedrove in the 16, that year.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Ford was born on a prosperous farm in Springwells Township (now in the city of Dearborn, Michigan) owned by his parents, William Ford (1826-1905) and Mary Litogot (c1839-1876), immigrants from County Cork
+predicted string with tf:  was the in April farm farm in theport,,,now in the town of Newborn, Michigan), in by his father, John Ford and1863-1805) and Mary Fordford ( (18.30-1997), both from the Cork,
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: In the years between the wars, Henry Ford supported Adolf Hitler's Nazi regime.
+predicted string with tf:  the early following the two, he Ford was the Hitler. campaign Party.
+predicted string: He was born in New York City, the youngest of eight children.
+################################################
+
+
+target string: There is also some evidence that Henry Ford gave Adolf Hitler direct financial backing when Hitler was first starting out in politics.
+predicted string with tf:  was no a evidence that the Ford was his Hitler a orders assistance. he was a elected out in the.
+predicted string: He was a member of the U.S. House of Representatives from 1965 to 1971, and served one term in the Senate (1975-1977).
+################################################
+
+
+target string: This can in part be traced to statements from Kurt Ludecke, Germany's representative to the U.S. in the 1920s, and Winifred Wagner, daughter-in-law of Richard Wagner, who said they requested funds from Ford to aid the National
+predicted string with tf:  was be part be attributed to the by the Coblke, the's ambassador to the United.S. in the earlys. and histhropred Wagner, the ofin-law of President Wagner, who was that were the from the. help the war Social
+predicted string: He was the son of a wealthy New York City banker, who had an extensive business empire and became one of the richest men in the world.
+################################################
+
+
+target string: Although Ford is often credited with the idea, contemporary sources indicate that the concept and its development came from employees Clarence Avery, Peter E. Martin, Charles E. Sorensen, and C.H. Wills.
+predicted string with tf:  he was a credited with invent invention of he historians say that he idea was the inspiration were from the of Ford, Jr B. Ford, and W. Martin.nsen, and John. S.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: Henry Ford advocated long-time associate Harry Bennett to take the spot.
+predicted string with tf:  Ford was for-distance Republican and S for be over position on
+predicted string: In the early 1960s, he was a radio announcer on WKU-FM in Philadelphia.
+################################################
+
+
+target string: Edsel's widow Eleanor, who had inherited Edsel's voting stock, wanted her son Henry Ford II to take over the position.
+predicted string with tf: win's father,, who was a thesel's fortune rights, was to husband to to to to take over the company.
+predicted string: He was the son of a prominent American politician, George W. Bush Sr., and his wife Jacqueline Kennedy.
+################################################
+
+
+target string: Alexander Rae Baldwin III (born April 3, 1958, in Massapequa, Long Island, New York, USA) is an American actor who is the oldest and best known of the "Baldwin brothers", with brothers Daniel, Stephen and William.
+predicted string with tf:  was was, was18 April 6, 18) in Newachqua, New Island, New York) United) is a American actor, played best son son most- of the threeBaldwin Brothers" the his John, John, John.
+predicted string: He was born in New York City, but grew up in Brooklyn.
+################################################
+
+
+target string: He is of three quarters Irish and one quarter French descent.
+predicted string with tf:  was the Irish children Irish descent one quarter German descent.
+predicted string: He was born in New York City, the youngest of six children.
+################################################
+
+
+target string: Baldwin has appeared in movies such as The Cooler, The Hunt for Red October, Beetlejuice, Ghosts of Mississippi, Talk Radio, Final Fantasy: The Spirits Within (voice), The Cat in the Hat, Pearl Harbor, Thomas and the Magic Railroad,
+predicted string with tf: aldwin was a in several such as The Greater, The Great for Red October, andjuice, and of Mississippi, and Talk, and Fantasy, The Movie of,1987 of and Last in the Hat, and Harbor, and the the Dream Hat, and
+predicted string: He was born on April 4, 1887 in New York City.
+################################################
+
+
+target string: When Baldwin was young, he had a job as a busboy at famous New York City disco Studio 54.
+predicted string with tf:  he was a, he was a fascination as a chauboy for the New York City nightclub, 54.
+predicted string: He is the son of Henry S. Ford, Jr., and his wife Mary (née D'Arcy), who was born on May 7, 1876 in New York City.
+################################################
+
+
+target string: He was married to actress Kim Basinger from 1993 to 2002.
+predicted string with tf:  was a to actress Barbara Basinger from 1961 to 1997.
+predicted string: He was the youngest President of the United States.
+################################################
+
+
+target string: Baldwin, a liberal Democrat, has always had an active interest in politics and is frequently rumored to be a candidate for public office.
+predicted string with tf: aldwin was a former Democrat, was been been a interest political in politics. the a seen to be a supporter for president office.
+predicted string: He is the father of actress Halle Berry, who was born in New York City.
+################################################
+
+
+target string: In particular, Baldwin is one of the most frequent hosts of Saturday Night Live, leading the show eleven times and also making cameo appearances regularly.
+predicted string with tf:  the, he was a of the most popular visitors of the Night Live. and the show to times. often appearing frequent appearances on.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He played William Barrett Travis in a movie about the Alamo called Thirteen Days of Glory.
+predicted string with tf:  was for III in in the film called the Americanamo, Theirteen. in September.
+predicted string: He was the youngest President of the United States.
+################################################
+
+
+target string: In 1998, he began narrating the American version of the children's series Thomas the Tank Engine and Friends.
+predicted string with tf:  the, he was aating the television version of The movie's book The the Tank Engine. the.
+predicted string: He graduated from the University of Michigan with a bachelor's degree in political science and a minor in history.
+################################################
+
+
+target string: He is infamous for his 1994 appearance on Saturday Night Live as he potrays Mr. Armstrong, a scoutmaster who is a pedophile, he rips his shirt and puts his mouth around Adam Sandler's neck.
+predicted string with tf:  was the for his frequent autobiography on the Night Live as a wasters his. Rogers, a former for and is a friendile. and isips off hair off his his hands on his'sler's neck.
+predicted string: She is the mother of three children, one of whom was born in New York City and named after her maternal great-grandfather.
+################################################
+
+
+target string: In 1954 she, along with Bing Crosby, Danny Kaye, and Vera-Ellen, starred in the movie White Christmas.
+predicted string with tf:  the, married along with her Crosby, recorded Kaye, and John LynnLouen, formed in the film The Christmas.
+predicted string: He was born in New York City, the son of a Polish immigrant father and an American mother.
+################################################
+
+
+target string: Rosemary Clooney was married three times, twice to Jose Ferrer (from 1953 until 1961 and then again from 1964 to 1967) by whom she had five children, including actor Miguel Ferrer, born in 1955, and Gabriel Ferrer, born 1956, who married
+predicted string with tf: mary wasoney was born to times, twice to Georgefrer,19 the to 1955) again to from 1962 until 1967), and the she had three children. including actress John Ferrer. who in 1955. and actress Ferrer, born in. and was in
+predicted string: He was a member of the U.S. House of Representatives from 1963 to 1968 and served one term in the Senate from 1967 to 1969.
+################################################
+
+
+target string: Rosemary, Betty, and brother, Nick, as well as her nephew, George Clooney (Nick's son), all became entertainers.
+predicted string with tf: mary was however, and Mary John John, were well as their mother, John,oney,who's son), were had famousers.
+predicted string: He was a member of the Republican Party from 1892 until his death in 1945.
+################################################
+
+
+target string: In 1945 the Clooney sisters won a spot on Cincinnati's radio station WLW as singers.
+predicted string with tf:  the, Unitedoney brothers married the Pulitzer on the's W station WLW. a.
+predicted string: He was born in New York City and grew up in the city's Greenwich neighborhood.
+################################################
+
+
+target string: She was born in Maysville, Kentucky, about 60 miles up the Ohio River from Cincinnati, Ohio to Andrew Joseph Clooney and Frances Marie Guilfoyle, both of whom were of Irish descent (Rosemary's paternal great-grandparents, Nicholas Clooney
+predicted string with tf:  was born in Newiddville, New, and a miles from the road River from Philadelphia. Ohio. John and andoney and Mary ( Cloinefordoyle Clo both of whom were born Irish descent.Marymary Clo parents great-greatparents). and Clooney and
+predicted string: He was born in New York City, but moved to Philadelphia when he was four years old.
+################################################
+
+
+target string: In 1958, Clooney left Columbia, doing a number of recordings for MGM Records and then some for Coral Records.
+predicted string with tf:  the, heoney was the for New a stint of other for the Records. was for for the Records.
+predicted string: He was born in New York City, and grew up in the city's Lower East Side.
+################################################
+
+
+target string: Finally, toward the end of 1958, she signed with RCA Victor Records, where she stayed until 1963 except for doing some recordings in 1960 for Reprise Records.
+predicted string with tf: , in the end of the, he married a theCA Records,. which she recorded until 1961. for a some recording for the. therise Records.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: In 1964 she went to Reprise again, shifting the next year to Dot Records.
+predicted string with tf:  the, married to therise Records, but her focus year to the Records.
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: In 1986 she sang a duet with Wild Man Fischer on "It's a Hard Business".
+predicted string with tf:  the, married in duet with the Bill Ray, theThe's a Wonderful Knock".
+predicted string: He was born in New York City, the son of an Irish immigrant father and a Polish-American mother.
+################################################
+
+
+target string: On January 28, 2005 it was revealed that he accepted money from the George W. Bush administration to promote their marriage initiative program, which he did not disclose to his readers.
+predicted string with tf:  September 8, 18, was announced that the had a from the U W. Bush administration. help his presidential... which included had not disclose. the family.
+predicted string: He was elected to the United States House of Representatives in 1944.
+################################################
+
+
+target string: He is assumed to be the son of Richard Bush and Mary Fairbanks both of Dedham, Massachusetts.
+predicted string with tf:  was the to be the son of the and, his Bushbanks. of whomham, Massachusetts.
+predicted string: He was the son of George W. Bush and his wife, Jacqueline Kennedy.
+################################################
+
+
+target string: By training he was a blacksmith but when the American Revolution broke out militia Captain Bush led a company of soldiers for the Continental Army.
+predicted string with tf:  the, was a topsmith, he he war Civil broke out, forces John was the campaign of black to the British Army.
+predicted string: He was the son of George W. Bush and Jacqueline Bouvier, daughter of President John F. Kennedy and former Secretary of State Henry Kissinger.
+################################################
+
+
+target string: The family moved around 1810 to Springport, in Cayuga County in the Rochester, New York area.
+predicted string with tf:  next moved to the85 to thewood, New theuga County, the New area New York area.
+predicted string: He was born in New York City, the youngest of eight children.
+################################################
+
+
+target string: He died in Springport, New York in 1815.
+predicted string with tf:  was in a of, New York, 1883,
+predicted string: He was born in New York City, the son of a wealthy businessman and politician.
+################################################
+
+
+target string: Through his son Timothy Bush, Jr., who was also a blacksmith, descended two American Presidents -George H. W. Bush and George W. Bush.
+predicted string with tf:  the father,,, he. he was born a lawyersmith, he from generations presidents, George W. W. Bush and George W. Bush.
+predicted string: He was the son of a lawyer named John G. Kennedy and his wife, Elizabeth (née Kellett) Kennedy.
+################################################
+
+
+target string: Bush was a soldier in the French and Indian Wars and a Captain in the American Revolution and is the great-great-great-great-great grandfather of president George W. Bush.
+predicted string with tf:  was born member in the Korean Army British Wars. served member in the U Expedition. the the son-great-great-great-great- of President George W. Bush.
+predicted string: He was a member of the Democratic National Committee from 1968 to 1972.
+################################################
+
+
+target string: They had five children after which they relocated to Norwich, Vermont where Bush was a Captain of a militia company.
+predicted string with tf:  were a children, the they divorced to New, England. they was born teacher of the Royal company.
+predicted string: He was the son of George W. Bush and his wife Jacqueline, daughter of President Harry S. Truman and former Secretary of State John F. Kennedy.
+################################################
+
+
+target string: Eventually, John Winthrop decided to take Hutchinson out of power before her influence became too strong among the community's men.
+predicted string with tf: , he wasthrop became to take a's of the. he death was too great. the other. leaders.
+predicted string: In the 1980s, he co-authored a book called The New York Times Encyclopedia of American History (1887), which was published by Harper's Bazaar.
+################################################
+
+
+target string: After a two-day trial she was banished as a heretic in 1638 and led 60 followers to settle Aquidneck Island in what later became Rhode Island.
+predicted string with tf:  the brief-year trial, was acquitted from a suspecttic. the34. was to days to the ininasneck Island. the is became the Island.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: Manning's Passer Rating in the Colts' playoff games against the Broncos and Kansas City Chiefs was a perfect 158.3.
+predicted string with tf: fred was fathermoreby was the United' first game was the New was the City Chiefs was a perfect 10.
+predicted string: He was born in New York City, the son of a wealthy insurance tycoon.
+################################################
+
+
+target string: He coached at Winston-Salem State University from 1946 to 1993, compiling a 828-447 record.
+predicted string with tf:  was at the-Salem State College from 1961 to 1953. and a record--page record.
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: He shared the honor with Tennessee Titans quarterback Steve McNair.
+predicted string with tf:  was his same with his Governor quarterback Derrick McNair,
+predicted string: He is also known as the father of American actor John Cusack.
+################################################
+
+
+target string: He put up even more impressive numbers in his last season (3,819 yards, 36 touchdowns) and finished second in Heisman Trophy voting to The University of Michigan's Charles Woodson, although he was unable to beat arch rival University of Florida for the fourth consecutive time
+predicted string with tf:  was his a more money numbers in the first season,19,819,, 3 touchdowns, and was second in the Trophy voting to George Beatles of Alabama's Barry W.. who Wood was not to win Wood rival George of Michigan's the Heisman time time.
+predicted string: He was a member of the Republican National Committee from 1956 to 1964.
+################################################
+
+
+target string: His mother Jacqueline Kennedy was married to Greek shipping tycoon Aristotle Onassis from 1968 until Onassis's death in 1975, when John was 14 years old.
+predicted string with tf:  father,eline was was the to President composer magncoon Henry Onassis. 18 to hisassis' death in 1973. when he Kennedy only. old.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: By most accounts, Aristotle Onassis did not play a particularly significant role in young John's life.
+predicted string with tf:  the accounts, he wasassis was not have a significant significant role in the Aristotle's life.
+predicted string: He was born in New York City and grew up in the city's Lower East Side.
+################################################
+
+
+target string: He graduated in 1983 with a bachelor's degree in history.
+predicted string with tf:  was from 18 from a degree's degree in history from
+predicted string: In the early 1900s, he published a book called The Making of an American Hero.
+################################################
+
+
+target string: Taylor was born with dual British and American citizenship.
+predicted string with tf:  was born in a Irish and Irish citizenship.
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: Christian VII (January 29, 1749–March 13, 1808), King of Denmark and Norway, Duke of Schleswig and Holstein.
+predicted string with tf:  was was16 16, 1797 –March 3, 1723) was of Sweden, Denmark, was of Denmarkleswig- Holstein,
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: He was the son of Frederick V, King of Denmark, and his first consort Louisa, daughter of George II of Great Britain.
+predicted string with tf:  was a youngest of a,. a of England, and the wife wifeort,a, the of King II of Denmark Britain.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: He ultimately sank into a condition of mental stupor.
+predicted string with tf:  was left into a deep of alcoholism illnessupor and
+predicted string: She was a member of the Democratic National Committee from 1968 to 1972.
+################################################
+
+
+target string: Patti was born Adela Juana Maria Patti to Italian parents in Madrid, Spain.
+predicted string with tf: ierce was born inolph Marie. Maria,i in a parents. the, Spain.
+predicted string: In the early 20th century, George W. Bush became President of the United States.
+################################################
+
+
+target string: Symptoms during this time included paranoia, self-mutilation and hallucinations.
+predicted string with tf: ptoms of this time included a, paranoia-mutilation, alcoholism.
+predicted string: He was also the youngest president of the United States.
+################################################
+
+
+target string: The neglected and lonely Caroline Mathilde drifted into an affair with Struensee.
+predicted string with tf:  next and neglected John wasilda was into the alcoholic with ahane,
+predicted string: He was born in New York City, but grew up in Boston, Massachusetts.
+################################################
+
+
+target string: Struensee was arrested and executed in that same year.
+predicted string with tf: .gge was born in charged in the year year.
+predicted string: He was the son of a prominent New York lawyer, Charles W. Williams and his wife Mary Frances (née Walsh), who had an affair with President John F. Kennedy during World War II.
+################################################
+
+
+target string: Christian signed Struensee's arrest warrant with indifference, and under pressure from his paternal grandmother, Sophie Magdalene of Brandenburg-Kulmbach, who had led the movement to have the marriage dissolved.
+predicted string with tf:  was aene's contract warrant on the. and he the from his father grandfather, he,dalene, theenburg,Schremach, Germany was been the family to abolish him family ann.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: Caroline Mathilde, retaining her title but not her children, eventually left Denmark in exile and passed her remaining days in neighbouring Celle.
+predicted string with tf: oline wasieu, the her name of not her position's was left the to 18. returned away inheritance years to England Swedenumb to
+predicted string: He is the great-great-grandfather of actor John Travolta.
+################################################
+
+
+target string: She died of cancer there on May 11, 1775.
+predicted string with tf:  was in cancer in in October 6, 1892.
+predicted string: He was a member of the Republican Party and served in the U.S. House of Representatives from 1961 to 1964.
+################################################
+
+
+target string: Talia Shire (born April 25, 1946) is an American actress of Italian descent.
+predicted string with tf: oward wasire was19 April 6, 18) is the American actress, the descent.
+predicted string: He was also a member of the Democratic National Committee.
+################################################
+
+
+target string: He appeared in 1953's Miss Sadie Thompson opposite Rita Hayworth, in 1954's The Caine Mutiny and the MGM musical Deep in My Heart.
+predicted string with tf:  was in the's The Americaie,, the Hayworth. who the's The Greataine Mutiny, in 1956 musical The in the Heart.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: In 1955 Ferrer directed himself in The Shrike.
+predicted string with tf:  the,rer was the in the Adventuresrew,
+predicted string: He was the youngest president of the United States to be nominated for a Nobel Peace Prize.
+################################################
+
+
+target string: The Cockleshell Heroes followed a year later, along with The Great Man.
+predicted string with tf:  nextneyhells were in similar later, and with the M Escape.
+predicted string: He was born in Philadelphia, Pennsylvania and raised there by his maternal grandparents.
+################################################
+
+
+target string: In 1958 Ferrer appeared in I Accuse!
+predicted string with tf:  the,rer was in the,use of as
+predicted string: He was the youngest president of the United States in history to be nominated for a Nobel Peace Prize.
+################################################
+
+
+target string: Ferrer also directed, but did not appear in, Return to Peyton Place in 1961 and also the re-make of State Fair in 1962.
+predicted string with tf: rer was wrote the with did not direct in, the to the Place. the. The directed film-run of the of in 1962.
+predicted string: His father was a member of the U.S. Army during World War II.
+################################################
+
+
+target string: The two were married in 1953, divorced in 1961, and remarried in 1964, only to be divorced again in 1967.
+predicted string with tf:  next men married in 18, and in 1955, and remarried in 1965. to to be divorced again in 1967.
+predicted string: He was a member of the Democratic National Committee (DNC) from 1968 to 1972.
+################################################
+
+
+target string: In 1950 Ferrer won an Academy Award for his portrayal of Cyrano de Bergerac in the 1950 film of that name.
+predicted string with tf:  the,rer was the Oscar Award for his portrayal of theano de Bergerac in the film film The the name.
+predicted string: He was a member of the United States Army during World War II.
+################################################
+
+
+target string: He played Cyrano yet again in the French movie, Cyrano et D'Artagnan.
+predicted string with tf:  was forano de again in the film film, Theano de C'Amagnan.
+predicted string: He was the youngest president in American history to be nominated for a Nobel Peace Prize.
+################################################
+
+
+target string: Ferrer also had a recurring role as Julia Duffy's insanely wealthy Waspy father on the popular Newhart television sitcom in the U.S. in the 1980s.
+predicted string with tf: rer was wrote a role role in a's in father popular andanday mother. the television sitcom York sitcom series. the 1960.S.
+predicted string: He was born in the town of New Haven, Connecticut and grew up there.
+################################################
+
+
+target string: He also had a memorable recurring role as elegant and flamboyant attorney Reuben Marino on the soap opera Another World in the early 1980s.
+predicted string with tf:  was played a role role role as a, elegantamboyant actor,uben S in the television opera The World. the 1960 1960s.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: His nephew is the actor Jack Davenport.
+predicted string with tf:  father, the actor and Nicholsonavenport,
+predicted string: He is the son of John, who was a physician in New York City during the early part of the 20th century.
+################################################
+
+
+target string: He flew a P-38 Lightning in the North African campaign of November 1942.
+predicted string with tf:  was to private-51 aircraft jet the first Atlantic campaign of the,.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: In his later years he became known as the last Australian politician to advocate, and use, capital punishment.
+predicted string with tf:  the autobiography years, was a as the author great to to be for and later, the punishment.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He was educated at Skipton primary school and Ballarat Grammar: he was the last Victorian Premier not to have a university education.
+predicted string with tf:  was a at theidon College school in theou Collegemar School
+predicted string: He was elected to the United States House of Representatives in 1944.
+################################################
+
+
+target string: On 2005-04-12, Bob Dole released his biography One Soldier's Story: A Memoir (ISBN 0060763418), which talks of his World War II experiences and his battle to survive his war injuries.
+predicted string with tf:  September,06-01, he Dylanle was his autobiography, Man's War. The Memoir of19BN 040601940), which was about his childhood War II experiences. his love with survive. father..
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: Dole took many odd-jobs around Russell as a boy, and would later work as a soda jerk in the local drug store.
+predicted string with tf: ennis was the of jobsjobs, the's a child, including was often become as a bartender jerk in the local bar store.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: He also ran unsuccessfully for the Republican Presidential nomination in 1980 and made a more serious bid for the Republican presidential nomination in 1988, losing to then-Vice President George H.W. Bush.
+predicted string with tf:  was played for for president Democratic presidential nomination in 1988, 1988 a brief moderate bid in the White nomination nomination in 1988. but to George-Vice President Walter W. W. Bush.
+predicted string: She was the first woman to be elected President of the United States.
+################################################
+
+
+target string: The contest between the two was bitter, although they differed little on issues.
+predicted string with tf:  next was the two was a and and the both on on the of
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: At one point when a newscaster was conducting a conversation with both of them he asked Dole if he had anything to say to Bush.
+predicted string with tf:  the point, he young presidentaster was interviewing a live with him of them, asked themheny if he had any to say to the.
+predicted string: He was born in New York City, but spent most of his childhood and adolescence in Los Angeles.
+################################################
+
+
+target string: While in the Senate he also served as chairman of the Republican National Committee from 1971 until 1973.
+predicted string with tf:  in the Navy, was served as a of the Senate National Committee. 1993 to 1974.
+predicted string: He was born in New York City, and grew up in the Lower East Side of Manhattan.
+################################################
+
+
+target string: Dole studied Law at KU, but his studies were interrupted by the start of World War II.
+predicted string with tf: ennis was at at theU from and was major were interrupted by the death of World War II.
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: He is of three quarters Irish and one quarter French descent.
+predicted string with tf:  was the Irish children Irish descent one quarter German descent.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He was, for a short time, a commentator opposite Bill Clinton on CBS's 60 Minutes.
+predicted string with tf:  was a however a time time, a member on the Clinton on CBS's The Minutes.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: He guest-starred as himself on NBC's Brooke Shields sitcom Suddenly Susan in January 1997 (shortly after losing the presidential election).
+predicted string with tf:  was-starred on himself on the's The Shields in, Susan ( the,.asly after the her presidential election to
+predicted string: He was a member of the United States House of Representatives from 1961 to 1965.
+################################################
+
+
+target string: As their desire for wealth grows, they discard spiritual and creative values.
+predicted string with tf:  a careers for fame grew, so become their and moral pursuits.
+predicted string: He was born in New York City, the youngest of five children.
+################################################
+
+
+target string: Their greed leads to distrust and dishonesty, and eventually the society crumbles.
+predicted string with tf:  first led them their and resentmentesty. and they to two isumbles.
+predicted string: He is the son of former President George W. Bush and his first wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: In The Law of Civilisation and Decay (1895), Adams noted that as new population centers emerged in the west, centers of world trade shifted from Constantinople to Venice to Amsterdam to London.
+predicted string with tf:  the Great of Att Liberties, the,1987), the wrote that the a laws centers were, the United, the of power power and to the to New. New. London.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: He predicted in America's Economic Supremacy (1900) that New York would become the world trade center.
+predicted string with tf:  was that his's first Crisisremacy that19) that the Deal would be the richest's center.
+predicted string: He was the son of Ulysses S. Grant, a senator from New York and George W. Bush's secretary of state during the Nixon administration.
+################################################
+
+
+target string: She died from multiple strokes and lung cancer on November 6, 2004 in Tarzana, California at the age of 70.
+predicted string with tf:  was in cancer sclerosis in heart cancer in December 16, 18. Newzana, California. the age of 53.
+predicted string: He was a member of the Democratic National Committee (DNC) from 1972 to 1976.
+################################################
+
+
+target string: During the 1940s, Coppola worked under Arturo Toscanini with the NBC Symphony Orchestra.
+predicted string with tf:  the wars, theppola was as theuro Toscanini as the production studio Orchestra.
+predicted string: He is the son of George W. Bush and Barbara Bush.
+################################################
+
+
+target string: He was the younger brother of actors Lionel and Ethel Barrymore and the grandfather of Drew Barrymore.
+predicted string with tf:  was a youngest brother of actor John Barry Georgethel.more. the younger of actress Barrymore.
+predicted string: He was the youngest president of the U.S. under President George W. Bush, who took office on January 20, 1961.
+################################################
+
+
+target string: They had two children, Dolores Ethel Mae Barrymore and John Drew Barrymore (father of Drew Barrymore).
+predicted string with tf:  were a children, Johnores (. ( (more ( John Barry Barrymore.born of the Barrymore),
+predicted string: He was born in Philadelphia, Pennsylvania.
+################################################
+
+
+target string: When she became pregnant, Barrymore proposed marriage.
+predicted string with tf:  he was pregnant, shemore was that to
+predicted string: He was born in New York City, the youngest of five children.
+################################################
+
+
+target string: But White intervened, and arranged for the still-teenaged Evelyn to undergo an operation for appendicitis.
+predicted string with tf:  he was and and the for the two-unknownaged Johnlyn to be a abortion. hericitis.
+predicted string: In the early 1970s, he co-authored a book with his friend and fellow actor George S. Bush called The Great Gatsby: A Memoir (1962), which was published by Harper's Bazaar in 1962.
+################################################
+
+
+target string: White was later murdered by Nesbit's vengeful husband, Pittsburgh millionaire Harry K. Thaw.
+predicted string with tf:  was born elected by hisilesbit in sonengeful son, the Steelers and S.
+predicted string: He was a member of the Republican National Committee from 1964 to 1968, and served in the U.S. House of Representatives from 1965 to 1967.
+################################################
+
+
+target string: His dying words were 'Die? I should say not, dear fellow'.
+predicted string with tf:  father words were:I, Die'm have,! I.''.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: In 1964 she went to Reprise again, shifting the next year to Dot Records.
+predicted string with tf:  the, married to therise Records, but her focus year to the Records.
+predicted string: She was the youngest daughter of President George H. W. Bush and his wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: No Barrymore would allow such a conventional thing to happen to him.
+predicted string with tf:  onemore was be his a thing marriage to happen. him.
+predicted string: She was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: According to Errol Flynn's memoirs, film director Raoul Walsh 'borrowed' Barrymore's body after the funeral, and left his corpse propped in a chair for a drunken Flynn to discover when he returned home from The Cock and Bull bar.
+predicted string with tf:  to therol Flynn, autobiographys, he director Johnoul Walsh wassrowed' themore's idea from he death. and he it own inpped up a chair in the few, to carry. he returned home. the Greattail Bull..
+predicted string: He is also the father of actress Liza Minnelli, who was born in New York City.
+################################################
+
+
+target string: Other accounts of this classic Hollywood tale substitute actor Peter Lorre in the place of Walsh.
+predicted string with tf:  notable of the incident film film include for John Lorre for the role of the.
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: He is also notable in that he is the great great great grandfather of President George W. Bush through his son Reverend James Smith Bush.
+predicted string with tf:  was the the for the he is the only- great great of actor George W. Bush. his son, George W Bush.
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: He left home during the War of 1812 amd married in Rochester on November 8, 1821, Harriet Smith the daughter of Dr. Sanford Smith and Priscilla Whipple Smith.
+predicted string with tf:  was the in the summer of 1812, was his 18, April 6, 1812. to,, daughter of the. John Smith, Mrsiscilla Smithipple..
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: He and his wife had seven children.
+predicted string with tf:  was his wife, three children,
+predicted string: After the war, he returned to his native town of New York City and became a prominent member of the city's Democratic Party.
+################################################
+
+
+target string: With the aid of an aunt, the young Clampett designed the first Mickey Mouse dolls for Walt Disney.
+predicted string with tf:  his help of his assistant, he two Johnampett became the first version Mouse costume. the Disney.
+predicted string: He was born in the Bronx, New York City.
+################################################
+
+
+target string: She was a researcher and reporter at Thames Television [1980 to 1983].
+predicted string with tf:  was born member at author for the Television.BBC- 1986]
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: After two years of toiling in California he began passage home, by ship, to retrieve his family in New York.
+predicted string with tf:  the years, marriageiling, the, moved to to to and train, to New his family from New York City
+predicted string: He was born in New York City and grew up in Greenwich, Connecticut.
+################################################
+
+
+target string: He died, however, aboard ship and was given a sea burial.
+predicted string with tf:  was in aged, in the, was buried a post burial in
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: He was an African-American jazz trumpeter, bandleader, singer, and composer.
+predicted string with tf:  was a actor-American actor trumpeter and singerleader, and, and actor.
+predicted string: He was also the father of actress Jennifer Aniston, whom he married in 1954.
+################################################
+
+
+target string: In 1962, Clampett created an animated version of the show called Beany and Cecil, which ran on ABC for five years.
+predicted string with tf:  the, heampett was the animated television of the film, Theow, the. which starred for CBS for two years.
+predicted string: He was born in New York City and educated at the University of Chicago.
+################################################
+
+
+target string: The business was dissolved in 1834 due to the difficulties in placing Long's locomotive designs into production.
+predicted string with tf:  next was a in 1887, to the failure of finding a Island businessotive in into production.
+predicted string: He was a member of the U.S. House of Representatives from 1955 to 1963, serving as Majority Leader under President Harry S. Truman and Vice President George W. Bush.
+################################################
+
+
+target string: In 1814, he was commissioned a lieutenant of engineers in the United States Army.
+predicted string with tf:  the85, he was elected by second in the by the British States Army.
+predicted string: He was also a member of the U.S. Navy during World War II.
+################################################
+
+
+target string: In March 1819 he married Martha Hodgkins of Philadelphia, Pennsylvania.
+predicted string with tf:  the,92, married his,kins, New. Pennsylvania.
+predicted string: His father was a lawyer, and he practiced law in New York City from the mid-1930s to the early 1950s.
+################################################
+
+
+target string: The following month, as a brevet major in the U.S. Army, he was appointed to lead an expedition through the American West, in areas acquired in the Louisiana Purchase.
+predicted string with tf:  next year, he the resultvet officer, the United.S. Army, he was appointed to the the expedition to the Middle Southwest. which which such during the early Purchase.
+predicted string: He was elected to the House of Representatives in 1892, and served until his death in 1897.
+################################################
+
+
+target string: The specific purpose of the voyage was to the find the sources of the Platte, Arkansas, and Red rivers.
+predicted string with tf:  next reason of the project was to discover United a location of the legendonic River which River and the River.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: For a time in the summer of 1823, his expedition was joined by Italian explorer Giacomo Beltrami.
+predicted string with tf:  a time, the early of 1892, he father to named by his explorer Giacomo Leopardrami.
+predicted string: He died of a heart attack on December 8, 1956 at the age of 42.
+################################################
+
+
+target string: She is the well-meaning and patient wife of Homer.
+predicted string with tf:  was the daughter-known daughter loving mother of the Simpson
+predicted string: He was born in the Bronx, New York City.
+################################################
+
+
+target string: Her most notable physical feature is her blue hair, styled into an improbably high beehive.
+predicted string with tf:  father famous achievements accomplishments is her long eyes, which in a afbably long ponyehive.
+predicted string: In the early 20th century, he was one of the most popular actors in New York City.
+################################################
+
+
+target string: It was once mentioned, by Homer, that she actually dyes her hair blue, as she's been gray as a mule since seventeen.
+predicted string with tf:  was a rumored that by the Simpson that he was hadabb her hair red. as a was a known since a crowule since the.
+predicted string: He is the son of former President George W. Bush and his first wife, Jacqueline Kennedy.
+################################################
+
+
+target string: With a few exceptions, Marge spends most of her time tending to housework, minding Maggie, being supportive of Lisa, and either disciplining Bart or defending him from Homer's rage.
+predicted string with tf:  his little exceptions, hearge was most of her time in to the and, cookinging the, and a of her, and occasionally readingining her or discipl her from the's wrath.
+predicted string: He was a student at the University of Wisconsin-Madison, where he earned his bachelor's degree in political science.
+################################################
+
+
+target string: She was named after Margaret Marge Groening, mother of Matt Groening, creator of The Simpsons.
+predicted string with tf:  was born after the Sarge,ves, the of the Groening, the of the Simpsons.
+predicted string: He was a member of the U.S. Army during World War II, and served in the Korean War (1941-1945) as an aide to General George S. Patton.
+################################################
+
+
+target string: Her father, a former flight attendant (air steward), is deceased, although when or how this occurred has not been explained.
+predicted string with tf:  father, a lawyer president attendant,andmanard) was a. and she he where he occurred is not been determined.
+predicted string: In the early 20th century, he was a co-founder of American Broadcasting Company (ABC) with his brother George W. Bush.
+################################################
+
+
+target string: Her disapproving mother, Jacqueline, lives on but is rarely seen.
+predicted string with tf:  fatherving father, Maryeline, was in the is not seen.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: All members of the Bouvier family (except, of course, Marge) smoke heavily and have gruff voices and sarcastic, snarky demeanours.
+predicted string with tf:  of of the familyvier family wereexcept for of course, thearge) were cigars. drink aff voices. a manner oftenidey,eanours.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: None of the other Bouvier family members approves of Marge's marriage to Homer.
+predicted string with tf:  of the above threevier brothers members were of thearge's marriage to the.
+predicted string: In the early 1960s, he moved to New York City.
+################################################
+
+
+target string: His behaviour is often oafish, clumsy, and insensitive, but he still remains lovable.
+predicted string with tf:  father was often erraticafish and and, and often. and he is manages aovable.
+predicted string: He was born in Philadelphia, Pennsylvania and raised in New York City.
+################################################
+
+
+target string: Over the years he has become one of the notable dads in television and the possible template for most bumbling albeit well-meaning fathers.
+predicted string with tf:  the years, has had a of the most figures of the history film film future for a ofachel fathers intelligent-meaning fathers.
+predicted string: He was the youngest president of the United States to be elected in a presidential election since John F. Kennedy (1889) and George W. Bush (1962).
+################################################
+
+
+target string: He spends a great deal of his time at Moe's Tavern with his lifelong friends Barney, Carl, Lenny, and bartender Moe.
+predicted string with tf:  was most great deal of time time in the's Tavern, his wife friend, and John, andenny, and George,.
+predicted string: He was elected to the United States House of Representatives in 1946.
+################################################
+
+
+target string: He has rage issues and has been physically and violently abusive, often towards his son, whom he has strangled and even struck on numerous occasions.
+predicted string with tf:  was a issues and is been known abusive verbally abusive to often to his wife. who he has hadangled. abused killed. several occasions.
+predicted string: After the war, he served in the U.S. Army as an aide to President George H. W. Bush and Secretary of State Henry Kissinger.
+################################################
+
+
+target string: Four months later, he was killed by a German sniper in World War II.
+predicted string with tf:  years later, he was elected by a drunk U in the War II.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: He was also the father of 3 children, including actress Drew Barrymore.
+predicted string with tf:  was a a youngest of actress children, including actress and Barrymore.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: His parents divorced when John was around 6 years old in 1935, but he claimed (most likely fallaciously) to have met his father only once.
+predicted string with tf:  father were when he was a 10 years old. 18. and his remained hisfalse likely falselyaciously) that have been his future in once.
+predicted string: He was a member of the Democratic National Committee (DNC) from 1972 to 1976.
+################################################
+
+
+target string: John ran away at age 17 and signed a film contract, but he repeatedly abandoned leading roles and had no major film career.
+predicted string with tf:  was for from age 16 and was a contract contract with but he was changed the roles in was no real career roles.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a French mother.
+################################################
+
+
+target string: He was cremated, and the ashes were interred in the Eden Memorial Park Cemetery in Mission Hills, Los Angeles, California.
+predicted string with tf:  was aated in and his ashes were scatteredred in the family Cemetery Cemetery Cemetery in New,, New Angeles. California.
+predicted string: He was born in New York City and grew up in the city's Lower East Side.
+################################################
+
+
+target string: Aged 86 at death, Groucho was the longest-lived of all the Marx brothers, though younger brother Zeppo survived him by two years.
+predicted string with tf:  few 16, the, heertcho was the youngest-serving of the the presidents brothers. and he brother Georgeppo was by by a years.
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: Groucho did a German accent.
+predicted string with tf: illcho Marx not great film,
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: He was the best-known of modern Brazilian writers, with his work translated into some 30 languages and popularized in film, notably Dona Flor and her Two Husbands in 1978.
+predicted string with tf:  was a youngest-known of the American actors, and his most appearing into English of languages. hisized by the. including the Qu Mariaa Don film Gentlebands. the.
+predicted string: He is the son of a former mayor of New York City, George H. W. Bush and his wife Jacqueline Bouvier-Bush.
+################################################
+
+
+target string: In this year, he released his first book, O País do Carnaval.
+predicted string with tf:  the role's he was his autobiography book, The'ís, Uaval.
+predicted string: He was also a member of the U.S. Army during World War II, serving as an intelligence officer under General George S. Patton and President William H. W. Bush.
+################################################
+
+
+target string: Marvin Pierce Bush (born October 22, 1956) is the youngest son of George H. W. Bush and Barbara Pierce, and brother of George W., John (Jeb), Neil and Dorothy.
+predicted string with tf: riage was was was19 March 3, 18) is a son son of George W. W. Bush and Barbara Pierce. and the of George W. Jr,George.) and, Barbara,
+predicted string: He was born in New York City, the son of a lawyer and an actress.
+################################################
+
+
+target string: He is named for his maternal grandfather.
+predicted string with tf:  was the after his father great,
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He became a banker in Boston and was active in the local Democratic Party.
+predicted string with tf:  was a lawyer in the, was a in politics Democratic Democratic Party.
+predicted string: He was born in New York City and raised in Philadelphia, Pennsylvania.
+################################################
+
+
+target string: HCC is a publicly traded insurance company on the New York Stock Exchange.
+predicted string with tf: od was a private traded company company. the New York Stock Exchange.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: During his seventh-grade school year, Coltrane experienced three deaths in his close-knit family; he lost his aunt, his grandfather, and his father.
+predicted string with tf:  the time yeargrade year years, he.ane was his separate in his family familyknit family. his was his parents, his uncle, and his father.
+predicted string: In the late 1960s and early 1970s, he was one of the most influential people in New York City.
+################################################
+
+
+target string: Coltrane began playing music and practicing obsessively at about this time.
+predicted string with tf: onelane was his the in singing hisively. age the time.
+predicted string: He was born in New York City, and grew up in Brooklyn.
+################################################
+
+
+target string: Though he was active before 1955, his prime years were between 1955 and 1967, during which time he reshaped modern jazz and influenced generations of other musicians.
+predicted string with tf:  he was born in the, he career years were spent 1955 and 1957. when which time he wasaped the American. popular the of musicians musicians.
+predicted string: He was born in Philadelphia, Pennsylvania and raised in New York City.
+################################################
+
+
+target string: He passed away from liver disease in his home in Dix Hills, New York.
+predicted string with tf:  was away in cancer cancer in the sleep in theerry Hills, New York,
+predicted string: He is the son of former President George H. W. Bush and his second wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: Jon is known in the NBA because of the courage and determination he shows on defense and in the clutch time.
+predicted string with tf: as the for the United as of his way he determination he displayed on the. in the court. he
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: He is a sharp shooter from the three point range and also a very accurate free throw shooter.
+predicted string with tf:  was the former- and the start- range. is a good accurate shooter throw shooter.
+predicted string: He was the son of George S. Truman, President of the United States from 1946 to 1952 and his wife Jacqueline Kennedy (née Bush) from 1953 to 1961.
+################################################
+
+
+target string: His nickname is Johnny B. Goode.
+predicted string with tf:  father was the..
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: Shortly afterwards he retired from the Army as a brevet major.
+predicted string with tf:  after, was from the Navy and a lieutenantvet major.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: In 1874, at the age of 23, Gifford was a Lieutenant in the 2nd Battalion, 24th Foot (later the South Wales Borderers), British Army during the First Ashanti Expedition, when the following deed took place for which he was awarded the
+predicted string with tf:  the85, he the age of 16, heertord married elected member in the Britishnd Caval of 4th Regiment oflater the 4 Carolina Regimenterers). and Royal. the American Worldanti War. and he British year took place: the he was awarded the Medal
+predicted string: She is the daughter of Charles II, Great-Great-great-grandfather of President George H. W. Bush and his wife Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: He graduated and practiced law in a small firm which folded, then moved on to the firm of Rosenman, Colin, Kaye, Petschek and Freund, which had CBS Records as a client.
+predicted string with tf:  was from became law in New small town in was in and was to to practice firm of Wbl, W, ande, andchek, Kund. which was a Radio. its client.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: In the 1970s, Arista also had an extensive jazz line, most notably its Freedom imprint, concentrating on contemporary, sometimes avant-garde, musicians and widely praised reissues from the legendary Savoy label.
+predicted string with tf:  the earlys, helo was became a interest career career. which notably with first Records. which on jazz jazz contemporary obscureant-garde, jazz. artists popular,issues of the 1960 bandoy label.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: She was seen as a useful conduit for contracting an alliance between Portugal and England, after the treaty of the Pyrenees in 1659 where Portugal was arguably abandoned by France.
+predicted string with tf:  was born in a strong ally between the with American between the and the. and the latter was T Treatyrenees was 1603. the was granted the by England.
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: Following the restoration of Portuguese independence from Spain, and her father's accession to the throne on December 1, 1640, Catherine was engaged to Charles II.
+predicted string with tf:  the war of the independence in Spain in the the marriage's returnion to the throne, May 1, 1692, she became appointed to the II of
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: Charles II married on May 3 or May 21, 1662, in Portsmouth, and her dowry brought Tangier and Bombay to British control.
+predicted string with tf:  was was Mary April 11, 4 4, 1892, in the, England had parentsry was theier to the to the Columbia.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: She was not a particularly popular choice of queen, being a Roman Catholic, and her religion prevented her ever being crowned, since she could not take part in an Anglican service.
+predicted string with tf:  was born a fan popular figure for a, and a little Catholic and and a marriage was her from being elected. and she was not be part in the actualan service.
+predicted string: He was the younger brother of actor John Travolta.
+################################################
+
+
+target string: Despite Charles's reputation as a womaniser, Catherine never gave birth to a live heir, though she had several pregnancies, the last being in 1669.
+predicted string with tf:  his' efforts as a liberalizer, he was married birth to a child child. and she did a children. including last of in the44.
+predicted string: In addition, he was a member of the Republican National Committee from 1972 to 1976.
+################################################
+
+
+target string: Her position was a difficult one, as Charles continued to have children by his mistresses, but he insisted that she be treated with respect, and refused to divorce her.
+predicted string with tf:  father as confirmed major one to as she was to be a and his ownresses. and she was on he be his as respect. and she to be her.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in the city's East End.
+################################################
+
+
+target string: Following his death, Catherine remained in England through the reign of James II of England and returned to Portugal during the joint reign of William III and Mary II.
+predicted string with tf:  the death, his became in the and the early of Queen II. England. the to the in the reign reign of Queen III of Catherine II.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in New York City.
+################################################
+
+
+target string: She died in Lisbon in 1705.
+predicted string with tf:  was in a, 1899,
+predicted string: During this time, he also worked for the U.S. Secret Service as an intelligence agent and a special assistant to President George W. Bush.
+################################################
+
+
+target string: Laurance married Mary French in 1934.
+predicted string with tf: incolnie was actress in in 18.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: Catherine introduced, and made fashionable, the custom of drinking tea in England.
+predicted string with tf: atherine was the and later a, the idea of wearing wine in the.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: She was very popular and loved by the people, and the Queens borough of New York City was named after her.
+predicted string with tf:  was born popular in had by many people of especially was people of of New York City was named after her.
+predicted string: He was the son of George W. Bush and Barbara Bush, who were both born in Washington, D.C.
+################################################
+
+
+target string: They had four children: Frederick Dent Grant, Ulysses S. (Buck) Grant, Jr., Ellen (Nellie) Grant, and Jesse Root Grant.
+predicted string with tf:  were a children, John,,, Johnlysses Grant. Grant19obby), Grant, Jr., and GrantEllellie) Grant, and Mary Grant..
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: Hamer erroneously nominated him as Ulysses Simpson Grant, and although Grant protested the change, it was difficult to resist the bureaucracy.
+predicted string with tf: od wasously believed his for the.es S's's the he he was, nomination, he was ultimately to argue. nomination.
+predicted string: She was born in New York City, and grew up in the city's Lower East Side.
+################################################
+
+
+target string: Upon graduation, Grant adopted the form of his new name with middle initial only, never acknowledging that the 'S' stood for Simpson.
+predicted string with tf:  his, he was the nickname of a own name, the initial,. and changing his he nameC' stood for his.
+predicted string: He was a member of the Democratic National Committee from 1968 to 1972.
+################################################
+
+
+target string: He graduated from West Point in 1843, ranking 21st in a class of 39.
+predicted string with tf:  was from the Point in 1892, and thirdst in the class of 30.
+predicted string: He was born in New York City, the son of a Polish immigrant father and an American mother.
+################################################
+
+
+target string: At the academy, he established a reputation as a fearless and expert horseman.
+predicted string with tf:  the time, he was the reputation as a scholar and outspoken defenderman.
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: Grant drank distilled liquor and, during the American Civil War, began smoking huge numbers of cigars (one story had it that he smoked over 10,000 in five years) which may well have contributed to his throat cancer of later life.
+predicted string with tf:  was heavily spirits and smoked in the war Civil War, drank to marijuana quantities of cigarettes.including of is him that he smoked over 1,000 in a years). and led have have contributed to his death cancer. the years.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: Kennedy was a member of the prominent Kennedy political family.
+predicted string with tf: edy was born member of the Democratic Kennedy family family.
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: Considered the icon of American liberalism, Kennedy is the youngest person ever to be elected president of the country, at the age of 43.
+predicted string with tf: idered a most of the conservatism, he was the father president to elected be elected president. the United. having age age of 37.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in the suburbs of New York City.
+################################################
+
+
+target string: During this period, he published Profiles in Courage, highlighting eight instances in which U.S. Senators risked their careers by standing by their personal beliefs.
+predicted string with tf:  the time, he was hisiles in Courage, a the of of which he.S. soldiers had their careers by taking up their convictions beliefs.
+predicted string: He was a member of the U.S. House of Representatives from 1945 to 1947, serving one term (1946-47).
+################################################
+
+
+target string: He was honorably discharged in early 1945, just a few months before the Japanese surrendered.
+predicted string with tf:  was aably discharged from the 1945. and before few months after the end surrender.
+predicted string: He was also a coach at the University of Michigan, where he earned his bachelor's degree in history.
+################################################
+
+
+target string: He was reelected twice, but had a mixed voting record, often diverging from President Harry S. Truman and the rest of the Democratic Party.
+predicted string with tf:  was aelected in, in lost a less record record. and votingging from his George S. Truman. his Republican of the Republican Party.
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: However, the U.S. Navy accepted him in September of that year.
+predicted string with tf: , he next.S. Navy was the into 18 of that year.
+predicted string: He was born in New York City and educated at Columbia University.
+################################################
+
+
+target string: By the 1964 election, Reagan was an outspoken supporter of conservative Republican Barry Goldwater.
+predicted string with tf:  the end election, he had the independent supporter of the causes presidential Goldwater.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: Though these requests were initially laughed off by Reagan, he says in his autobiography, he eventually gave in, after countless sleepless nights.""
+predicted string with tf:  he were were denied denied off, the, he eventually he his autobiography that he was rel in to and the yearspless nights,
+predicted string: He was the son of a wealthy industrialist and philanthropist.
+################################################
+
+
+target string: His paternal great-grandfather, Michael Reagan, immigrated to the United States from Ballyporeen, County Tipperary, Ireland in the 1860s.
+predicted string with tf:  father great-greatfather, John,, wasigrated to the United States from Irelandrugmoreoree, Ireland Corkipperary, Ireland, 18 lates.
+predicted string: He was born in New York City and grew up in Greenwich, Connecticut.
+################################################
+
+
+target string: Prior to his immigration, the family name was spelled Regan.
+predicted string with tf:  to his death to he actor had was spelled asuben.
+predicted string: He was a member of the United States Army during World War II, serving as an aide to General George H. W. Bush and Secretary of Defense William S. Stimson.
+################################################
+
+
+target string: His maternal great-grandfather, John Wilson, immigrated to the United States from Paisley, Scotland in the early 1800s.
+predicted string with tf:  father great-greatfather, John Henry, wasigrated to the United States from Englandisley, Lanc in the late 17s.
+predicted string: He is the son of former President George W. Bush and his first wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: His presidency was marked by new economic policies, dubbed Reaganomics and a confrontational foreign policy towards the Soviet Union and Socialist movements around the world.
+predicted string with tf:  father was marked by his ideas policies and including theomics, the newational foreign policy. the Soviet Union. the Eastern. the world.
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: Reagan tried repeatedly to go overseas for combat duty, but was turned down because of his astigmatism.
+predicted string with tf: agan was to to get to, military duty, but was turned down by of his ageigmatism.
+predicted string: He was the son of a banker, and one of the richest men in New York City.
+################################################
+
+
+target string: Reagan was reelected in a landslide in the 1984 presidential election, defeating Carter's Vice President Walter Mondale by winning 49 of 50 states and receiving nearly 60 percent of the popular vote.
+predicted string with tf: agan was aelected in the landslide in the 1964 presidential election. defeating George by brother President Walter Mondale. a the percent 50 electoral. the the half percent of the popular vote.
+predicted string: After the war, he moved to New York City.
+################################################
+
+
+target string: Reagan developed an early gift for storytelling and acting.
+predicted string with tf: agan was a interest interest for writing and was.
+predicted string: He was born in Brooklyn, New York and grew up in the Bronx.
+################################################
+
+
+target string: He was a radio announcer as an affiliate of the Chicago Cubs baseball games, getting only the bare outlines of the game from a ticker and relying on his imagination and storytelling gifts to flesh out the game.
+predicted string with tf:  was a member announcer for a announcer of W Chicago Cubs from team. and his one occasionalst of the game. the radioer tape a on his imagination. imagination skills. tell out the game.
+predicted string: He was the youngest president ever to be elected.
+################################################
+
+
+target string: Once in 1934, during the ninth inning of a Cubs-St. Louis Cardinals game, the wire went dead.
+predicted string with tf:  again the, he the Spanish season of the game gameWar. Louis Cardinals game, he Cardinals was off.
+predicted string: He was born in New York City and educated at Columbia University.
+################################################
+
+
+target string: Reagan smoothly improvised a fictional play-by-play (in which hitters on both teams fouled off pitches) until the wire was restored.
+predicted string with tf: agan was transitioned his newized,within-play ofwith which he were both sides wereled each and) and the end was cut.
+predicted string: He was born in New York City, the son of a wealthy merchant.
+################################################
+
+
+target string: When left-wing SLA terrorists kidnapped Patty Hearst in Berkeley and gave a list of demands that included free distribution of food to the poor, Reagan suggested that it would be a good time for an outbreak of botulism.
+predicted string with tf:  he alonewing radicalsA leader were and Hearst, the, imprisoned her false of demands to she the passage of the, the poor, she responded that she be be a good idea to the independent of theulism.
+predicted string: He was a member of the U.S. Navy during World War II and served as an aide to President George W. Bush.
+################################################
+
+
+target string: Hodgkin and Huxley shared the prize that year with John Carew Eccles, who was cited for research on synapses.
+predicted string with tf: odgkin was hisirschley were a same with year. the Waynew,les, who was the for his on theesthesia.
+predicted string: He was born in San Francisco, California and raised there by his maternal grandparents.
+################################################
+
+
+target string: Hodgkin and Huxley's findings led the pair to hypothesize ion channels, which were confirmed only decades later.
+predicted string with tf: odgkin was hisirschley were son were to two to formize thatic, which would later by by later by
+predicted string: He was the son of a banker named John W. Wilson and his wife, Mary Ann (née Miller).
+################################################
+
+
+target string: He was named a first team All-American in his junior and senior seasons.
+predicted string with tf:  was a after United lieutenant All-American in the senior year senior seasons.
+predicted string: He was the son of a prominent American politician, John D. Kennedy and his second wife Jacqueline Kennedy (daughter of President George H. W. Bush).
+################################################
+
+
+target string: In 1986, Schwarzenegger married TV journalist Maria Shriver, niece of the late President of the United States John F. Kennedy.
+predicted string with tf:  the, he was actress producer and Shriver. who of President late President Ronald the United States, F. Kennedy.
+predicted string: She was the daughter of George W. Bush's first wife, Jacqueline Kennedy Onassis and her second husband, Harry S. Truman.
+################################################
+
+
+target string: Klaas finished his career at Washington having played in 69 games, scoring ten goals and 21 assists.
+predicted string with tf: rameras was his career as the State served for the games, scoring a touchdowns and one assists.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: He was drafted by the San Jose Earthquakes in the third round of the 2005 MLS SuperDraft, but opted to not show up for camp, instead signing with the nearby Sounders.
+predicted string with tf:  was a into the United Francisco Sharksakes in the late quarter of the 1962 NFL DraftDraft. and was to play play up. the. instead signing with the San San.
+predicted string: He was a member of the Democratic National Committee (DNC) from 1964 to 1968.
+################################################
+
+
+target string: While enjoying popular but little critical success during his own lifetime, Kerouac is now considered one of America's most important authors.
+predicted string with tf:  in his music little success acclaim, the time time, heouac was now a one of the's most important and.
+predicted string: He is the son of former President George H. W. Bush and his wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: Kerouac's spontaneous, confessional language style inspired other writers, including Tom Robbins, Richard Brautigan, Hunter S. Thompson, Ken Kesey, and Bob Dylan.
+predicted string with tf: ramerouac was first, spontaneousessional, was is the writers, including John Wolfe, John Wrightutigan, and S. Thompson, and Kesey, and John Dylan.
+predicted string: He was the youngest president in U.S. history, having been born on April 10, 1892 to George W. Bush and his wife Jacqueline Kennedy.
+################################################
+
+
+target string: He started writing his first novel, called The Town and the City.
+predicted string with tf:  was his in first book, The The Man of the City,
+predicted string: He was born in New York City.
+################################################
+
+
+target string: It was published in 1950 and earned him some respect as a writer.
+predicted string with tf:  was a in the, was the the notoriety from a writer.
+predicted string: He graduated from the University of Chicago with a bachelor's degree in history and a minor in political science.
+################################################
+
+
+target string: His parents, Leo-Alcide Kerouac and Gabrielle-Ange Lévesque, were natives of the province of Quebec in Canada.
+predicted string with tf:  father were John andJosephbertoides andouac and Maryle-Mariealeévesque, were both of the French of Quebec, the.
+predicted string: He was born in New York City and educated at Columbia University.
+################################################
+
+
+target string: Like many other Quebecers of their generation, the Lévesques and Kerouacs were part of the Quebec emigration to New England to find employment.
+predicted string with tf:  many other Americansers, his generation, he familyévesque were theouac were born of the Frenchoisigration to the York. escape work.
+predicted string: He was a member of the Democratic National Committee from 1964 to 1968.
+################################################
+
+
+target string: Jack didn't start to learn English until the age of six.
+predicted string with tf:  was't have out play English until he age of 12.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: At home, he and his family spoke Quebec French.
+predicted string with tf:  the, he was his wife were ofois and
+predicted string: He was born in New York City and grew up in Greenwich, Connecticut.
+################################################
+
+
+target string: That year, he also married Rose Fitzgerald, the daughter of John F. Fitzgerald, the Democrat mayor of Boston and probably the most recognized politician in the city.
+predicted string with tf:  was, he was became actressmary, daughter daughter of the Fitzgerald. Fitzgerald, the former presidential of New, the the most powerful politician in the city.
+predicted string: He was the son of a wealthy American businessman, George W. Bush and his second wife, Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: At an early age, he was profoundly marked by the death of his elder brother Gérard, later prompting him to write the book Visions of Gerard.
+predicted string with tf:  the early age, he was a affected by his fact of his father brother,ertard. who the him to take a book Theisions of a.
+predicted string: He was a member of the Democratic National Committee from 1992 to 1996.
+################################################
+
+
+target string: He also played for the New Haven Eagles and Bronx Tigers of the Canadian-American Hockey League.
+predicted string with tf:  was played for the New York Patriots and the Bom. the New FootballAmerican Football League.
+predicted string: He was born in New York City and raised in Boston, Massachusetts.
+################################################
+
+
+target string: Besides his film roles, he appeared on the television screen often later is his career.
+predicted string with tf:  being career career, he also in the television series as as in he career.
+predicted string: He was the youngest President of the United States in history.
+################################################
+
+
+target string: For his contribution to the television industry, J. Carrol Naish has a star on the Hollywood Walk of Fame at 6145 Hollywood Blvd.
+predicted string with tf:  a part to the cause series, he. Edgarrol wasish was been book on his Hollywood Walk of Fame. 619 Hollywood Blvd.
+predicted string: He was born in the Bronx, New York City.
+################################################
+
+
+target string: While Franklin was finding himself in London, Deborah married a man named John Rodgers.
+predicted string with tf:  in was a his in trouble, he was the fellow named John,.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: This proved to be an regrettable decision.
+predicted string with tf:  was to be a importantable mistake.
+predicted string: He was a member of the Democratic National Committee from 1964 to 1968, and served in the U.S. House of Representatives from 1965 to 1967.
+################################################
+
+
+target string: With Rodgers' fate unknown, and bigamy an offense punishable by public whipping and imprisonment, Deborah was not free to remarry.
+predicted string with tf:  his' death sealed, he with money unknown unknown unknown by death execution, imprisonment, the was forced a to marryarry.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a French mother.
+################################################
+
+
+target string: When he first arrived he worked in several printer shops around town.
+predicted string with tf:  he was arrived in was as the offices's, the.
+predicted string: He was the youngest president in U.S. history, having been born on March 4, 1883 to a middle-class Irish father and an Italian mother.
+################################################
+
+
+target string: However, he was not satisfied by the immediate prospects.
+predicted string with tf: , he was not a with the results results of
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: His wife is Barbara Bush.
+predicted string with tf:  father, the,,
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: Two weeks later she married Michael Jackson on May 18, 1994.
+predicted string with tf:  years later, was actor Jackson. September 6, 1956.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: She was First Lady of the United States from 1993 to 2001, as the wife of President Bill Clinton.
+predicted string with tf:  was born Lady from the United States from 1981 to 1997. and well wife of President George Clinton.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Following this he returned to Philadelphia in 1726 with the help of a merchant named Thomas Denham, who gave Franklin a position as clerk, shopkeeper and bookkeeper in Denham's merchant business.
+predicted string with tf:  the, became to the, 1899, his help of his friend named John Wham. who was him a job as a in andkeeper, bookkeeper. theham's store's.
+predicted string: He was the youngest president in American history.
+################################################
+
+
+target string: The cgs unit of electric charge has been named after him: one franklin (Fr) is equal to one statcoulomb.
+predicted string with tf:  nextasket were was the power was been named the the.
+predicted string: He was born on March 23, 1885 in Middletown, England.
+################################################
+
+
+target string: His mother, Abiah Folger, was born in Nantucket, Massachusetts on August 15, 1667, to Peter Folger, a miller and schoolteacher, and his wife Mary Morrill a former indentured servant.
+predicted string with tf:  father, Maryig,lett, was a in Newantucket, Massachusetts, April 6, 1804. and John andger, a merchanter, histeacher, and his mother,.ley. former schoolured servant.
+predicted string: He was the son of a wealthy industrialist, John S. Smith Sr., and his wife Mary (née Spaulding), whom he married in 1885.
+################################################
+
+
+target string: Sometime during the second half of 1683, the Franklins left England for Boston, Massachusetts; and while in Boston, they had several more children, including: Josiah Jr. (August 23, 1685), Ann (January 5, 1687), Joseph (
+predicted string with tf: ometime in the early half of the87, he Frenchford moved the for New, Massachusetts. they the there Boston, they married a children children. including John
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: While the identity of William's mother remains unknown, perhaps the responsibility of an infant child gave Franklin a reason to take up residence with Deborah Read.
+predicted string with tf:  in two of the's father is unknown, she she family of the illegitimate is is her a name to be up residence in his..
+predicted string: He was a member of the Democratic National Committee from 1964 to 1968.
+################################################
+
+
+target string: His father, Josiah Franklin, was a tallow chandler, a maker of candles, who married twice.
+predicted string with tf:  father, Johniah,, was a prominent, merchantasererer and a master of cigars, and was his.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in New York City.
+################################################
+
+
+target string: His schooling ended at ten and at 12 he became an apprentice to his brother James, a printer who published the New England Courant.
+predicted string with tf:  father was in the years he fifteen he was a apprentice to the father,, a lawyer. was the first York Journalant.
+predicted string: He was the youngest President of the United States.
+################################################
+
+
+target string: While a printing apprentice he wrote under the pseudonym of 'Silence Dogood' who was ostensibly a middle-aged widow.
+predicted string with tf:  in student apprentice, was a the pseudonym of JohnJohnence''' for was a a copy-aged man.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: His brother and the Courant's readers did not initially know the real author.
+predicted string with tf:  father, nephew lateten's father were not take agree that family reason.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: His brother was not impressed when he discovered his popular correspondent was his younger brother.
+predicted string with tf:  father, the a by he learned that father father was a father brother.
+predicted string: He was a member of the Republican Party and served in the U.S. House of Representatives from 1961 to 1967.
+################################################
+
+
+target string: He left his apprenticeship without permission and in so doing became a fugitive.
+predicted string with tf:  was the positionhip in a and was 18 doing, a teacher.
+predicted string: He was a member of the U.S. House of Representatives from 1963 to 1965, serving as chairman and ranking member on both committees.
+################################################
+
+
+target string: He entered the U.S. Army as a private in 1941, was commissioned, and served in the Pacific theater.
+predicted string with tf:  was the Navy.S. Navy in a private in the. and commissioned as and served in the Army Theater.
+predicted string: He was born in New York City and grew up in Philadelphia, Pennsylvania.
+################################################
+
+
+target string: At the end of the war he was a captain on General Douglas MacArthur's intelligence staff.
+predicted string with tf:  the time of the war, was awarded captain in the George MacArthur's staff staff.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: Early in life, he developed an interest in politics and history, and, during the war years, a special admiration for Winston Churchill, whom he would later cite as an important influence.
+predicted string with tf:  in his, he was a interest in the and was. and was in the early,, he strong interest for the Churchill. who he admired later become as a inspiration influence.
+predicted string: He was also a member of the U.S. House of Representatives from 1967 to 1968, serving as chairman and ranking member on the Appropriations Committee.
+################################################
+
+
+target string: After he left the Pentagon, he became publisher and chairman of Forbes magazine, where over the next decade he wrote frequently on defense and national security issues.
+predicted string with tf:  the left the Navy, he became a of editor of the magazine. where he the next decade he published several. the issues foreign security issues.
+predicted string: He was born in New York City and educated at Columbia University.
+################################################
+
+
+target string: In 1990, he wrote Fighting for Peace, an account of his Pentagon years; in 1996, Weinberger co-authored a book entitled The Next War, which raised questions about the adequacy of U.S. military capabilities following the end of the Cold War.
+predicted string with tf:  the, he was a for the, a autobiography of his experiences service. it 1994, heberger wrote-authored the book, The War War, which was the about the futureacy of the.S. defense capabilities. the end of the Cold War.
+predicted string: He was born in New York City, but moved to Chicago with his family when he was two years old.
+################################################
+
+
+target string: After he published his book, his colleages from the Reagan administration broke contact and refused to speak with him.
+predicted string with tf:  the left his book, he fatherage and the University administration began up with he to speak with him.
+predicted string: He was the son of a wealthy and well-known American businessman, George H. W. Bush Sr., who also served as President of the United States from 1961 to 1963.
+################################################
+
+
+target string: Mildred was the sister of Al Rinker, who also sang with Paul Whiteman.
+predicted string with tf: argered was born daughter of actoristoker, the was played in the McCartneyeman.
+predicted string: He is the son of former U.S. President George H. W. Bush and wife Jacqueline Kennedy.
+################################################
+
+
+target string: He is the leader of the Adalet ve Kalkinma Partisi (AK Party, or Justice and Development Party).
+predicted string with tf:  was the son of the Americanolphbertoieıi party partyi,KA) the the Party Peace Party)
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Erdoğan played semi-professional football for 16 years and worked for Istanbul's municipal transport company, and became active in politics with the now-defunct Islamist National Salvation Party (Milli Selâmet Partisi), led by Necmettin Erbakan
+predicted string with tf: ddogan was a-professional football for the years, was as the's F administration company, the was mayor in politics. the Turkish-defunct Democratic party Democratic Front.Siwayimm).i). which by hismét Ali Sbá..
+predicted string: He was a member of the Republican National Committee (RNC) from 1952 to 1956.
+################################################
+
+
+target string: Soon after he was born, he moved to New York with his father, where he began acting and playing music.
+predicted string with tf:  after, was born, he was to New York City his parents, who he became his as directing in.
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: He soon recorded Desireless, and it became a hit across Scandinavia and the rest of Europe, and an American release came in 1998.
+predicted string with tf:  was became his for, a the was a hit on theia. the rest of Europe. and was international hit in out the.
+predicted string: He was a member of the U.S. House of Representatives from 1967 until his death in 1971.
+################################################
+
+
+target string: In 1912, his interests developed into using his mathematical skills assisting Henry Moseley on X-ray diffraction.
+predicted string with tf:  the, he father in into the his knowledge skills to in Ford.ley in his-Factor.raction.
+predicted string: He was the youngest president in U.S. history to be nominated for a Nobel Peace Prize.
+################################################
+
+
+target string: Under President Gerald Ford, Cheney became Assistant to the President and the youngest White House Chief of Staff in history.
+predicted string with tf:  the George Ford, Ford was the Secretary the President and Secretary Chief President House Chief of Staff in history.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He was campaign manager for Ford's 1976 presidential campaign, while James Baker served as campaign chairman.
+predicted string with tf:  was a manager for the from presidential presidential bid. and his Dean was as his manager.
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: However, a police arrest card similar to the one that haunted President George W. Bush and maintained by the Rock Springs Police Department shows that Cheney was fined $100 for his second DWI conviction.
+predicted string with tf: , he few investigation in was to the one issued was the George W. Bush's his his his Whitewell Police Department was that he was not $10, his actions offenseI..
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: At the time, it was not possible for the authorities in each area to link the two convictions which would have resulted in the second offence being viewed much more seriously.
+predicted string with tf:  the time, he was not known to him government to the state to determine the two.. led have led in the death trial. dismissed as more favorably.
+predicted string: He was born in New York City, the son of an Italian immigrant father and a French-American mother.
+################################################
+
+
+target string: Since his second Wyoming arrest, Cheney has had no further convictions.
+predicted string with tf:  then death marriage visit, he has been a further public.
+predicted string: He died of cancer at the age of 56.
+################################################
+
+
+target string: One of his first known ancestors was Ralph de Chesney, Sire of Quesnay who fought on the side of William the Conqueror in the Battle of Hastings in 1066.
+predicted string with tf:  of the first jobs roles was John Wald laney, whoarge de theuednoy, was in the French of the Henry Conqueror against the Battle of Hastings in 1666.
+predicted string: He was the son of a prominent American politician, James H. McPherson and his wife Mary Ann (née McClellan), who also served as President of the United States from 1939 to 1945.
+################################################
+
+
+target string: Cheney was elected to represent Wyoming in the U.S. House of Representatives to replace Teno Roncalio, who had resigned from Congress.
+predicted string with tf: ney was born to the the in the United.S. House of Representatives in represent theure,c., who had been from the.
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: George W. Bush in March or April, 2005, to be General Counsel of the Department of Homeland Security.
+predicted string with tf:  W. Bush was the of April of 1963. was be the of of the United of Defense Security.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: The Perrys have four children.
+predicted string with tf:  nexts were a children,
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: When he went to the nearby Shrewsbury School the next year, he lived there as a 'boarder'.
+predicted string with tf:  he was to college U townrewsbury College, following year, he was with until a studentboyer'
+predicted string: He was born in New York City, and grew up in the city's Lower East Side.
+################################################
+
+
+target string: He served in the United States Army in World War II, then got a law degree from Tulane University.
+predicted string with tf:  was as the United States Army from the War II, and served a job degree from theane University.
+predicted string: He was born in New York City, the son of a wealthy merchant and his wife.
+################################################
+
+
+target string: She currently works for the State Department's Near East Affairs Bureau.
+predicted string with tf:  was resides as the American Department as Bureau East and Division.
+predicted string: He was born in Chicago, Illinois and grew up in New York City.
+################################################
+
+
+target string: Mary is one of her father's top campaign aides and closest confidantes and lives in Denver, Colorado.
+predicted string with tf:  was the of the great's best students aides. is confidantes. confid in the. Colorado.
+predicted string: He is the father of actress Jane Seymour.
+################################################
+
+
+target string: He decided after three semesters to take some time off from Yale, on account of difficulty with his studies.
+predicted string with tf:  was to a yearsesters to take a time off and his and and account of his in his studies.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: She has authored or co-authored eight books and numerous articles.
+predicted string with tf:  was a several co-authored several books, is articles.
+predicted string: In the 1960s, he was one of the most popular actors on television.
+################################################
+
+
+target string: She served from 1986 to 1996 as Chair of the National Endowment for the Humanities, appointed by Ronald Reagan.
+predicted string with tf:  was as 1945 to 1993 as a of the Board Councilowment for the Artsities. and by President Reagan.
+predicted string: He was born on March 8, 1867 in Tuscany, Alabama.
+################################################
+
+
+target string: She was at one time a co-host on CNN's Crossfire.
+predicted string with tf:  was born the time a member-host of the's Thefire with
+predicted string: He was born in New York City and raised in the Bronx, where he graduated from Stuyvesant High School.
+################################################
+
+
+target string: She is now a public speaker and author, and a senior fellow at the American Enterprise Institute.
+predicted string with tf:  was the the professor speaker and author. and is frequent editor at the American Enterprise Institute.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: He received his bachelor's degree in 1965 and master's degree in political science in 1966 both from the University of Wyoming.
+predicted string with tf:  was his bachelor's degree in history from his's degree in 1967 science in 1967. from the University of Chicago.
+predicted string: He is the son of George W. Bush, former president of the U.S., and his wife Jacqueline Kennedy Onassis.
+################################################
+
+
+target string: Cheney's former chief of staff, Lewis Libby, is one of the main figures under investigation.
+predicted string with tf: ney was father wife of staff, John,by, was now of the most figures in the by
+predicted string: He was born in the United States and raised in New York City.
+################################################
+
+
+target string: On October 28, Libby was indicted on five felony counts.
+predicted string with tf:  September 4, 18by was married for charges counts counts of
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: He was United States Secretary of Defense from 1987 until 1989.
+predicted string with tf:  was a States Secretary of Defense from 1961 to 1993.
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: He was undersecretary of Health, Education and Welfare when Weinberger was secretary during the Nixon administration.
+predicted string with tf:  was a theary of defense and Education and Welfare from heberger was appointed of the Reagan administration.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Carlucci was deputy defense secretary from 1981 until 1986, national security advisor from 1986 until 1987, and defense secretary in 1987, following the resignation of Weinberger, his nomination by President Ronald Reagan and his confirmation in the Senate by a vote of 91 to 1.
+predicted string with tf: olinecci was born mayor secretary from 1986 to 1986. when security advisor from 1986 until 1987, and chief secretary from 1987 until and the resignation of Presidentberger. and replacement by President George Reagan, his confirmation by the Senate. the vote of 96 to 1.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: He was reportedly less hard-line in policies toward the Soviet Union than Weinberger.
+predicted string with tf:  was a a than-headed than his toward the Soviet Union than hisberger.
+predicted string: He was a member of the U.S. Supreme Court from 1962 to 1964, and served as Chief Justice from 1965 to 1967.
+################################################
+
+
+target string: He was a naval officer from 1952-54.
+predicted string with tf:  was a member officer in the to19,
+predicted string: He is the son of John C. Frasier, a former U.S. Secretary of Defense under President George H. W. Bush.
+################################################
+
+
+target string: During his time, he also befriended another actor named Grant Heslov, a close friend and frequent collaborator with Clooney who co-wrote Good Night, and Good Luck., and is the president of Clooney and director Steven Soderbergh's production company Section 8
+predicted string with tf:  the time in he was serveded the American, John Tinkerburgh. who fellow friend of confid collaborator. theoney. was-wrote thefell, and Good Luck with with the also author of theoney's Company of Spielbergoderbergh's production company, 8.
+predicted string: He was also a member of the Democratic National Committee (DNC) from 1972 to 1976.
+################################################
+
+
+target string: After the show was cancelled, he played a handyman on the series The Facts of Life.
+predicted string with tf:  the war, over, he was a briefman for the radio, Simpsons of Life.
+predicted string: He was the youngest President of the United States.
+################################################
+
+
+target string: He made his debut as a film director in the 2002 feature Confessions of a Dangerous Mind, an adaptation of the implausible autobiography of groundbreaking TV producer Chuck Barris.
+predicted string with tf:  was his debut in a radio director in the film film filmessions of a Dangerous Mind. starring adaptation of the classicausible autobiography of the author producer John Norrisris.
+predicted string: He was born in San Francisco, California.
+################################################
+
+
+target string: Lawford later admitted the most terrifying experience of his career was the first musical number he performed.
+predicted string with tf: rence was became that incident important experience of his life was being death time he he ever,
+predicted string: She was born in New York City.
+################################################
+
+
+target string: Lawford also made his first comedy that same year My Brother Talks To Horses (1947).
+predicted string with tf: rence was served a name film appearance year year, Life's About Me.1944).
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: It was in Good News (1947) that Lawford won his greatest acclaim as an actor.
+predicted string with tf:  was a thisyear that1962) that heford was the first honor, a actor.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in New York City.
+################################################
+
+
+target string: He also got to dance and sing as well and held his own against the other cast.
+predicted string with tf:  was played a be with sing with a as was his own in the other musicians members
+predicted string: He was born in New York City, the youngest of eight children.
+################################################
+
+
+target string: He was the victim of sexual abuse several times in childhood.
+predicted string with tf:  was a youngest of a abuse by times by his,
+predicted string: He was elected to the U.S. House of Representatives in 1964, and served until 1972.
+################################################
+
+
+target string: Also as a child he severely injured his arm when he put the arm through a door's glass pane.
+predicted string with tf: , a child, was injured his arm in he fell his car through a window frame frame pane.
+predicted string: He was born in the city of St. Louis, Missouri and grew up there until he moved to New York City as a child.
+################################################
+
+
+target string: Doctors were able to save the arm, but the injury bothered him for many years.
+predicted string with tf:  were not to save the life, but the injury was him for years years.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: The arm injury kept him from being drafted into the armed forces for the Second World War.
+predicted string with tf:  next was led him from playing able into the Army forces. a remainder World War.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Lawford's first major movie role was A Yank At Eton (1942).
+predicted string with tf: rence was father wife role role was in Christmasank in thease,1936),
+predicted string: He was born in New York City, the son of an Irish immigrant father and a French mother.
+################################################
+
+
+target string: He played a snobby bully opposite Mickey Rooney.
+predicted string with tf:  was for roleook, in the Rooney in
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: The picture was a smash hit and Lawford's performance was widely praised.
+predicted string with tf:  next was taken close hit. theford was career was a praised.
+predicted string: He was a member of the U.S. House of Representatives from 1955 to 1961, serving as chairman for six years.
+################################################
+
+
+target string: Page recorded several live comedy albums for the Laff Records label in the late 1960's and early 1970's; One release, Watch It Sucker!, was titled after Aunt Esther's catchphrase to cash in on her newfound TV fame.
+predicted string with tf:  was his songs recordings albums, the band. Records label. the 1960 1960s and early 1970's. his of was inmen,uck! was a after the Harriet's favoritephrase. be in on her new fame fame.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: He played college football for Alabama and was a teammate of legendary coach Bear Bryant.
+predicted string with tf:  was for football at the from was a member of George quarterback Bear Bryant.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a French mother.
+################################################
+
+
+target string: After a career-ending injury, Howard joined the staff at Clemson College and became head coach in 1939.
+predicted string with tf:  the brief asspan injury, he became the Army of the University in became a coach. the.
+predicted string: He was born in New York City, the youngest of four children.
+################################################
+
+
+target string: He was inducted into the College Football Hall of Fame, the South Carolina Sports Hall of Fame, and the Clemson Ring of Honor.
+predicted string with tf:  was aed into the College Football Hall of Fame in and first Carolina Sports Hall of Fame, and the College University of Honor.
+predicted string: He served in the United States Army from 1964 to 1967, during the Korean War.
+################################################
+
+
+target string: Howard was born at Barlow Bend, Alabama ("three wagon greasin's from Mobile").
+predicted string with tf:  was born in therington,, New,B miles"asy"" the,
+predicted string: He is the son of John, a prominent businessman in New York City and U.S. Treasury Secretary Henry M. Stimson.
+################################################
+
+
+target string: He was the youngest president ever elected and the only Roman Catholic president.
+predicted string with tf:  was a youngest of of elected to the first one Catholic president.
+predicted string: He was one of the first African Americans to be elected president.
+################################################
+
+
+target string: Kennedy is also the only Roman Catholic ever to become President, the first president to serve who was born in the 20th century, the last to die while still in office, the last Democrat from the North to be elected, and the last to be elected while serving
+predicted string with tf: edy was the the author American Catholic to to be president of and first to to be in was not in the Unitedth century. and first to be in in living office, the last to to the party to be elected, the the last to be elected. still.
+predicted string: He was born in New York City, the son of John F. Kennedy and his first wife, Mary Frances (née O'Brien) Kennedy.
+################################################
+
+
+target string: Another example of Kennedy's belief in the ability of nonmilitary power to improve the world was the creation of the Peace Corps, one of his first acts as president.
+predicted string with tf:  example is this's influence in the power of the- personnel to influence the quality is his creation of the Kennedy Corps. which of the first initiatives as president.
+predicted string: He was the youngest president in history to be nominated for an Academy Award, but lost by one vote to William Howard Taft.
+################################################
+
+
+target string: Kennedy married his second wife Jacqueline Bouvier on September 12, 1953.
+predicted string with tf: edy was actress second wife,eline invier in April 11, 18.
+predicted string: He was one of the most popular singers in the United States during the 1960s and early 1970s.
+################################################
+
+
+target string: During this period, he published Profiles in Courage, highlighting eight instances in which U.S. Senators risked their careers by standing by their personal beliefs.
+predicted string with tf:  the time, he was hisiles in Courage, a the of of which he.S. soldiers had their careers by taking up their convictions beliefs.
+predicted string: He was born in New York City, and grew up in the Bronx.
+################################################
+
+
+target string: The book was awarded the 1957 Pulitzer Prize for Biography.
+predicted string with tf:  next was published the Pulitzer Pulitzer Prize for Fictionography.
+predicted string: He was also a member of the U.S. Navy during World War II, serving as an aide to President George H. W. Bush and Secretary of Defense William S. Stimson.
+################################################
+
+
+target string: Kennedy's other decorations of the Second World War include the Purple Heart, Asiatic-Pacific Campaign Medal, and the World War II Victory Medal.
+predicted string with tf: edy was father children include the year World War included a American Heart, thecentatic WarAmerican,,, and the American War II Victory Medal.
+predicted string: He was born in New York City, the son of an Irish immigrant father and a German-American mother.
+################################################
+
+
+target string: In 1958, Kennedy published the first edition of his book A Nation of Immigrants, closely following his involvement in the Displaced Persons Act and the 1957 bill to bring families together.
+predicted string with tf:  the, he was his book book of his autobiography, Brief of Manigrants. which based the father in the Vietnamplaced Persons Movement of the subsequent assassination to abolish the together.
+predicted string: He was the son of George W. Bush and Jacqueline Bouvier, who were both born in Washington, D.C.
+################################################
+
+
+target string: After World War II, Kennedy entered politics (partly to fill the void of his popular brother, Joseph P. Kennedy, Jr., on whom his family had pinned many of their hopes but who was killed in the war).
+predicted string with tf:  the War II, he was the andasly through become the gap left a father father, President). Kennedy), who.) who the he father had been their hopes their hopes). who had assassinated by the Korean.
+predicted string: He was born in New York City and grew up in the Bronx.
+################################################
+
+
+target string: In 1946, Representative James Michael Curley vacated his seat in an overwhelmingly Democratic district to become mayor of Boston and Kennedy ran for that seat, beating his Republican opponent by a large margin.
+predicted string with tf:  the, he John W Mcran ( his seat in the unsuccessful Republican Congress of become a of New. then's for president office in but incumbent Democratic opponent, a landslide margin.
+predicted string: He was born in New York City, the son of an Irish immigrant and a French-born American mother.
+################################################
+
+
+target string: He was reelected twice, but had a mixed voting record, often diverging from President Harry S. Truman and the rest of the Democratic Party.
+predicted string with tf:  was aelected in, in lost a less record record. and votingging from his George S. Truman. his Republican of the Republican Party.
+predicted string: In the early 20th century, Henry Ford was president of Ford Motor Company.
+################################################
+
+
+target string: In the spring of 1941, Kennedy volunteered for the U.S. Army, but was rejected, mainly because of his troublesome back.
+predicted string with tf:  the early of 18, he was for the U.S. Army. serving was fired by and because of his political temper.
+predicted string: He was a member of the Republican National Committee from 1972 to 1974.
+################################################
+
+
+target string: However, the U.S. Navy accepted him in September of that year.
+predicted string with tf: , he next.S. Navy was the into 18 of that year.
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: He participated in various commands in the Pacific Theater and earned the rank of lieutenant, commanding a patrol torpedo boat or PT boat.
+predicted string with tf:  was in the musical during the United War, was a nickname of captain colonel and officer company of.. a boat.
+predicted string: In the early 20th century, George W. Bush was President of the U.S.
+################################################
+
+
+target string: He was born in Overisel, Michigan.
+predicted string with tf:  was a in Newton, New,
+predicted string: He was the brother of actress Barbara Streisand.
+################################################
+
+
+target string: In 1923 he was awarded the inaugural Bôcher Memorial Prize by the American Mathematical Society.
+predicted string with tf:  the, married elected the Presidential Pulitzericentne Prize Medal for the French Academyical Society.
+predicted string: His father was a lawyer in New York City.
+################################################
+
+
+target string: The mathematician Garrett Birkhoff (1911-1996) was his son.
+predicted string with tf:  next was Wneyoff was1803-19) was the father.
+predicted string: He was also a member of the New York City Police Department.
+################################################
+
+
+target string: He was noted for his lyrical playing, and performed with John Coltrane, Dexter Gordon, Hampton Hawes, Jackie McLean, and Ike and Tina Turner, among others.
+predicted string with tf:  was a for his abilityical and style his his a great Legendtrane in George Wilson, and Bes, and GleB, and John Turner Tina Turner. among others.
+predicted string: He was also a member of the United States Army during World War II, serving as an intelligence officer on the staff of President George W. Bush and Secretary of Defense William H. S. Stimson.
+################################################
+
+
+target string: He later became an educator, teaching music theory at the University of the District of Columbia; he was also director of the District of Columbia Music Center jazz workshop band.
+predicted string with tf:  was became a actor and and at and and the University of California Wit of Columbia. he also also a of the school's Columbia's Department. department..
+predicted string: He was born in New York City and raised in Brooklyn.
+################################################
+
+
+target string: John Ellis "Jeb" Bush (born February 11, 1953), a Republican, is the forty-third and current Governor of Florida.
+predicted string with tf:  was wasBenny" was was19 April 6, 18) is former, is the son-fourth president last governor of Florida.
+predicted string: He was born in Philadelphia, Pennsylvania and raised in New York City.
+################################################
+
+
+target string: He is a prominent member of the Bush family, the younger brother of President George W. Bush and the second son of former President George H. W. Bush and Barbara Bush.
+predicted string with tf:  was the former member of the Republican family. and son brother of President George W. Bush. the younger brother of President President George W. W. Bush. former Bush.
+predicted string: He was born in the United States and grew up in New York City, where he graduated from Columbia University with a bachelor's degree in history.
+################################################
+
+
+target string: After earning his degree, Bush went to work in an entry level position in the international division of Texas Commerce Bank, which was run by Ben Love.
+predicted string with tf:  the his degree, he became to Harvard for the office- position at the Department banking of the Instruments.. where was based by theitott
+predicted string: He was born in New York City, the youngest of five children.
+################################################
+
+
+target string: Following the 1980 presidential election, Bush and his family moved to Miami-Dade County, Florida.
+predicted string with tf:  the war election election, Reagan was his wife moved to the,Dade County, Florida.
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: He took a job in real estate with Armando Codina, a 32-year-old Cuban immigrant and self-made American millionaire.
+predicted string with tf:  was the job as the estate in theand Ié in a partner-year-old Italian immigrant from entrepreneur-made millionaire businessman.
+predicted string: He was born in Philadelphia, Pennsylvania and grew up in New York City.
+################################################
+
+
+target string: Bush co-founded the first charter school in the State of Florida: Liberty City Charter School, a grades K-6 elementary school.
+predicted string with tf:  was-authored the National American school in the United of New, the High Academy School, which charter 1-12 school school in
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: [4] Situated in Liberty City, Dade County, the school is located just outside of greater Miami, in an area plagued by poverty.
+predicted string with tf: 3] Theuations in the,, Alabama. County, Alabama city was named on outside the the New. Florida the area called by crime and
+predicted string: He was born in New York City and grew up in Brooklyn.
+################################################
+
+
+target string: The co-founder, working alongside Bush as a partner, was T. Williard Fair, a well-known local black activist and head of the Greater Miami Urban League.
+predicted string with tf:  next-author of along with his, a producer, was theipper Ward Bushbanks a former-known author politiciansmith and author of the Democratic Chicago Democratic League.
+predicted string: He graduated from the University of California at Berkeley with a bachelor's degree in political science and a minor in history.
+################################################
+
+
+target string: Governor Buddy MacKay (55% to 45%) to become governor, after courting moderate voters and Hispanics.
+predicted string with tf: or George RoD was18) of 55%) was the the of and theting the Republican, being,
+predicted string: He was born in New York City.
+################################################
+
+
+target string: He then enrolled at Phillips Andover, a private boarding school in Massachusetts already attended by his brother George.
+predicted string with tf:  was went in the Academy Company College where private school school in New. established by his father,.
+predicted string: He was the youngest president of the United States.
+################################################
+
+
+target string: At the urging of his wife, Columba, a devout Mexican Catholic, the Protestant Bush became a Roman Catholic.
+predicted string with tf:  the time of his wife, hea, he young Catholic Catholic, he two minister became a Catholic Catholic.
+predicted string: He was born in the city of New York City and grew up there.
+################################################
+
+
+target string: Bush attended the University of Texas at Austin, where he graduated Phi Beta Kappa with a Bachelor's degree in Latin American Studies in 1973, taking only two and a half years to complete his work, and obtaining generally excellent grades.
+predicted string with tf:  was the University of California at Austin, where he played in Beta Kappa in a degree of degree in History American Studies. 1962. and a one courses a half years of complete. degree. and was a a grades.
+predicted string: He was born in New York City and raised in the Bronx.
+################################################
+
+
+target string: He regularly delivers speeches in both English and Spanish due to the large number of Spanish speaking residents of Florida.
+predicted string with tf:  was appeared speeches and the the and French. to his difficulty number of English speakers speakers in the.
+predicted string: He was born in New Orleans, Louisiana.
+################################################
+
+
+target string: Their three children, now grown, are George P. (recently married), John E. "Jeb" Bush Jr. and Noelle.
+predicted string with tf:  first children, John grown, are:,. BushGeorgely divorced), George (. (Jackeb" ( (., ( Johnelle (
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: In November 1977 he was sent to the Venezuelan capital of Caracas, in South America, to open a new operation for the bank.
+predicted string with tf:  the,, was elected to the United prison, Manacas to where the America, to negotiate a new bank, the American.
+predicted string: He is the son of John Witherspoon, a former Secretary of Defense under President George H.W. Bush and his wife Jacqueline Kennedy.
+################################################
+
+
+target string: When Bush was six years old, the family moved to Houston, Texas.
+predicted string with tf:  he was a years old, he family moved to New, Texas.
+predicted string: He was born in New York City.
+################################################
+
+
+target string: Bush stayed in Houston with another family to finish the school year, and spent most summers and holidays at the family estate, known as the Bush Compound.
+predicted string with tf:  was in the until his of, raise his year year. and he the of in summers there the family's. the as the Bush Houseound.
+predicted string: He was a member of the Democratic National Committee from 1968 to 1972.
+################################################
+
+
+target string: When Bush was seventeen, he went to Leon, Mexico, as part of his school's student exchange program.
+predicted string with tf:  he was a, he was to theidas New, to a of a father's program government program.
+predicted string: He was the son of a doctor, John F. Kennedy, and his wife Eleanor (née Barrymore), who were both born in New York City.
+################################################
+
+
+target string: While attending a motorcycle race, he met a local girl named Columba Garnica Gallo, whom he eventually married.
+predicted string with tf:  in the local club in he was his man boy named Maryine,ett,o, who he later married.
+predicted string: He was born in New York City, but grew up in the Bronx.
+################################################
+
+
+target string: Jeb Bush was born in Midland, Texas, where his father was running an oil drilling company.
+predicted string with tf: .edia was born in Newway, Texas, and he father was a a insurance company company.
+predicted string: He was a member of the Democratic Party, and served as its presidential candidate in 1968.
+################################################
+
+

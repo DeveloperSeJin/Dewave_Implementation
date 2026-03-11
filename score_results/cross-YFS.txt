@@ -1,0 +1,4 @@
+corpus_bleu_score = [2.9179875720209914e-59, 1.322278366370575e-212, 1.0156312240188809e-263, 2.814768096222317e-289]
+rouge_scores = Hypothesis is empty
+corpus_bleu_score_with_tf = [0, 0, 0, 0]
+rouge_scores_with_tf = Hypothesis is empty

@@ -1,0 +1,1 @@
+./scripts/cross-subject_eval.sh: line 16: train_decoding.py: command not found
