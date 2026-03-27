@@ -14,7 +14,8 @@ import time
 from tqdm import tqdm
 import time
 from transformers import BartTokenizer, BartForConditionalGeneration
-from original_data import ZuCo_dataset
+# from original_data import ZuCo_dataset
+from data_for_rawEEG_npy_adapter import ZuCo_dataset
 # from new_data import ZuCo_dataset
 from model_decoding import Dewave
 from nltk.translate.bleu_score import corpus_bleu
@@ -322,24 +323,32 @@ if __name__ == '__main__':
     #     with open(dataset_path_taskNRv2, 'rb') as handle:
     #         whole_dataset_dicts.append(pickle.load(handle))
     whole_dataset_dicts = []
-    if 'task1' in task_name:
-        dataset_path_task1 = './datasets/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
-        with open(dataset_path_task1, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
-    if 'task2' in task_name:
-        dataset_path_task2 = './datasets/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
-        with open(dataset_path_task2, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
-    if 'task3' in task_name:
-        dataset_path_task3 = './datasets/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
-        with open(dataset_path_task3, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
-    if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = './datasets/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
-        with open(dataset_path_taskNRv2, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
+    # if 'task1' in task_name:
+    #     dataset_path_task1 = './datasets/ZuCo/task1-SR/pickle/task1-SR-dataset.pickle'
+    #     with open(dataset_path_task1, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'task2' in task_name:
+    #     dataset_path_task2 = './datasets/ZuCo/task2-NR/pickle/task2-NR-dataset.pickle'
+    #     with open(dataset_path_task2, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'task3' in task_name:
+    #     dataset_path_task3 = './datasets/ZuCo/task3-TSR/pickle/task3-TSR-dataset.pickle'
+    #     with open(dataset_path_task3, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    # if 'taskNRv2' in task_name:
+    #     dataset_path_taskNRv2 = './datasets/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
+    #     with open(dataset_path_taskNRv2, 'rb') as handle:
+    #         whole_dataset_dicts.append(pickle.load(handle))
+    npy_root = '/mnt/Members/speech/Dewave_Implementation/datasets/rawZuCo/npy'
 
-    print()
+    if 'task1' in task_name:
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task1-SR'))
+    if 'task2' in task_name:
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task2-NR'))
+    if 'taskNRv2' in task_name:
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task2-NR-2.0'))
+
+        print()
     
 
     tokenizer = BartTokenizer.from_pretrained('facebook/bart-large')
@@ -367,7 +376,7 @@ if __name__ == '__main__':
     else:
         in_feature = 105 * len(bands_choice)
         additional_encoder_nhead = 8
-    model = Dewave(pretrained_bart, input_type='EEG', embedding_dim = 2048, num_embeddings = 512)
+    model = Dewave(pretrained_bart, input_type=test_input, embedding_dim = 2048, num_embeddings = 512)
 
     state_dict = torch.load(checkpoint_path)
     # new_state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}

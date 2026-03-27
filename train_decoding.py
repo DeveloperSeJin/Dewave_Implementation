@@ -18,7 +18,7 @@ from tqdm import tqdm
 from transformers import BartTokenizer, BartForConditionalGeneration, BartConfig
 # from original_data import ZuCo_dataset
 # from data import ZuCo_dataset
-from data_for_rawEEG import ZuCo_dataset
+from data_for_rawEEG_npy_adapter import ZuCo_dataset
 # from new_data import ZuCo_dataset
 from model_decoding import Dewave
 from config import get_config
@@ -236,26 +236,20 @@ if __name__ == '__main__':
     print(f'[INFO]using device {dev}')
     print()
     ''' set up dataloader '''
-    
+
     whole_dataset_dicts = []
+    npy_root = '/mnt/Members/speech/Dewave_Implementation/datasets/rawZuCo/npy'
 
     if 'task1' in task_name:
-        dataset_path_task1 = './datasets/rawZuCo/task1-SR/task1-SR-dataset.pickle'
-        with open(dataset_path_task1, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task1-SR'))
     if 'task2' in task_name:
-        dataset_path_task2 = './datasets/rawZuCo/task2-NR/task2-NR-dataset.pickle'
-        with open(dataset_path_task2, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
-    if 'task3' in task_name:
-        dataset_path_task3 = './datasets/rawZuCo/task3-TSR/task3-TSR-dataset.pickle'
-        with open(dataset_path_task3, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task2-NR'))
     if 'taskNRv2' in task_name:
-        dataset_path_taskNRv2 = './datasets/rawZuCo/task2-NR-2.0/task2-NR-2.0-dataset.pickle'
-        with open(dataset_path_taskNRv2, 'rb') as handle:
-            whole_dataset_dicts.append(pickle.load(handle))
+        whole_dataset_dicts.append(os.path.join(npy_root, 'task2-NR-2.0'))
 
+    print('[INFO]NPY dataset roots:')
+    for p in whole_dataset_dicts:
+        print(' ', p)
 
     """save config"""
     cfg_dir = './config/decoding/'
@@ -281,6 +275,10 @@ if __name__ == '__main__':
             train_set = ZuCo_dataset(whole_dataset_dicts, 'train', tokenizer, eeg_type = eeg_type_choice, bands = bands_choice, setting = subj)
             # dev dataset
             dev_set = ZuCo_dataset(whole_dataset_dicts, 'dev', tokenizer, eeg_type = eeg_type_choice, bands = bands_choice, setting = subj)
+
+            print('[DEBUG] first rawEEG shape:', train_set[0][1].shape)
+            print('[DEBUG] first mask shape:', train_set[0][2].shape)
+            print('[DEBUG] first target_ids shape:', train_set[0][4].shape)
 
             
             dataset_sizes = {'train': len(train_set), 'dev': len(dev_set)}
@@ -313,17 +311,27 @@ if __name__ == '__main__':
             ''' training loop '''
 
             ######################################################
-            '''step one trainig: freeze most of BART params'''
+            '''step one trainig: freeze most of BART params 왜 여기 most of야?''' 
             ######################################################
 
             # closely follow BART paper
 
+            # for name, param in model.named_parameters():
+            #     if param.requires_grad and 'pretrained' in name:
+            #     if param.requires_grad and 'language_model.' in name:
+            #         if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+            #             continue
+            #         else:
+            #             param.requires_grad = False
+
             for name, param in model.named_parameters():
-                if param.requires_grad and 'pretrained' in name:
-                    if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                        continue
-                    else:
-                        param.requires_grad = False
+                param.requires_grad = True
+
+            for name, param in model.named_parameters():
+                if name.startswith('language_model.'):
+                    param.requires_grad = False
+
+            show_require_grad_layers(model) # 이거 추가함. bart 얼었는지 확인
 
             ''' set up loss function '''
             criterion = nn.CrossEntropyLoss()
@@ -397,7 +405,11 @@ if __name__ == '__main__':
         train_set = ZuCo_dataset(whole_dataset_dicts, 'train', tokenizer, subject = subject_choice, bands = bands_choice, setting = dataset_setting)
         # dev dataset
         dev_set = ZuCo_dataset(whole_dataset_dicts, 'dev', tokenizer, subject = subject_choice, bands = bands_choice, setting = dataset_setting)
-            
+
+        print('[DEBUG] first rawEEG shape:', train_set[0][1].shape)
+        print('[DEBUG] first mask shape:', train_set[0][2].shape)
+        print('[DEBUG] first target_ids shape:', train_set[0][4].shape)
+
         dataset_sizes = {'train': len(train_set), 'dev': len(dev_set)}
         print('[INFO]train_set size: ', len(train_set))
         print('[INFO]dev_set size: ', len(dev_set))
@@ -433,12 +445,21 @@ if __name__ == '__main__':
 
         # closely follow BART paper
 
+        # for name, param in model.named_parameters():
+        #     if param.requires_grad and 'pretrained' in name:
+        #         if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+        #             continue
+        #         else:
+        #             param.requires_grad = False
+            
         for name, param in model.named_parameters():
-            if param.requires_grad and 'pretrained' in name:
-                if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                    continue
-                else:
-                    param.requires_grad = False
+            param.requires_grad = True
+
+        for name, param in model.named_parameters():
+            if name.startswith('language_model.'):
+                param.requires_grad = False
+        
+        show_require_grad_layers(model) # 이것도 추가함 
 
         ''' set up loss function '''
         criterion = nn.CrossEntropyLoss()

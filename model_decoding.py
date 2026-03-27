@@ -94,109 +94,139 @@ def cos_sim(A, B, dim: int = -1, eps: float = 1e-4):
 #         # # 返回对称 InfoNCE loss
 #         # return 0.5 * (loss_te + loss_et)       
 
+# # 아래가 기존 ContrastiveLatentLoss임
+# class ContrastiveLatentLoss(nn.Module):
+#     def __init__(self, gamma=0.075):
+#         """
+#         Contrastive loss for aligning EEG Condition with Text Latent in Latent Diffusion Model (LDM).
+#         """
+#         super(ContrastiveLatentLoss, self).__init__()
+#         self.gamma = gamma
+        
+#         hidden_dim = 512 
+#         projection_dim = 256
+#         # self.text_projection = nn.Sequential(
+#         #     nn.Linear(hidden_dim, projection_dim),
+#         #     nn.ReLU(),
+#         #     nn.Linear(projection_dim, hidden_dim)
+#         # )
+#         # self.eeg_projection = nn.Sequential(
+#         #     nn.Linear(hidden_dim, projection_dim),
+#         #     nn.ReLU(),
+#         #     nn.Linear(projection_dim, hidden_dim)
+#         # )
+
+#         self.text_projection = nn.Sequential(
+#             nn.Linear(hidden_dim, hidden_dim),
+#             nn.ReLU(),
+#             nn.Linear(hidden_dim, projection_dim)
+#         )
+#         self.eeg_projection = nn.Sequential(
+#             nn.Linear(hidden_dim, hidden_dim),
+#             nn.ReLU(),
+#             nn.Linear(hidden_dim, projection_dim)
+#         )
+
+#         # self.conv1x1 = nn.Conv1d(56, 1, 1)
+#         # self.seq_len = seq_len
+#         # self.batch_size = batch_size
+
+
+#     def forward(self, text_latent, eeg_condition, mask=None):
+#         """
+#         Apply the block to a Tensor, conditioned on a timestep embedding.
+#         :param x: an [N x C x ...] Tensor of features.
+#         :param emb: an [N x emb_channels] Tensor of timestep embeddings.
+#         :return: an [N x C x ...] Tensor of outputs.
+#         """
+#         return checkpoint(
+#             self._forward, (text_latent, eeg_condition), self.parameters(), True
+#         )
+    
+#     def _forward(self, text_latent, eeg_condition, mask=None):
+#         """
+#         Args:
+#             text_latent (torch.Tensor): Latent representation of text (batch_size, latent_dim)
+#             eeg_condition (torch.Tensor): EEG-based Condition Vector (batch_size, latent_dim)
+        
+#         Returns:
+#             torch.Tensor: Contrastive loss value
+#         """
+#         # batch_size, seq_len, hidden_dim = text_latent.shape
+
+#         # # (2) 각 문장 내 단어 간 similarity 계산
+#         # similarity = cos_sim(text_latent, eeg_condition) / self.gamma
+
+#         # # (3) 정답 labels 생성 (각 단어가 동일 위치 단어와 매칭되도록)
+#         # labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size,1).to(eeg_condition.device)
+#         # # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
+
+#         # # (4) loss 계산을 위해 shape 변환
+#         # similarity_flat = similarity.reshape(batch_size * seq_len, seq_len)
+#         # labels_flat = labels.reshape(batch_size * seq_len)
+
+#         # # (5) Contrastive loss 계산 (단어 수준 Contrastive loss)
+#         # loss = F.cross_entropy(similarity_flat, labels_flat)
+#         # # loss = F.cross_entropy(similarity_flat, labels_flat, reduction='mean', ignore_index=-100)
+        
+#         # if mask is not None:
+#         #     mask_flat = mask.reshape(-1)
+#         #     loss = (loss * mask_flat).sum() / mask_flat.sum()
+
+# ################################################################################################################
+
+#         batch_size, _, _ = text_latent.shape
+#         text_sent_emb = text_latent.mean(dim=1)  # (batch_size, hidden_dim)
+#         eeg_sent_emb = eeg_condition.mean(dim=1) # (batch_size, hidden_dim)
+#         # # text_sent_emb = self.conv1x1(text_latent).squeeze(1)  # (batch_size, hidden_dim)
+#         # # eeg_sent_emb = self.conv1x1(eeg_condition).squeeze(1) # (batch_size, hidden_dim)
+#         text_embedding = self.text_projection(text_sent_emb)
+#         eeg_embedding = self.eeg_projection(eeg_sent_emb)
+
+
+#         # (2) 각 문장 내 단어 간 similarity 계산
+#         # similarity = cos_sim(text_sent_emb, eeg_sent_emb) / self.gamma
+#         similarity = cos_sim(text_embedding, eeg_embedding) / self.gamma
+
+#         # (3) 정답 labels 생성 (각 단어가 동일 위치 단어와 매칭되도록)
+#         labels = torch.arange(batch_size).to(eeg_sent_emb.device)
+#         # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
+
+#         # (5) Contrastive loss 계산 (단어 수준 Contrastive loss)
+#         loss = F.cross_entropy(similarity, labels)
+
+#         return loss
+    
 class ContrastiveLatentLoss(nn.Module):
     def __init__(self, gamma=0.075):
-        """
-        Contrastive loss for aligning EEG Condition with Text Latent in Latent Diffusion Model (LDM).
-        """
-        super(ContrastiveLatentLoss, self).__init__()
+        super().__init__()
         self.gamma = gamma
-        
-        hidden_dim = 512 
-        projection_dim = 256
-        # self.text_projection = nn.Sequential(
-        #     nn.Linear(hidden_dim, projection_dim),
-        #     nn.ReLU(),
-        #     nn.Linear(projection_dim, hidden_dim)
-        # )
-        # self.eeg_projection = nn.Sequential(
-        #     nn.Linear(hidden_dim, projection_dim),
-        #     nn.ReLU(),
-        #     nn.Linear(projection_dim, hidden_dim)
-        # )
-
-        self.text_projection = nn.Sequential(
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, projection_dim)
-        )
-        self.eeg_projection = nn.Sequential(
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, projection_dim)
-        )
-
-        # self.conv1x1 = nn.Conv1d(56, 1, 1)
-        # self.seq_len = seq_len
-        # self.batch_size = batch_size
-
 
     def forward(self, text_latent, eeg_condition, mask=None):
-        """
-        Apply the block to a Tensor, conditioned on a timestep embedding.
-        :param x: an [N x C x ...] Tensor of features.
-        :param emb: an [N x emb_channels] Tensor of timestep embeddings.
-        :return: an [N x C x ...] Tensor of outputs.
-        """
-        return checkpoint(
-            self._forward, (text_latent, eeg_condition), self.parameters(), True
-        )
-    
-    def _forward(self, text_latent, eeg_condition, mask=None):
-        """
-        Args:
-            text_latent (torch.Tensor): Latent representation of text (batch_size, latent_dim)
-            eeg_condition (torch.Tensor): EEG-based Condition Vector (batch_size, latent_dim)
-        
-        Returns:
-            torch.Tensor: Contrastive loss value
-        """
-        # batch_size, seq_len, hidden_dim = text_latent.shape
+        # text_latent: [B, S, D]
+        # eeg_condition: [B, S, D]
 
-        # # (2) 각 문장 내 단어 간 similarity 계산
-        # similarity = cos_sim(text_latent, eeg_condition) / self.gamma
+        text_latent = F.normalize(text_latent, dim=-1)
+        eeg_condition = F.normalize(eeg_condition, dim=-1)
 
-        # # (3) 정답 labels 생성 (각 단어가 동일 위치 단어와 매칭되도록)
-        # labels = torch.arange(seq_len).unsqueeze(0).repeat(batch_size,1).to(eeg_condition.device)
-        # # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
+        # [B, S, S]
+        sim = torch.matmul(eeg_condition, text_latent.transpose(1, 2)) / self.gamma
 
-        # # (4) loss 계산을 위해 shape 변환
-        # similarity_flat = similarity.reshape(batch_size * seq_len, seq_len)
-        # labels_flat = labels.reshape(batch_size * seq_len)
+        B, S, _ = sim.shape
+        labels = torch.arange(S, device=sim.device).unsqueeze(0).expand(B, S)
 
-        # # (5) Contrastive loss 계산 (단어 수준 Contrastive loss)
-        # loss = F.cross_entropy(similarity_flat, labels_flat)
-        # # loss = F.cross_entropy(similarity_flat, labels_flat, reduction='mean', ignore_index=-100)
-        
-        # if mask is not None:
-        #     mask_flat = mask.reshape(-1)
-        #     loss = (loss * mask_flat).sum() / mask_flat.sum()
+        sim_flat = sim.reshape(B * S, S)
+        labels_flat = labels.reshape(B * S)
 
-################################################################################################################
+        loss = F.cross_entropy(sim_flat, labels_flat, reduction='none')
 
-        batch_size, _, _ = text_latent.shape
-        text_sent_emb = text_latent.mean(dim=1)  # (batch_size, hidden_dim)
-        eeg_sent_emb = eeg_condition.mean(dim=1) # (batch_size, hidden_dim)
-        # # text_sent_emb = self.conv1x1(text_latent).squeeze(1)  # (batch_size, hidden_dim)
-        # # eeg_sent_emb = self.conv1x1(eeg_condition).squeeze(1) # (batch_size, hidden_dim)
-        text_embedding = self.text_projection(text_sent_emb)
-        eeg_embedding = self.eeg_projection(eeg_sent_emb)
-
-
-        # (2) 각 문장 내 단어 간 similarity 계산
-        # similarity = cos_sim(text_sent_emb, eeg_sent_emb) / self.gamma
-        similarity = cos_sim(text_embedding, eeg_embedding) / self.gamma
-
-        # (3) 정답 labels 생성 (각 단어가 동일 위치 단어와 매칭되도록)
-        labels = torch.arange(batch_size).to(eeg_sent_emb.device)
-        # labels shape: [batch_size, seq_len] (정답은 항상 [0,1,...,seq_len-1])
-
-        # (5) Contrastive loss 계산 (단어 수준 Contrastive loss)
-        loss = F.cross_entropy(similarity, labels)
+        if mask is not None:
+            mask_flat = mask.reshape(B * S).float()
+            loss = (loss * mask_flat).sum() / mask_flat.sum().clamp_min(1.0)
+        else:
+            loss = loss.mean()
 
         return loss
-    
-
     
 class rawEEGEmbedder(nn.Module):
     def __init__(self, seq_len: int = 56, channel: int = 105, 
@@ -251,15 +281,17 @@ class rawEEGEmbedder(nn.Module):
             num_layers=num_layers
         )
 
-        # 1 × 1 convolutional layer are combined to fuse multiple EEG channels into one embedding with size 512.
-        self.conv1x1 = nn.Conv1d(
-            in_channels=seq_len,   # 입력 채널
-            out_channels=seq_len, # 출력 채널
-            kernel_size=1,            # 1x1 커널
-            stride=1,
-            padding=0,
-            bias=True
-        )
+        # 기존이 아래 구현되어있는 conv1x1 썼는데 지금 EEG channel fusion이라기보다 시퀀스 길이 축을 conv channel처럼 취급해서 다시 섞는 구조가 됨. 이미 raw 입력에서 윈도우 시퀀스 representation 만들어져이ㅆ는 상태임.
+        # # 1 × 1 convolutional layer are combined to fuse multiple EEG channels into one embedding with size 512.
+        # self.conv1x1 = nn.Conv1d(
+        #     in_channels=seq_len,   # 입력 채널
+        #     out_channels=seq_len, # 출력 채널
+        #     kernel_size=1,            # 1x1 커널
+        #     stride=1,
+        #     padding=0,
+        #     bias=True
+        # )
+        self.conv1x1 = nn.Identity()
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """
@@ -669,16 +701,36 @@ class Dewave(nn.Module):
             #     loss = ce_loss + vq_loss
             # text_emb = self.language_model.model.encoder.embed_tokens(text)
             # text_emb = self.projector(text_emb)
+
+            # out = self.decode(z_q)
+            # recon_loss = F.mse_loss(out, x)
+            # loss = recon_loss + vq_loss
+
+            # 논문 그대로 구현
             out = self.decode(z_q)
             recon_loss = F.mse_loss(out, x)
-            loss = recon_loss + vq_loss
+
+            text_emb = self.language_model.model.encoder.embed_tokens(text)
+            text_emb = self.projector(text_emb)
+
+            contrast_mask = input_masks_batch[:, :z_q.shape[1]]
+            contrast_loss = self.contrastive_learning(text_emb[:, :z_q.shape[1], :], z_q, mask=contrast_mask)
+
+            loss = recon_loss + vq_loss + 0.2 * contrast_loss
+
             # loss = self.loss_function(text_embedding=text_emb, eeg_embedding=z_q, recon_loss=recon_loss, vq_loss=vq_loss)
             return None, loss
         
         else:
             out = self.fc(z_q)
-            out = self.language_model(inputs_embeds=out, attention_mask=input_masks_batch,
-                                            return_dict=True, labels=target_ids_batch)
+
+            lm_mask = input_masks_batch[:, :out.shape[1]]
+
+            out = self.language_model(inputs_embeds=out, attention_mask = lm_mask,
+                                      return_dict=True, labels=target_ids_batch)
+            # out = self.language_model(inputs_embeds=out, attention_mask=input_masks_batch,
+            #                                 return_dict=True, labels=target_ids_batch)
+            
             # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss)
             # loss = self.loss_function(recon_loss = out.loss, vq_loss = vq_loss, text_embedding= text_emb, eeg_embedding = z_q)
             # if self.input_type=='rawEEG':
@@ -694,11 +746,12 @@ class Dewave(nn.Module):
             # else:
             #     loss = out.loss + vq_loss
             
-            text_emb = self.language_model.model.encoder.embed_tokens(text)
-            text_emb = self.projector(text_emb)
-            loss = out.loss + vq_loss + (0.001 * self.contrastive_learning(text_emb, z_q))
+            # # 기존이 아래 세 줄로 되어있었는데 pretrained에 contrastive 넣는 구조로 바꾸면서 stage1/2 단계에서는 LM decoding loss + VQ만 두는걸로 구현.
+            # text_emb = self.language_model.model.encoder.embed_tokens(text)
+            # text_emb = self.projector(text_emb)
+            # loss = out.loss + vq_loss + (0.001 * self.contrastive_learning(text_emb, z_q))
 
-            # loss = out.loss + vq_loss
+            loss = out.loss + vq_loss
                 
         return out, loss
         # return out
