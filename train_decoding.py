@@ -313,17 +313,27 @@ if __name__ == '__main__':
             ''' training loop '''
 
             ######################################################
-            '''step one trainig: freeze most of BART params'''
+            '''step one trainig: freeze most of BART params 왜 여기 most of야?''' 
             ######################################################
 
             # closely follow BART paper
 
+            # for name, param in model.named_parameters():
+            #     if param.requires_grad and 'pretrained' in name:
+            #     if param.requires_grad and 'language_model.' in name:
+            #         if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+            #             continue
+            #         else:
+            #             param.requires_grad = False
+
             for name, param in model.named_parameters():
-                if param.requires_grad and 'pretrained' in name:
-                    if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                        continue
-                    else:
-                        param.requires_grad = False
+                param.requires_grad = True
+
+            for name, param in model.named_parameters():
+                if name.startswith('language_model.'):
+                    param.requires_grad = False
+
+            show_require_grad_layers(model) # 이거 추가함. bart 얼었는지 확인
 
             ''' set up loss function '''
             criterion = nn.CrossEntropyLoss()
@@ -433,12 +443,21 @@ if __name__ == '__main__':
 
         # closely follow BART paper
 
+        # for name, param in model.named_parameters():
+        #     if param.requires_grad and 'pretrained' in name:
+        #         if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
+        #             continue
+        #         else:
+        #             param.requires_grad = False
+            
         for name, param in model.named_parameters():
-            if param.requires_grad and 'pretrained' in name:
-                if ('shared' in name) or ('embed_positions' in name) or ('encoder.layers.0' in name):
-                    continue
-                else:
-                    param.requires_grad = False
+            param.requires_grad = True
+
+        for name, param in model.named_parameters():
+            if name.startswith('language_model.'):
+                param.requires_grad = False
+        
+        show_require_grad_layers(model) # 이것도 추가함 
 
         ''' set up loss function '''
         criterion = nn.CrossEntropyLoss()
