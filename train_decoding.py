@@ -238,7 +238,7 @@ if __name__ == '__main__':
     ''' set up dataloader '''
 
     whole_dataset_dicts = []
-    npy_root = '/mnt/Members/speech/Dewave_Implementation/datasets/rawZuCo/npy'
+    npy_root = '/mnt/Members/speech/yh/_datasets/rawZuCo/npy'
 
     if 'task1' in task_name:
         whole_dataset_dicts.append(os.path.join(npy_root, 'task1-SR'))

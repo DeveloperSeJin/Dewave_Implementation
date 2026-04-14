@@ -3,6 +3,7 @@ Implementation of the Dewave model for EEG-to-Text decoding.
 This module contains the main model architecture and its components.
 """
 
+import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import torch.utils.data
@@ -15,6 +16,42 @@ from conformer import ConformerBlock
 from types_ import *
 from util import checkpoint
 
+class RawEEGWindowPad(nn.Module):
+    def __init__(self, window_size=200, stride=100, target_segments=56):
+        super().__init__()
+        self.window_size = window_size
+        self.stride = stride
+        self.target_segments = target_segments
+
+    def forward(self, x):
+
+        B, C, T = x.shape
+
+        # [B, C, num_segments, window_size]
+        x_win = x.unfold(dimension=-1, size=self.window_size, step=self.stride)
+
+        valid_len = x_win.size(2)
+
+        if valid_len > self.target_segments:
+            x_win = x_win[:, :, :self.target_segments, :]
+            valid_len = self.target_segments
+
+        elif valid_len < self.target_segments:
+            pad_len = self.target_segments - valid_len
+            pad = torch.zeros(
+                B, C, pad_len, self.window_size,
+                dtype=x.dtype, device=x.device
+            )
+            x_win = torch.cat([x_win, pad], dim=2)
+
+        attn_mask = torch.zeros(B, self.target_segments, dtype=torch.long, device=x.device)
+        attn_mask[:, :valid_len] = 1
+
+        attn_inv = torch.ones(B, self.target_segments, dtype=torch.bool, device=x.device)
+        attn_inv[:, :valid_len] = 0
+
+        return x_win.contiguous(), attn_mask, attn_inv
+    
 
 # L_{\text{contrast}} = -\frac{1}{n} \sum \log [\frac{\exp(s_{ii} / \tau)}{\sum_{k=1}^{N} \exp(s_{ik} / \tau)} ], \quad s_{ij} = \mathbf{z}_q(\mathbf{x}^i)^T \mathbf{z}_t(j)
 def cos_sim(A, B, dim: int = -1, eps: float = 1e-4):
@@ -524,7 +561,7 @@ class Decoder(nn.Module):
 
         # self.up = nn.ConvTranspose1d(64, 512, kernel_size=3,stride=2)
         self.up = nn.ConvTranspose1d(64, 10500, kernel_size=3,stride=2)
-        self.projector = nn.Linear(13, 56)
+        self.projector = nn.Linear(13, 112)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """
@@ -593,8 +630,10 @@ class Dewave(nn.Module):
 
         # Initialize appropriate embedder based on input type
         if input_type == 'rawEEG':
-            self.embedder = rawEEGEmbedder()
+            self.windowizer = RawEEGWindowPad(window_size=200, stride=100, target_segments=56)
+            self.embedder = rawEEGEmbedder(seq_len=56, channel=105)
         else:
+            self.windowizer = None
             self.embedder = EEGEmbedder()
 
         # Initialize encoder, decoder and other components
@@ -665,7 +704,12 @@ class Dewave(nn.Module):
         Returns:
             Tuple[torch.Tensor, torch.Tensor]: Model outputs and loss
         """
+    
         if self.input_type == 'rawEEG':
+            # 진짜 raw EEG: [B, C, T]
+            if x.dim() == 3:
+                x, input_masks_batch, input_mask_invert_batch = self.windowizer(x)
+            # 이미 windowed EEG: [B, C, S, W]
             x_emb = self.embedder(x)
         else:
             x_emb = self.embedder(x, input_mask_invert_batch)
@@ -708,7 +752,13 @@ class Dewave(nn.Module):
 
             # 논문 그대로 구현
             out = self.decode(z_q)
-            recon_loss = F.mse_loss(out, x)
+
+            recon_mask = input_masks_batch[:, None, :, None].float()   # [B,1,56,1]
+            sq_err = (out - x) ** 2
+            recon_loss = (sq_err * recon_mask).sum() / (
+                recon_mask.sum().clamp_min(1.0) * out.size(1) * out.size(3)
+            )
+
 
             text_emb = self.language_model.model.encoder.embed_tokens(text)
             text_emb = self.projector(text_emb)
@@ -800,7 +850,9 @@ class Dewave(nn.Module):
         """
 
         # Process through embedder
-        if self.input_type=='rawEEG':
+        if self.input_type == 'rawEEG':
+            if input_embeddings_batch.dim() == 3:
+                input_embeddings_batch, input_masks_batch, input_mask_invert_batch = self.windowizer(input_embeddings_batch)
             x = self.embedder(input_embeddings_batch)
         else:
             x = self.embedder(input_embeddings_batch, input_mask_invert_batch)

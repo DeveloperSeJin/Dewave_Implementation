@@ -339,7 +339,7 @@ if __name__ == '__main__':
     #     dataset_path_taskNRv2 = './datasets/ZuCo/task2-NR-2.0/pickle/task2-NR-2.0-dataset.pickle'
     #     with open(dataset_path_taskNRv2, 'rb') as handle:
     #         whole_dataset_dicts.append(pickle.load(handle))
-    npy_root = '/mnt/Members/speech/Dewave_Implementation/datasets/rawZuCo/npy'
+    npy_root = '/mnt/Members/speech/yh/_datasets/rawZuCo/npy'
 
     if 'task1' in task_name:
         whole_dataset_dicts.append(os.path.join(npy_root, 'task1-SR'))
